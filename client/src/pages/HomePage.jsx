@@ -62,54 +62,27 @@ export default function HomePage() {
       />
 
       {/* ========================================================= */}
-      {/* 2. LIGHT-THEMED PORTAL UNVEIL & KINETIC SERVICE MARQUEE   */}
+      {/* 2. BOLD KINETIC SERVICE MARQUEE                           */}
       {/* ========================================================= */}
-      <section className="relative bg-[#FDFBF7] text-[#070709] border-t border-[#C69341]/25 overflow-hidden">
-        {/* Unveiled Light-Theme Value Transition Strip */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#070709]/5 border border-[#C69341]/30 text-[#9E6F24] text-[11px] font-mono font-bold uppercase tracking-widest">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C69341]" />
-                Full-Stack Growth Architecture
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold tracking-tight text-[#070709] leading-tight">
-                Creative Velocity Engineered for{' '}
-                <span className="bg-gradient-to-r from-[#9E6F24] via-[#C69341] to-[#DDA74F] bg-clip-text text-transparent">
-                  Category Leaders.
-                </span>
-              </h2>
+      <section className="py-6 bg-[#070709] border-y border-white/[0.08] overflow-hidden">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-gray-200">
+              <span className="hover:text-gold-400 transition-colors">AI UGC Ads</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
+              <span className="hover:text-champagne transition-colors">Social Media Management</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
+              <span className="hover:text-gold-400 transition-colors">Content Creation</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
+              <span className="hover:text-champagne transition-colors">Paid Campaigns</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
+              <span className="hover:text-gold-400 transition-colors">Graphic Design & Branding</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
+              <span className="hover:text-champagne transition-colors">Web & Landing Pages</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
             </div>
-            <p className="text-sm text-[#334155] max-w-md leading-relaxed font-medium">
-              From AI UGC ad sprints to full-funnel brand flagships, every deliverable is built to convert global attention into measurable revenue.
-            </p>
-          </div>
+          ))}
         </div>
-
-        {/* Light-Themed Kinetic Service Marquee */}
-        <div className="py-6 border-y border-[#C69341]/25 bg-[#F9F3E5]/70 overflow-hidden">
-          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#070709]">
-                <span className="hover:text-[#C69341] transition-colors">AI UGC Ads</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#9E6F24] transition-colors">Social Media Management</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#C69341] transition-colors">Content Creation</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#9E6F24] transition-colors">Paid Campaigns</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#C69341] transition-colors">Graphic Design & Branding</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#9E6F24] transition-colors">Web & Landing Pages</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Smooth Transition Bridge into Dark Obsidian TargetClientSolutions */}
-        <div className="h-16 bg-gradient-to-b from-[#FDFBF7] to-[#070709]" />
       </section>
 
       {/* ========================================================= */}

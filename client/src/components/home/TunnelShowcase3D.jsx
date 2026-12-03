@@ -79,6 +79,63 @@ const TUNNEL_PROJECTS = [
 ];
 
 /**
+ * Generates a realistic architectural concrete / stone tile texture for floor & walls.
+ */
+function createArchitecturalTexture({
+  baseColor,
+  grainAlpha,
+  seamColor,
+  tilesX,
+  tilesY,
+  repeatX,
+  repeatY,
+}) {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = baseColor;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle mineral / concrete grain
+  for (let i = 0; i < 6500; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    const lum = Math.random() > 0.5 ? 255 : 0;
+    ctx.fillStyle = `rgba(${lum},${lum},${lum},${Math.random() * grainAlpha})`;
+    ctx.fillRect(x, y, 2, 2);
+  }
+
+  // Architectural panel seams
+  ctx.strokeStyle = seamColor;
+  ctx.lineWidth = 2;
+  const stepX = size / tilesX;
+  const stepY = size / tilesY;
+  for (let x = 0; x <= size; x += stepX) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, size);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= size; y += stepY) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(size, y);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
  * Creates a crisp high-DPI CanvasTexture plaque for below each 3D wall frame.
  */
 function createPlaqueTexture(project) {
@@ -87,8 +144,7 @@ function createPlaqueTexture(project) {
   canvas.height = 170;
   const ctx = canvas.getContext('2d');
 
-  // Subtle dark obsidian backing with fine gold top border
-  ctx.fillStyle = 'rgba(11, 11, 15, 0.88)';
+  ctx.fillStyle = 'rgba(14, 14, 19, 0.94)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
@@ -98,7 +154,6 @@ function createPlaqueTexture(project) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvas.width, 4);
 
-  // Index + Category
   ctx.font = '600 22px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#DDA74F';
   ctx.fillText(
@@ -107,12 +162,10 @@ function createPlaqueTexture(project) {
     54
   );
 
-  // Project Title
   ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#FDFBF7';
   ctx.fillText(project.title, 28, 110);
 
-  // Metric Badge on right
   ctx.font = '700 22px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#F5D791';
   ctx.textAlign = 'right';
@@ -125,7 +178,7 @@ function createPlaqueTexture(project) {
 }
 
 /**
- * Creates a soft radial glow sprite texture for floating gold light motes & portal.
+ * Creates a soft radial glow sprite texture for the end-of-tunnel portal.
  */
 function createGlowTexture(inner = '#FFF1D2', mid = '#C69341') {
   const canvas = document.createElement('canvas');
@@ -175,16 +228,16 @@ export default function TunnelShowcase3D() {
     // THREE.JS SCENE, CAMERA & RENDERER
     // =========================================================================
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070709);
-    scene.fog = new THREE.FogExp2(0x070709, 0.022);
+    scene.background = new THREE.Color(0x0a0a0e);
+    scene.fog = new THREE.FogExp2(0x0a0a0e, 0.0155);
 
     const camera = new THREE.PerspectiveCamera(
-      58,
+      56,
       host.clientWidth / host.clientHeight,
       0.1,
-      140
+      145
     );
-    camera.position.set(0, 0.1, 0);
+    camera.position.set(0, 0.05, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -193,43 +246,101 @@ export default function TunnelShowcase3D() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.18;
     host.appendChild(renderer.domElement);
 
-    // Subtle Lighting
-    const ambient = new THREE.AmbientLight(0xfff1d2, 0.7);
-    scene.add(ambient);
+    // =========================================================================
+    // REALISTIC ARCHITECTURAL LIGHTING
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0xfff1d2, 0x16161d, 0.85);
+    scene.add(hemiLight);
 
-    const portalLight = new THREE.PointLight(0xf5d791, 4.5, 45, 1.5);
-    portalLight.position.set(0, 0, -96);
+    const dirLight = new THREE.DirectionalLight(0xfff1d2, 0.65);
+    dirLight.position.set(0, 8, 12);
+    scene.add(dirLight);
+
+    // Warm overhead gallery bay lights spaced down the corridor
+    for (let z = -10; z >= -86; z -= 14) {
+      const bayLight = new THREE.PointLight(0xf5d791, 6.5, 24, 1.4);
+      bayLight.position.set(0, 3.1, z);
+      scene.add(bayLight);
+    }
+
+    const portalLight = new THREE.PointLight(0xfff1d2, 10, 48, 1.3);
+    portalLight.position.set(0, 0, -94);
     scene.add(portalLight);
 
     // =========================================================================
-    // ARCHITECTURAL CORRIDOR GEOMETRY & GOLD RIBBED LIGHTS
+    // PHYSICAL GALLERY CORRIDOR (CONCRETE FLOOR, SLATE WALLS, COLUMNS, COFFERS)
     // =========================================================================
-    const tunnelWidth = 12.6;
-    const tunnelHeight = 7.6;
-    const tunnelLength = 120;
+    const tunnelWidth = 12.4;
+    const tunnelHeight = 7.4;
+    const tunnelLength = 122;
 
-    // Floor & Ceiling architectural planes
-    const surfaceMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0b10,
+    const floorTex = createArchitecturalTexture({
+      baseColor: '#16161c',
+      grainAlpha: 0.06,
+      seamColor: 'rgba(198, 147, 65, 0.14)',
+      tilesX: 4,
+      tilesY: 4,
+      repeatX: 3,
+      repeatY: 28,
+    });
+    const wallTex = createArchitecturalTexture({
+      baseColor: '#1a1a22',
+      grainAlpha: 0.07,
+      seamColor: 'rgba(255, 255, 255, 0.06)',
+      tilesX: 2,
+      tilesY: 2,
+      repeatX: 24,
+      repeatY: 2,
+    });
+    const ceilingTex = createArchitecturalTexture({
+      baseColor: '#121218',
+      grainAlpha: 0.05,
+      seamColor: 'rgba(255, 255, 255, 0.05)',
+      tilesX: 2,
+      tilesY: 2,
+      repeatX: 2,
+      repeatY: 24,
+    });
+
+    const floorMat = new THREE.MeshStandardMaterial({
+      map: floorTex,
+      roughness: 0.28,
+      metalness: 0.42,
+    });
+    const wallMat = new THREE.MeshStandardMaterial({
+      map: wallTex,
+      roughness: 0.72,
+      metalness: 0.18,
+    });
+    const ceilingMat = new THREE.MeshStandardMaterial({
+      map: ceilingTex,
+      roughness: 0.82,
+      metalness: 0.12,
+    });
+    const columnMat = new THREE.MeshStandardMaterial({
+      color: 0x20202a,
       roughness: 0.55,
       metalness: 0.35,
     });
-    const wallMat = new THREE.MeshStandardMaterial({
-      color: 0x09090d,
-      roughness: 0.7,
-      metalness: 0.25,
+    const bronzeTrimMat = new THREE.MeshStandardMaterial({
+      color: 0x8a5d20,
+      roughness: 0.32,
+      metalness: 0.78,
+    });
+    const coveLightMat = new THREE.MeshBasicMaterial({
+      color: 0xf5d791,
     });
 
     const floorGeo = new THREE.PlaneGeometry(tunnelWidth, tunnelLength);
-    const floor = new THREE.Mesh(floorGeo, surfaceMat);
+    const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, -tunnelHeight / 2, -tunnelLength / 2 + 8);
     scene.add(floor);
 
-    const ceiling = new THREE.Mesh(floorGeo, surfaceMat);
+    const ceiling = new THREE.Mesh(floorGeo, ceilingMat);
     ceiling.rotation.x = Math.PI / 2;
     ceiling.position.set(0, tunnelHeight / 2, -tunnelLength / 2 + 8);
     scene.add(ceiling);
@@ -245,111 +356,111 @@ export default function TunnelShowcase3D() {
     rightWall.position.set(tunnelWidth / 2, 0, -tunnelLength / 2 + 8);
     scene.add(rightWall);
 
-    // Floor & Ceiling longitudinal gold guide strips
-    const stripGeo = new THREE.BoxGeometry(0.06, 0.03, tunnelLength);
-    const stripMat = new THREE.MeshBasicMaterial({
-      color: 0xc69341,
-      transparent: true,
-      opacity: 0.48,
-    });
-    [-4.6, 4.6].forEach((x) => {
-      const fStrip = new THREE.Mesh(stripGeo, stripMat);
-      fStrip.position.set(x, -tunnelHeight / 2 + 0.02, -tunnelLength / 2 + 8);
-      scene.add(fStrip);
+    // Solid Floor Baseboards (Skirting) & Ceiling Cove Trim
+    const skirtingGeo = new THREE.BoxGeometry(0.18, 0.28, tunnelLength);
+    const coveGeo = new THREE.BoxGeometry(0.24, 0.18, tunnelLength);
+    const ledStripGeo = new THREE.BoxGeometry(0.06, 0.04, tunnelLength);
 
-      const cStrip = new THREE.Mesh(stripGeo, stripMat);
-      cStrip.position.set(x, tunnelHeight / 2 - 0.02, -tunnelLength / 2 + 8);
-      scene.add(cStrip);
+    [-tunnelWidth / 2 + 0.09, tunnelWidth / 2 - 0.09].forEach((x) => {
+      const skirt = new THREE.Mesh(skirtingGeo, bronzeTrimMat);
+      skirt.position.set(x, -tunnelHeight / 2 + 0.14, -tunnelLength / 2 + 8);
+      scene.add(skirt);
+
+      const cove = new THREE.Mesh(coveGeo, columnMat);
+      cove.position.set(x, tunnelHeight / 2 - 0.09, -tunnelLength / 2 + 8);
+      scene.add(cove);
     });
 
-    // Architectural Ribbed Light Frames spaced down the corridor
-    const ribGroup = new THREE.Group();
-    const ribMat = new THREE.MeshBasicMaterial({
-      color: 0xdda74f,
-      transparent: true,
-      opacity: 0.26,
+    // Recessed warm LED cove strips along ceiling edges
+    [-tunnelWidth / 2 + 0.32, tunnelWidth / 2 - 0.32].forEach((x) => {
+      const led = new THREE.Mesh(ledStripGeo, coveLightMat);
+      led.position.set(x, tunnelHeight / 2 - 0.03, -tunnelLength / 2 + 8);
+      scene.add(led);
     });
-    const ribTopGeo = new THREE.BoxGeometry(tunnelWidth - 0.4, 0.05, 0.08);
-    const ribSideGeo = new THREE.BoxGeometry(0.05, tunnelHeight - 0.4, 0.08);
 
-    for (let z = -6; z >= -98; z -= 8) {
-      const topRib = new THREE.Mesh(ribTopGeo, ribMat);
-      topRib.position.set(0, tunnelHeight / 2 - 0.05, z);
-      ribGroup.add(topRib);
+    // Real Architectural Columns & Overhead Ceiling Beams every 12 units
+    const colGeo = new THREE.BoxGeometry(0.55, tunnelHeight, 0.65);
+    const beamGeo = new THREE.BoxGeometry(tunnelWidth - 0.5, 0.38, 0.6);
+    const beamLedGeo = new THREE.BoxGeometry(tunnelWidth - 2.4, 0.05, 0.12);
 
-      const botRib = new THREE.Mesh(ribTopGeo, ribMat);
-      botRib.position.set(0, -tunnelHeight / 2 + 0.05, z);
-      ribGroup.add(botRib);
+    for (let z = -8; z >= -92; z -= 12) {
+      const lCol = new THREE.Mesh(colGeo, columnMat);
+      lCol.position.set(-tunnelWidth / 2 + 0.27, 0, z);
+      scene.add(lCol);
 
-      const lRib = new THREE.Mesh(ribSideGeo, ribMat);
-      lRib.position.set(-tunnelWidth / 2 + 0.05, 0, z);
-      ribGroup.add(lRib);
+      const rCol = new THREE.Mesh(colGeo, columnMat);
+      rCol.position.set(tunnelWidth / 2 - 0.27, 0, z);
+      scene.add(rCol);
 
-      const rRib = new THREE.Mesh(ribSideGeo, ribMat);
-      rRib.position.set(tunnelWidth / 2 - 0.05, 0, z);
-      ribGroup.add(rRib);
+      const beam = new THREE.Mesh(beamGeo, columnMat);
+      beam.position.set(0, tunnelHeight / 2 - 0.19, z);
+      scene.add(beam);
+
+      const beamLed = new THREE.Mesh(beamLedGeo, coveLightMat);
+      beamLed.position.set(0, tunnelHeight / 2 - 0.39, z);
+      scene.add(beamLed);
     }
-    scene.add(ribGroup);
 
     // =========================================================================
-    // FLOATING AMBIENT GOLD LIGHT MOTES
-    // =========================================================================
-    const moteCount = 260;
-    const motePositions = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      motePositions[i * 3] = (Math.random() - 0.5) * (tunnelWidth - 1.5);
-      motePositions[i * 3 + 1] = (Math.random() - 0.5) * (tunnelHeight - 1.2);
-      motePositions[i * 3 + 2] = -Math.random() * 102;
-    }
-    const moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute(
-      'position',
-      new THREE.BufferAttribute(motePositions, 3)
-    );
-    const glowTex = createGlowTexture('#FFF1D2', '#DDA74F');
-    const moteMat = new THREE.PointsMaterial({
-      size: 0.16,
-      map: glowTex,
-      transparent: true,
-      opacity: 0.7,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const motes = new THREE.Points(moteGeo, moteMat);
-    scene.add(motes);
-
-    // =========================================================================
-    // LEFT & RIGHT WALL GALLERY FRAMES
+    // LEFT & RIGHT WALL GALLERY FRAMES (ANCHORED TO ARCHITECTURAL MOUNTS)
     // =========================================================================
     const textureLoader = new THREE.TextureLoader();
     const interactiveMeshes = [];
     const frameEntries = [];
-    const disposableTextures = [glowTex];
-    const disposableGeos = [floorGeo, sideGeo, stripGeo, ribTopGeo, ribSideGeo, moteGeo];
-    const disposableMats = [surfaceMat, wallMat, stripMat, ribMat, moteMat];
+    const glowTex = createGlowTexture('#FFF1D2', '#DDA74F');
+    const disposableTextures = [floorTex, wallTex, ceilingTex, glowTex];
+    const disposableGeos = [
+      floorGeo,
+      sideGeo,
+      skirtingGeo,
+      coveGeo,
+      ledStripGeo,
+      colGeo,
+      beamGeo,
+      beamLedGeo,
+    ];
+    const disposableMats = [
+      floorMat,
+      wallMat,
+      ceilingMat,
+      columnMat,
+      bronzeTrimMat,
+      coveLightMat,
+    ];
 
     const frameW = 4.6;
-    const frameH = 2.58; // ~16:9
+    const frameH = 2.58;
     const frameGeo = new THREE.PlaneGeometry(frameW, frameH);
+    const backingGeo = new THREE.BoxGeometry(frameW + 0.24, frameH + 0.24, 0.14);
     const rimGeo = new THREE.PlaneGeometry(frameW + 0.14, frameH + 0.14);
     const plaqueGeo = new THREE.PlaneGeometry(frameW, 1.0);
-    disposableGeos.push(frameGeo, rimGeo, plaqueGeo);
+    const strutGeo = new THREE.BoxGeometry(0.12, 0.12, 1.4);
+    disposableGeos.push(frameGeo, backingGeo, rimGeo, plaqueGeo, strutGeo);
 
     TUNNEL_PROJECTS.forEach((proj) => {
       const group = new THREE.Group();
       const isLeft = proj.side === 'left';
-      group.position.set(isLeft ? -4.75 : 4.75, 0.15, proj.z);
-      // Angle slightly inward toward the flight path
-      group.rotation.y = isLeft ? 0.42 : -0.42;
+      group.position.set(isLeft ? -4.85 : 4.85, 0.18, proj.z);
+      group.rotation.y = isLeft ? 0.36 : -0.36;
 
-      // Glowing Rim Backing
+      // Solid physical brushed-bronze frame housing
+      const backingMesh = new THREE.Mesh(backingGeo, bronzeTrimMat);
+      backingMesh.position.z = -0.09;
+      group.add(backingMesh);
+
+      // Wall anchor strut connecting frame housing physically to wall
+      const strut = new THREE.Mesh(strutGeo, columnMat);
+      strut.position.set(isLeft ? -0.9 : 0.9, 0, -0.75);
+      group.add(strut);
+
+      // Glowing Rim Highlight
       const rimMat = new THREE.MeshBasicMaterial({
         color: 0xc69341,
         transparent: true,
         opacity: 0.45,
       });
       const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-      rimMesh.position.z = -0.03;
+      rimMesh.position.z = -0.01;
       group.add(rimMesh);
 
       // Project Image Plane
@@ -359,6 +470,7 @@ export default function TunnelShowcase3D() {
         map: imgTex,
       });
       const imgMesh = new THREE.Mesh(frameGeo, imgMat);
+      imgMesh.position.z = 0.01;
       imgMesh.userData = { project: proj };
       group.add(imgMesh);
 
@@ -367,10 +479,10 @@ export default function TunnelShowcase3D() {
       const plaqueMat = new THREE.MeshBasicMaterial({
         map: plaqueTex,
         transparent: true,
-        opacity: 0.96,
+        opacity: 0.98,
       });
       const plaqueMesh = new THREE.Mesh(plaqueGeo, plaqueMat);
-      plaqueMesh.position.set(0, -frameH / 2 - 0.62, 0.02);
+      plaqueMesh.position.set(0, -frameH / 2 - 0.65, 0.02);
       group.add(plaqueMesh);
 
       scene.add(group);
@@ -381,25 +493,25 @@ export default function TunnelShowcase3D() {
     });
 
     // =========================================================================
-    // END-OF-TUNNEL ARCHITECTURAL PORTAL (z = -96)
+    // END-OF-TUNNEL ARCHITECTURAL PORTAL ARCHWAY (z = -96)
     // =========================================================================
     const portalGroup = new THREE.Group();
     portalGroup.position.set(0, 0, -96);
 
-    const portalCoreGeo = new THREE.CircleGeometry(3.6, 48);
+    const portalCoreGeo = new THREE.CircleGeometry(3.8, 48);
     const portalCoreMat = new THREE.MeshBasicMaterial({
       color: 0xfff8eb,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.96,
     });
     const portalCore = new THREE.Mesh(portalCoreGeo, portalCoreMat);
     portalGroup.add(portalCore);
 
-    const portalRingGeo = new THREE.RingGeometry(3.5, 4.15, 64);
+    const portalRingGeo = new THREE.RingGeometry(3.7, 4.3, 64);
     const portalRingMat = new THREE.MeshBasicMaterial({
       color: 0xf5d791,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.88,
       side: THREE.DoubleSide,
     });
     const portalRing = new THREE.Mesh(portalRingGeo, portalRingMat);
@@ -410,12 +522,12 @@ export default function TunnelShowcase3D() {
       map: glowTex,
       color: 0xfff1d2,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const portalSprite = new THREE.Sprite(portalSpriteMat);
-    portalSprite.scale.set(18, 18, 1);
+    portalSprite.scale.set(20, 20, 1);
     portalGroup.add(portalSprite);
 
     scene.add(portalGroup);
@@ -442,7 +554,6 @@ export default function TunnelShowcase3D() {
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       pointer.set(nx, ny);
 
-      // ±18° horizontal look, ±6° vertical tilt
       targetYaw = -nx * THREE.MathUtils.degToRad(18);
       targetPitch = ny * THREE.MathUtils.degToRad(6);
     };
@@ -509,34 +620,26 @@ export default function TunnelShowcase3D() {
       frameId = requestAnimationFrame(animate);
       if (!isVisible) return;
 
-      // Compute normalized scroll progress (0 -> 1) across the 450vh track
       const rect = track.getBoundingClientRect();
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const rawProgress = THREE.MathUtils.clamp(-rect.top / scrollable, 0, 1);
 
-      // Accelerate slightly in final 20% into the portal
       const targetZ =
         rawProgress < 0.8
           ? -rawProgress * 100
           : -(80 + ((rawProgress - 0.8) / 0.2) * 20);
 
-      // Subtly slow forward drift while inspecting a hovered frame
       const zLerp = hoveredIdRef.current ? 0.04 : 0.09;
       currentZ += (targetZ - currentZ) * zLerp;
       camera.position.z = currentZ;
 
-      // Damped mouse-look yaw, pitch & subtle roll
       currentYaw += (targetYaw - currentYaw) * 0.08;
       currentPitch += (targetPitch - currentPitch) * 0.08;
       camera.rotation.order = 'YXZ';
       camera.rotation.y = currentYaw;
       camera.rotation.x = currentPitch;
-      camera.rotation.z = -currentYaw * 0.14;
+      camera.rotation.z = -currentYaw * 0.12;
 
-      // Gentle drift of ambient light motes
-      motes.rotation.z += 0.0004;
-
-      // Raycast gallery frames for hover highlight
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
       const hitProject =
@@ -550,7 +653,6 @@ export default function TunnelShowcase3D() {
         setHoveredProject(hitProject);
       }
 
-      // Highlight hovered frame rim
       frameEntries.forEach(({ rimMat, project }) => {
         const isHit = project.id === hoveredIdRef.current;
         const targetOpacity = isHit ? 0.95 : 0.42;
@@ -558,13 +660,11 @@ export default function TunnelShowcase3D() {
         rimMat.color.setHex(isHit ? 0xfff1d2 : 0xc69341);
       });
 
-      // End-of-tunnel luminous portal bloom (scroll: 80% -> 100%)
       if (bloomOverlayRef.current) {
         let bloomOpacity = 0;
         if (rawProgress >= 0.8 && rawProgress <= 0.94) {
           bloomOpacity = (rawProgress - 0.8) / 0.14;
         } else if (rawProgress > 0.94) {
-          // Dissolve cleanly from luminous champagne-white back to #070709
           bloomOpacity = 1 - (rawProgress - 0.94) / 0.06;
         }
         bloomOverlayRef.current.style.opacity = String(
@@ -603,9 +703,6 @@ export default function TunnelShowcase3D() {
     };
   }, [reducedMotion]);
 
-  // =========================================================================
-  // REDUCED MOTION FALLBACK GRID
-  // =========================================================================
   if (reducedMotion) {
     return (
       <section className="py-24 bg-[#070709] border-t border-white/[0.08]">
@@ -660,9 +757,7 @@ export default function TunnelShowcase3D() {
       aria-label="3D Showcase Tunnel"
       className="relative w-full h-[450vh] bg-[#070709]"
     >
-      {/* STICKY 100VH 3D VIEWPORT */}
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#070709]">
-        {/* WebGL Canvas Host */}
         <div
           ref={canvasHostRef}
           data-cursor-text={hoveredProject ? 'VIEW PROJECT' : undefined}
@@ -673,14 +768,14 @@ export default function TunnelShowcase3D() {
 
         {/* Minimal Editorial HUD Overlay */}
         <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/80 backdrop-blur-md border border-gold-500/30 text-gold-300 text-[11px] font-mono uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/85 backdrop-blur-md border border-gold-500/30 text-gold-300 text-[11px] font-mono uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>3D AI Showcase Tunnel</span>
+            <span>3D Architectural Gallery</span>
           </div>
 
-          <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/80 backdrop-blur-md border border-white/10 text-gray-300 text-[11px] font-mono">
+          <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/85 backdrop-blur-md border border-white/10 text-gray-300 text-[11px] font-mono">
             <Compass className="w-3.5 h-3.5 text-gold-400" />
-            <span>Move mouse to look • Scroll to fly</span>
+            <span>Move mouse to look • Scroll to walk</span>
             <span ref={hudDepthRef} className="text-gold-300 font-bold ml-1">
               0%
             </span>
@@ -721,9 +816,7 @@ export default function TunnelShowcase3D() {
         />
       </div>
 
-      {/* ===================================================================== */}
-      {/* CLEAN PROJECT PREVIEW MODAL ON FRAME CLICK                            */}
-      {/* ===================================================================== */}
+      {/* CLEAN PROJECT PREVIEW MODAL ON FRAME CLICK */}
       {selectedProject && (
         <div
           onClick={() => setSelectedProject(null)}
@@ -784,4 +877,3 @@ export default function TunnelShowcase3D() {
     </section>
   );
 }
-

@@ -42,6 +42,74 @@ const HORIZON_PARTICLES = [
   { left: '88%', bottom: '11%', size: 3, delay: 1.4, dur: 4.7 },
 ];
 
+// Each letter collects from a distinct 3D direction to assemble "AJDesigners"
+const WORDMARK_LETTERS = [
+  { char: 'A', isPrefix: true, sx: -220, sy: -180, sr: -26, ss: 0.6, delay: 0.0 },
+  { char: 'J', isPrefix: true, sx: -140, sy: 170, sr: 22, ss: 0.65, delay: 0.015 },
+  { char: 'D', isPrefix: false, sx: -60, sy: -210, sr: -14, ss: 0.7, delay: 0.025 },
+  { char: 'e', isPrefix: false, sx: -110, sy: 150, sr: 18, ss: 0.6, delay: 0.035 },
+  { char: 's', isPrefix: false, sx: 20, sy: -190, sr: -20, ss: 0.65, delay: 0.045 },
+  { char: 'i', isPrefix: false, sx: 0, sy: 200, sr: 12, ss: 0.6, delay: 0.055 },
+  { char: 'g', isPrefix: false, sx: 85, sy: -200, sr: 24, ss: 0.7, delay: 0.065 },
+  { char: 'n', isPrefix: false, sx: 140, sy: 165, sr: -18, ss: 0.65, delay: 0.075 },
+  { char: 'e', isPrefix: false, sx: 190, sy: -175, sr: 20, ss: 0.6, delay: 0.085 },
+  { char: 'r', isPrefix: false, sx: 230, sy: 145, sr: -24, ss: 0.65, delay: 0.095 },
+  { char: 's', isPrefix: false, sx: 270, sy: -150, sr: 26, ss: 0.6, delay: 0.105 },
+];
+
+function AnimatedWordmarkLetter({ letter, smoothProgress }) {
+  const start = 0.41 + letter.delay;
+  const end = 0.56 + letter.delay;
+
+  const x = useTransform(smoothProgress, [start, end], [letter.sx, 0]);
+  const y = useTransform(smoothProgress, [start, end], [letter.sy, 0]);
+  const rotate = useTransform(smoothProgress, [start, end], [letter.sr, 0]);
+  const scale = useTransform(smoothProgress, [start, end], [letter.ss, 1]);
+  const opacity = useTransform(
+    smoothProgress,
+    [start, start + 0.06, 0.76, 0.84],
+    [0, 1, 1, 0]
+  );
+
+  return (
+    <motion.span
+      style={{ x, y, rotate, scale, opacity }}
+      className="relative inline-block will-change-transform"
+    >
+      {/* Sleek Sculpted 3D Depth Layers */}
+      {[3, 2, 1].map((layer) => (
+        <span
+          key={layer}
+          aria-hidden="true"
+          className="absolute inset-0 font-display font-extrabold tracking-[-0.04em] leading-none text-[clamp(2.9rem,10.5vw,9.2rem)] pointer-events-none"
+          style={{
+            color: layer === 3 ? '#1F1304' : layer === 2 ? '#452B09' : '#734B16',
+            transform: `translate3d(0px, ${layer * 1.35}px, -${layer * 4}px)`,
+          }}
+        >
+          {letter.char}
+        </span>
+      ))}
+
+      {/* Front Aesthetic Champagne-Gold Face with Specular Rim */}
+      <span
+        className="relative block font-display font-extrabold tracking-[-0.04em] leading-none text-[clamp(2.9rem,10.5vw,9.2rem)] bg-clip-text text-transparent"
+        style={{
+          backgroundImage: letter.isPrefix
+            ? 'linear-gradient(180deg, #FFFFFF 0%, #FFF4DA 30%, #F5D791 68%, #C69341 100%)'
+            : 'linear-gradient(180deg, #FFF9EB 0%, #F5D791 38%, #DDA74F 72%, #9E6F24 100%)',
+          WebkitTextStroke: letter.isPrefix
+            ? '1px rgba(255, 250, 235, 0.42)'
+            : '0.75px rgba(255, 241, 210, 0.28)',
+          filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.85))',
+        }}
+      >
+        {letter.char}
+      </span>
+    </motion.span>
+  );
+}
+
 export default function ScrollHeroSequence({
   onScrollToCalendar,
   onScrollToServices,
@@ -79,23 +147,17 @@ export default function ScrollHeroSequence({
   const darkWipeScaleY = useTransform(smoothProgress, [0.22, 0.4], [0, 1]);
   const darkStageOpacity = useTransform(smoothProgress, [0.35, 0.42], [0, 1]);
 
-  // Stage 3 (40% -> 75%): Horizon beam, 3D wordmark rise, framing copy & metrics
+  // Stage 3 (40% -> 75%): Horizon beam, 3D wordmark assembly, framing copy & metrics
   const horizonScaleX = useTransform(smoothProgress, [0.38, 0.5], [0.04, 1]);
   const horizonOpacity = useTransform(
     smoothProgress,
     [0.38, 0.46, 0.76, 0.84],
     [0, 1, 1, 0]
   );
-  const wordmarkY = useTransform(smoothProgress, [0.43, 0.65], ['118%', '0%']);
-  const wordmarkOpacity = useTransform(
-    smoothProgress,
-    [0.43, 0.52, 0.76, 0.84],
-    [0, 1, 1, 0]
-  );
   const reflectionOpacity = useTransform(
     smoothProgress,
-    [0.48, 0.65, 0.76, 0.84],
-    [0, 0.42, 0.42, 0]
+    [0.54, 0.68, 0.76, 0.84],
+    [0, 0.36, 0.36, 0]
   );
   const framingOpacity = useTransform(
     smoothProgress,
@@ -506,54 +568,26 @@ export default function ScrollHeroSequence({
             <span className="text-[#EAD08C]">Global Creative Studio</span>
           </motion.div>
 
-          {/* CENTERPIECE: MULTI-LAYER 3D EXTRUDED WORDMARK RISING FROM HORIZON */}
+          {/* CENTERPIECE: MULTI-DIRECTIONAL 3D LETTER ASSEMBLY */}
           <div className="relative w-full max-w-7xl mx-auto flex flex-col items-center justify-center my-auto">
-            {/* Upper Mask Container: letters rise smoothly from behind the horizon */}
-            <div className="w-full overflow-hidden flex justify-center pb-1 sm:pb-2">
-              <motion.div
-                style={{
-                  y: wordmarkY,
-                  opacity: wordmarkOpacity,
-                }}
+            {/* Wordmark Container (unclipped so letters fly in from all directions) */}
+            <div className="w-full flex justify-center pb-2 sm:pb-3">
+              <div
                 className="relative flex items-baseline justify-center select-none"
+                style={{
+                  transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  transformStyle: 'preserve-3d',
+                  transition: 'transform 0.25s ease-out',
+                }}
               >
-                <div
-                  className="relative"
-                  style={{
-                    transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                    transformStyle: 'preserve-3d',
-                    transition: 'transform 0.25s ease-out',
-                  }}
-                >
-                  {/* 3D Extruded Depth Stack Layers */}
-                  {[5, 4, 3, 2, 1].map((layer) => (
-                    <span
-                      key={layer}
-                      aria-hidden="true"
-                      className="absolute inset-0 font-display font-extrabold tracking-tight leading-none text-[clamp(3rem,11vw,9.5rem)] pointer-events-none"
-                      style={{
-                        color: layer > 3 ? '#291804' : layer > 1 ? '#4F320B' : '#7D5117',
-                        transform: `translate3d(0px, ${layer * 2.2}px, -${layer * 6}px)`,
-                      }}
-                    >
-                      AJDesigners.
-                    </span>
-                  ))}
-
-                  {/* Front Specular Metallic Gold Face */}
-                  <span
-                    className="relative block font-display font-extrabold tracking-tight leading-none text-[clamp(3rem,11vw,9.5rem)] bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(180deg, #FFFDF7 0%, #FFF1D2 20%, #F5D791 48%, #DDA74F 76%, #9E6F24 100%)',
-                      filter: 'drop-shadow(0 18px 34px rgba(0,0,0,0.92))',
-                    }}
-                  >
-                    AJDesigners
-                    <span className="text-[#FFF1D2]">.</span>
-                  </span>
-                </div>
-              </motion.div>
+                {WORDMARK_LETTERS.map((letter, idx) => (
+                  <AnimatedWordmarkLetter
+                    key={idx}
+                    letter={letter}
+                    smoothProgress={smoothProgress}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* RAZOR-SHARP HORIZON LIGHT BEAM + VOLUMETRIC BLOOM */}
@@ -597,12 +631,12 @@ export default function ScrollHeroSequence({
                 className="select-none"
               >
                 <span
-                  className="block font-display font-extrabold tracking-tight leading-none text-[clamp(3rem,11vw,9.5rem)] bg-gradient-to-b from-[#F5D791] to-[#9E6F24] bg-clip-text text-transparent blur-[2.5px]"
+                  className="block font-display font-extrabold tracking-[-0.04em] leading-none text-[clamp(2.9rem,10.5vw,9.2rem)] bg-gradient-to-b from-[#FFF1D2] via-[#F5D791] to-[#9E6F24] bg-clip-text text-transparent blur-[2.5px]"
                   style={{
                     transform: 'scaleY(-0.68) translateY(18%)',
                   }}
                 >
-                  AJDesigners.
+                  AJDesigners
                 </span>
               </motion.div>
             </div>

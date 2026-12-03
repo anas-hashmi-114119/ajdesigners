@@ -1,77 +1,19 @@
-import React, { useState, useRef, useEffect } from 'react';
-import gsap from 'gsap';
+import React, { useState } from 'react';
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
 import AuthorityGuides from '../components/home/AuthorityGuides';
 import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
-import HeroCanvasShader from '../components/common/HeroCanvasShader';
-import HeroVisualMotionCard from '../components/home/HeroVisualMotionCard';
+import ScrollHeroSequence from '../components/home/ScrollHeroSequence';
 import TargetClientSolutions from '../components/home/TargetClientSolutions';
 import HorizontalServicesStage from '../components/home/HorizontalServicesStage';
 import InteractiveWorkflowPipeline from '../components/home/InteractiveWorkflowPipeline';
 import MeetTheTeam from '../components/home/MeetTheTeam';
 import ClientReviewsShowcase from '../components/home/ClientReviewsShowcase';
 
-// Smooth GPU-accelerated Number Count-Up for Hero Stats
-function StatCounter({ target, suffix = '', prefix = '', duration = 1600 }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTimestamp = null;
-    let frameId;
-
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      // easeOutCubic
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(easeProgress * target));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(step);
-      } else {
-        setCount(target);
-      }
-    };
-
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
-  }, [target, duration]);
-
-  return <span>{prefix}{count}{suffix}</span>;
-}
-
 export default function HomePage() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
-  const heroLeftRef = useRef(null);
-  const heroCardRef = useRef(null);
-
-  // Staggered Entrance Animations on Initial Page Load
-  useEffect(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-    if (heroLeftRef.current) {
-      tl.fromTo(
-        heroLeftRef.current.children,
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, delay: 0.05 }
-      );
-    }
-
-    if (heroCardRef.current) {
-      tl.fromTo(
-        heroCardRef.current,
-        { opacity: 0, y: 24, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'power2.out' },
-        '-=0.7'
-      );
-    }
-  }, []);
 
   const handleScrollToCalendar = (e) => {
     e.preventDefault();
@@ -112,121 +54,62 @@ export default function HomePage() {
   return (
     <div className="bg-[#070709] text-gray-100 min-h-screen">
       {/* ========================================================= */}
-      {/* 1. HERO SECTION                                           */}
+      {/* 1. MULTI-STAGE SCROLL-SCRUBBED HERO CHOREOGRAPHY          */}
       {/* ========================================================= */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
-        {/* Real-time WebGL / Canvas interactive liquid wave background */}
-        <HeroCanvasShader />
+      <ScrollHeroSequence
+        onScrollToCalendar={handleScrollToCalendar}
+        onScrollToServices={handleScrollToServices}
+      />
 
-        {/* Ambient Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-gold-500/10 rounded-full blur-[150px] pointer-events-none -z-10" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Hero Left Copy */}
-            <div ref={heroLeftRef} className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
-                <span>END-TO-END DIGITAL & CREATIVE GROWTH</span>
-              </div>
-
-              {/* Massive Headline with Responsive Clamp & Tight Line-height */}
-              <h1 className="text-[clamp(2.5rem,4.2vw,3.75rem)] font-display font-extrabold tracking-tight text-white leading-[1.1]">
-                Stop the Scroll. <br />
-                <span className="gradient-text">Scale Your Brand.</span>
-              </h1>
-
-              {/* Concise Subheadline constrained to max-w-[520px] */}
-              <p className="text-sm sm:text-base text-gray-300 max-w-[520px] mx-auto lg:mx-0 leading-relaxed font-normal">
-                We engineer high-converting AI creative production, full-funnel social media management, and performance campaigns that turn passive scrollers into high-ticket clients worldwide.
-              </p>
-
-              {/* Single Horizontal Row CTAs (whitespace-nowrap with hover glow & micro-interactions) */}
-              <div className="pt-2 flex flex-row items-center justify-center lg:justify-start gap-3 whitespace-nowrap overflow-x-auto sm:overflow-visible pb-2 sm:pb-0 scrollbar-none">
-                {/* 1. Primary Strategy Call CTA */}
-                <a
-                  href="#booking-calendar"
-                  onClick={handleScrollToCalendar}
-                  data-cursor-text="BOOK CALL"
-                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-white/30 shrink-0 shadow-lg"
-                >
-                  <Calendar className="w-4 h-4 shrink-0" />
-                  <span>Book a Free Strategy Call</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </a>
-
-                {/* 2. Secondary Explore Services CTA */}
-                <a
-                  href="#services-section"
-                  onClick={handleScrollToServices}
-                  data-cursor-text="SERVICES"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-gray-200 bg-[#111116] hover:bg-[#181820] hover:text-white border border-white/[0.08] hover:border-gold-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shrink-0"
-                >
-                  <span>Explore Services</span>
-                  <ArrowUpRight className="w-4 h-4 text-gray-400 shrink-0" />
-                </a>
-              </div>
-
-              {/* Social Proof Strip with Live Count-Up Animations */}
-              <div className="pt-8 border-t border-white/[0.08] grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
-                <div>
-                  <div className="text-2xl sm:text-3xl font-display font-extrabold text-gold-400">
-                    <StatCounter target={180} suffix="+" />
-                  </div>
-                  <div className="text-xs text-gray-400 font-medium mt-0.5">
-                    Clients Unblocked
-                  </div>
-                </div>
-                <div className="border-x border-white/[0.08] px-3">
-                  <div className="text-2xl sm:text-3xl font-display font-extrabold text-gold-400">
-                    <StatCounter target={48} suffix="hr" />
-                  </div>
-                  <div className="text-xs text-gray-400 font-medium mt-0.5">
-                    Average Turnaround
-                  </div>
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-display font-extrabold text-gold-400">
-                    <StatCounter target={2} suffix="x" />
-                  </div>
-                  <div className="text-xs text-gray-400 font-medium mt-0.5">
-                    Growth Rate
-                  </div>
-                </div>
-              </div>
+      {/* ========================================================= */}
+      {/* 2. LIGHT-THEMED PORTAL UNVEIL & KINETIC SERVICE MARQUEE   */}
+      {/* ========================================================= */}
+      <section className="relative bg-[#FDFBF7] text-[#070709] border-t border-[#C69341]/25 overflow-hidden">
+        {/* Unveiled Light-Theme Value Transition Strip */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#070709]/5 border border-[#C69341]/30 text-[#9E6F24] text-[11px] font-mono font-bold uppercase tracking-widest">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C69341]" />
+                Full-Stack Growth Architecture
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold tracking-tight text-[#070709] leading-tight">
+                Creative Velocity Engineered for{' '}
+                <span className="bg-gradient-to-r from-[#9E6F24] via-[#C69341] to-[#DDA74F] bg-clip-text text-transparent">
+                  Category Leaders.
+                </span>
+              </h2>
             </div>
-
-            {/* Hero Right Visual Motion Card (3D Tilt, Live SVG Chart, Video Preview & ROAS Gauge) */}
-            <div ref={heroCardRef} className="lg:col-span-5 relative">
-              <HeroVisualMotionCard />
-            </div>
+            <p className="text-sm text-[#334155] max-w-md leading-relaxed font-medium">
+              From AI UGC ad sprints to full-funnel brand flagships, every deliverable is built to convert global attention into measurable revenue.
+            </p>
           </div>
         </div>
-      </section>
 
-      {/* ========================================================= */}
-      {/* 2. BOLD KINETIC SERVICE MARQUEE                           */}
-      {/* ========================================================= */}
-      <section className="py-6 bg-[#070709] border-y border-white/[0.08] overflow-hidden">
-        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-gray-200">
-              <span className="hover:text-gold-400 transition-colors">AI UGC Ads</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
-              <span className="hover:text-champagne transition-colors">Social Media Management</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
-              <span className="hover:text-gold-400 transition-colors">Content Creation</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
-              <span className="hover:text-champagne transition-colors">Paid Campaigns</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
-              <span className="hover:text-gold-400 transition-colors">Graphic Design & Branding</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
-              <span className="hover:text-champagne transition-colors">Web & Landing Pages</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
-            </div>
-          ))}
+        {/* Light-Themed Kinetic Service Marquee */}
+        <div className="py-6 border-y border-[#C69341]/25 bg-[#F9F3E5]/70 overflow-hidden">
+          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#070709]">
+                <span className="hover:text-[#C69341] transition-colors">AI UGC Ads</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#9E6F24] transition-colors">Social Media Management</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69341] transition-colors">Content Creation</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#9E6F24] transition-colors">Paid Campaigns</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69341] transition-colors">Graphic Design & Branding</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#9E6F24] transition-colors">Web & Landing Pages</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+              </div>
+            ))}
+          </div>
         </div>
+
+        {/* Smooth Transition Bridge into Dark Obsidian TargetClientSolutions */}
+        <div className="h-16 bg-gradient-to-b from-[#FDFBF7] to-[#070709]" />
       </section>
 
       {/* ========================================================= */}

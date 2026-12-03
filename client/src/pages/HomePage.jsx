@@ -8,6 +8,7 @@ import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
 import ScrollHeroSequence from '../components/home/ScrollHeroSequence';
 import TargetClientSolutions from '../components/home/TargetClientSolutions';
 import HorizontalServicesStage from '../components/home/HorizontalServicesStage';
+import TunnelShowcase3D from '../components/home/TunnelShowcase3D';
 import InteractiveWorkflowPipeline from '../components/home/InteractiveWorkflowPipeline';
 import MeetTheTeam from '../components/home/MeetTheTeam';
 import ClientReviewsShowcase from '../components/home/ClientReviewsShowcase';
@@ -94,6 +95,11 @@ export default function HomePage() {
       {/* 4. PINNED BIDIRECTIONAL HORIZONTAL SCROLL SERVICES STAGE  */}
       {/* ========================================================= */}
       <HorizontalServicesStage />
+
+      {/* ========================================================= */}
+      {/* 4.5. 3D SCROLL-DRIVEN AI SHOWCASE TUNNEL                  */}
+      {/* ========================================================= */}
+      <TunnelShowcase3D />
 
       {/* ========================================================= */}
       {/* 5. "HOW IT WORKS" (5-STEP HORIZONTAL WORKFLOW PIPELINE)  */}

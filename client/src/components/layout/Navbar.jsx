@@ -137,7 +137,7 @@ export default function Navbar() {
             }}
             data-navbar-logo="true"
             data-cursor-text="HOME"
-            className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
+            className="flex items-center gap-0.5 sm:gap-1 group shrink-0"
           >
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center shrink-0">
               {/* Soft Champagne Backlight so dark A & outline pop cleanly on #070709 */}
@@ -155,7 +155,7 @@ export default function Navbar() {
               />
             </div>
 
-            <div className="flex flex-col">
+            <div className="flex flex-col -ml-1 sm:-ml-1.5">
               <span className="font-display font-extrabold text-lg sm:text-xl md:text-[22px] tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
                 Designers<span className="text-gold-500">.</span>
               </span>

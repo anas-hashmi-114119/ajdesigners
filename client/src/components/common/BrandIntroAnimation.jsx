@@ -113,7 +113,7 @@ export default function BrandIntroAnimation() {
             duration: 1.1,
             ease: [0.76, 0, 0.24, 1],
           }}
-          className="relative flex items-center gap-3 sm:gap-4 px-2 origin-center will-change-transform"
+          className="relative flex items-center gap-0.5 sm:gap-1 px-2 origin-center will-change-transform"
         >
           {/* Masked Baseline Reveal for AJ Logo */}
           <div className="overflow-hidden py-1">
@@ -143,7 +143,7 @@ export default function BrandIntroAnimation() {
           </div>
 
           {/* Masked Baseline Reveal for Designers Wordmark */}
-          <div className="overflow-hidden py-1">
+          <div className="overflow-hidden py-1 -ml-1 sm:-ml-2">
             <motion.div
               initial={{ y: '115%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}

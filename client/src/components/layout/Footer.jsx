@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/[0.08]">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" data-cursor-text="HOME" className="flex items-center gap-3 group">
+            <Link to="/" data-cursor-text="HOME" className="flex items-center gap-1 group">
               <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
                 <span
                   className="absolute inset-0 rounded-full blur-md opacity-70 pointer-events-none"
@@ -31,7 +31,7 @@ export default function Footer() {
                   className="relative w-full h-full object-contain brightness-110 drop-shadow-[0_0_12px_rgba(245,215,145,0.35)] group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col -ml-1">
                 <span className="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
                   Designers<span className="text-[#C69341]">.</span>
                 </span>

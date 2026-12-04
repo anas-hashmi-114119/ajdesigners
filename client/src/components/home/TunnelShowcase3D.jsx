@@ -231,9 +231,10 @@ export default function TunnelShowcase3D() {
     scene.background = new THREE.Color(0x0a0a0e);
     scene.fog = new THREE.FogExp2(0x0a0a0e, 0.0155);
 
+    const aspect = host.clientWidth / Math.max(1, host.clientHeight);
     const camera = new THREE.PerspectiveCamera(
-      56,
-      host.clientWidth / host.clientHeight,
+      aspect < 0.8 ? 72 : 56,
+      aspect,
       0.1,
       145
     );
@@ -243,7 +244,7 @@ export default function TunnelShowcase3D() {
       antialias: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -598,7 +599,9 @@ export default function TunnelShowcase3D() {
 
     const handleResize = () => {
       if (!host) return;
-      camera.aspect = host.clientWidth / host.clientHeight;
+      const nextAspect = host.clientWidth / Math.max(1, host.clientHeight);
+      camera.fov = nextAspect < 0.8 ? 72 : 56;
+      camera.aspect = nextAspect;
       camera.updateProjectionMatrix();
       renderer.setSize(host.clientWidth, host.clientHeight);
     };
@@ -629,12 +632,12 @@ export default function TunnelShowcase3D() {
           ? -rawProgress * 100
           : -(80 + ((rawProgress - 0.8) / 0.2) * 20);
 
-      const zLerp = hoveredIdRef.current ? 0.04 : 0.09;
+      const zLerp = hoveredIdRef.current ? 0.12 : 0.55;
       currentZ += (targetZ - currentZ) * zLerp;
       camera.position.z = currentZ;
 
-      currentYaw += (targetYaw - currentYaw) * 0.08;
-      currentPitch += (targetPitch - currentPitch) * 0.08;
+      currentYaw += (targetYaw - currentYaw) * 0.14;
+      currentPitch += (targetPitch - currentPitch) * 0.14;
       camera.rotation.order = 'YXZ';
       camera.rotation.y = currentYaw;
       camera.rotation.x = currentPitch;
@@ -753,9 +756,10 @@ export default function TunnelShowcase3D() {
 
   return (
     <section
+      id="showcase-tunnel"
       ref={trackRef}
       aria-label="3D Showcase Tunnel"
-      className="relative w-full h-[450vh] bg-[#070709]"
+      className="relative w-full h-[380vh] bg-[#070709]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#070709]">
         <div

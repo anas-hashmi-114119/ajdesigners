@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import ScrollToTop from './components/common/ScrollToTop';
 import FloatingWhatsApp from './components/common/FloatingWhatsApp';
 import SmoothScrollProvider from './components/common/SmoothScrollProvider';
+import BrandIntroAnimation from './components/common/BrandIntroAnimation';
 import CustomCursor from './components/common/CustomCursor';
 import GrainOverlay from './components/common/GrainOverlay';
 import FluidBackgroundCanvas from './components/common/FluidBackgroundCanvas';
@@ -40,6 +41,7 @@ function PublicLayout() {
   return (
     <ErrorBoundary>
       <SmoothScrollProvider>
+        <BrandIntroAnimation />
         <FluidBackgroundCanvas />
         <GrainOverlay />
         <CustomCursor />

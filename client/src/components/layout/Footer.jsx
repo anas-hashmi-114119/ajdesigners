@@ -17,14 +17,28 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" data-cursor-text="HOME" className="flex items-center gap-3 group">
-              <img
-                src="/logo.png"
-                alt="AJDesigners Logo"
-                className="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(198,147,65,0.35)] group-hover:scale-105 transition-transform duration-300"
-              />
-              <span className="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-gold-400 transition-colors">
-                AJDesigners<span className="text-[#C69341]">.</span>
-              </span>
+              <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+                <span
+                  className="absolute inset-0 rounded-full blur-md opacity-70 pointer-events-none"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(255,241,210,0.24) 0%, rgba(198,147,65,0.10) 55%, transparent 75%)',
+                  }}
+                />
+                <img
+                  src="/logo.png"
+                  alt="AJ Designers Logo"
+                  className="relative w-full h-full object-contain brightness-110 drop-shadow-[0_0_12px_rgba(245,215,145,0.35)] group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
+                  Designers<span className="text-[#C69341]">.</span>
+                </span>
+                <span className="text-[9px] tracking-[0.12em] uppercase text-gray-400 font-semibold mt-1">
+                  AI-Powered Creative &amp; Marketing Agency
+                </span>
+              </div>
             </Link>
 
             <p className="text-sm text-gray-400 max-w-sm leading-relaxed">

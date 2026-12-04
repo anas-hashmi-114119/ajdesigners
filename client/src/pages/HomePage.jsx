@@ -63,27 +63,30 @@ export default function HomePage() {
       />
 
       {/* ========================================================= */}
-      {/* 2. BOLD KINETIC SERVICE MARQUEE                           */}
+      {/* 2. BOLD KINETIC SERVICE MARQUEE (SEAMLESS #FDFBF7 EXIT)   */}
       {/* ========================================================= */}
-      <section className="py-6 bg-[#070709] border-y border-white/[0.08] overflow-hidden">
-        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-gray-200">
-              <span className="hover:text-gold-400 transition-colors">AI UGC Ads</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
-              <span className="hover:text-champagne transition-colors">Social Media Management</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
-              <span className="hover:text-gold-400 transition-colors">Content Creation</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
-              <span className="hover:text-champagne transition-colors">Paid Campaigns</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
-              <span className="hover:text-gold-400 transition-colors">Graphic Design & Branding</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-glow-gold shrink-0" />
-              <span className="hover:text-champagne transition-colors">Web & Landing Pages</span>
-              <span className="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-glow-gold shrink-0" />
-            </div>
-          ))}
+      <section className="bg-[#FDFBF7] overflow-hidden">
+        <div className="py-6 border-y border-[#C69341]/25 bg-[#FDFBF7]">
+          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#070709]">
+                <span className="hover:text-[#C69341] transition-colors">AI UGC Ads</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#9E6F24] transition-colors">Social Media Management</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69341] transition-colors">Content Creation</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#9E6F24] transition-colors">Paid Campaigns</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69341] transition-colors">Graphic Design & Branding</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#9E6F24] transition-colors">Web & Landing Pages</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+              </div>
+            ))}
+          </div>
         </div>
+        <div className="h-14 bg-gradient-to-b from-[#FDFBF7] to-[#070709]" />
       </section>
 
       {/* ========================================================= */}

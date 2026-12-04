@@ -1,36 +1,40 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from 'framer-motion';
 import {
   Users2,
-  Zap,
-  Play,
-  ArrowUpRight,
-  Globe2,
-  Layers,
+  Camera,
+  Video,
   Sparkles,
+  Palette,
+  Film,
+  Share2,
+  Briefcase,
+  Layers,
   ArrowRight,
-  Clock,
-  TrendingUp,
 } from 'lucide-react';
 
 /**
  * Pinned Scroll-Driven Split-Card Target Client Solutions
  *
- * Sticky/Pinned Scroll Behavior:
- * 1. Arrives in viewport as ONE single unified card with the Main Heading over it.
- * 2. Pins in place (does not move down the page while splitting).
- * 3. User has scroll runway (0.0 to 0.20 progress) to comfortably read the heading and subtitle.
- * 4. As user continues scrolling (0.20 to 0.75 progress), the heading overlay dissolves and the
- *    card splits apart into two beautifully transitioned cards (Left: Startups, Right: Brands).
- * 5. Once fully split (progress >= 0.75), the section holds and then unpins naturally as user
- *    scrolls down into the next section.
- * 6. Scrolling back up reverses the sequence smoothly, merging back into ONE card.
- * 7. Text is 100% vector-crisp (zero 2D/3D rotations, pure X-axis translation).
+ * Presents AJ Designers' 4 core US-market industry segments:
+ * 1. E-commerce & DTC Brands (Left Split Card)
+ * 2. Beauty & Lifestyle Brands (Right Split Card)
+ * 3. Growing Businesses (Adjacent Industry Panel)
+ * 4. Creative & Marketing Agencies (Adjacent Industry Panel)
  */
 export default function TargetClientSolutions({ onScrollToCalendar }) {
   const trackRef = useRef(null);
   const leftSheenRef = useRef(null);
   const rightSheenRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
   const [isDesktop, setIsDesktop] = useState(() => {
     if (typeof window !== 'undefined') {
       return window.innerWidth >= 768;
@@ -38,7 +42,6 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
     return true;
   });
 
-  // Responsive breakpoint detector
   useEffect(() => {
     const handleResize = () => {
       setIsDesktop(window.innerWidth >= 768);
@@ -48,75 +51,56 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Track scroll through the pinned runway (start when top reaches viewport top, ends when bottom reaches viewport bottom)
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ['start start', 'end end'],
   });
 
-  // Smooth spring physics for scrubbing
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 26,
     restDelta: 0.001,
   });
 
-  // Desktop Split Animation Transforms
-  // Phase 1 (0.0 -> 0.20): Card stays unified so user reads heading comfortably
-  // Phase 2 (0.20 -> 0.75): Card smoothly splits apart while pinned
-  // Phase 3 (0.75 -> 1.0): Fully split, holds until unpinning
   const leftX = useTransform(smoothProgress, [0, 0.2, 0.75, 1], [0, 0, -22, -22]);
   const rightX = useTransform(smoothProgress, [0, 0.2, 0.75, 1], [0, 0, 22, 22]);
 
-  // Subtle cross-oriented fan rotation (cross-angled posture after splitting)
-  const leftRotate = useTransform(smoothProgress, [0, 0.2, 0.75, 1], [0, 0, -2.8, -2.8]);
-  const rightRotate = useTransform(smoothProgress, [0, 0.2, 0.75, 1], [0, 0, 2.8, 2.8]);
+  const leftRotate = useTransform(smoothProgress, [0, 0.2, 0.75, 1], [0, 0, -2.5, -2.5]);
+  const rightRotate = useTransform(smoothProgress, [0, 0.2, 0.75, 1], [0, 0, 2.5, 2.5]);
 
-  // Main Heading Overlay over unified card:
-  // Visible from 0 to 0.20, dissolves smoothly between 0.20 and 0.45
   const overlayOpacity = useTransform(smoothProgress, [0, 0.2, 0.45, 1], [1, 1, 0, 0]);
-  const overlayScale = useTransform(smoothProgress, [0, 0.2, 0.45, 1], [1, 1, 0.92, 0.92]);
+  const overlayScale = useTransform(smoothProgress, [0, 0.2, 0.45, 1], [1, 1, 0.94, 0.94]);
   const overlayY = useTransform(smoothProgress, [0, 0.2, 0.45, 1], [0, 0, -18, -18]);
-  const overlayPointerEvents = useTransform(smoothProgress, (v) => (v > 0.35 ? 'none' : 'auto'));
+  const overlayPointerEvents = useTransform(smoothProgress, (v) =>
+    v > 0.35 ? 'none' : 'auto'
+  );
 
-  // Inner card content opacity: reveals as overlay dissolves
-  const cardContentOpacity = useTransform(smoothProgress, [0, 0.22, 0.6, 1], [0.3, 0.3, 1, 1]);
+  const cardContentOpacity = useTransform(smoothProgress, [0, 0.22, 0.58, 1], [0.28, 0.28, 1, 1]);
+  const secondaryStripOpacity = useTransform(smoothProgress, [0, 0.35, 0.68, 1], [0, 0, 1, 1]);
+  const secondaryStripY = useTransform(smoothProgress, [0, 0.35, 0.68, 1], [18, 18, 0, 0]);
 
-  // Zero re-render spotlight sheen handlers
-  const handleLeftMouseMove = (e) => {
-    if (!leftSheenRef.current) return;
+  const handleSheenMove = (ref) => (e) => {
+    if (!ref.current || prefersReducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
-    leftSheenRef.current.style.opacity = '1';
-    leftSheenRef.current.style.background = `radial-gradient(350px circle at ${x}% ${y}%, rgba(198, 147, 65, 0.15), transparent 70%)`;
+    ref.current.style.opacity = '1';
+    ref.current.style.background = `radial-gradient(350px circle at ${x}% ${y}%, rgba(198, 147, 65, 0.15), transparent 70%)`;
   };
 
-  const handleLeftMouseLeave = () => {
-    if (leftSheenRef.current) {
-      leftSheenRef.current.style.opacity = '0';
+  const handleSheenLeave = (ref) => () => {
+    if (ref.current) {
+      ref.current.style.opacity = '0';
     }
   };
 
-  const handleRightMouseMove = (e) => {
-    if (!rightSheenRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    rightSheenRef.current.style.opacity = '1';
-    rightSheenRef.current.style.background = `radial-gradient(350px circle at ${x}% ${y}%, rgba(198, 147, 65, 0.15), transparent 70%)`;
-  };
-
-  const handleRightMouseLeave = () => {
-    if (rightSheenRef.current) {
-      rightSheenRef.current.style.opacity = '0';
-    }
-  };
+  const useDesktopSplit = isDesktop && !prefersReducedMotion;
 
   return (
-    <div
+    <section
       ref={trackRef}
-      className={`relative ${isDesktop ? 'h-[220vh]' : 'h-auto py-16'}`}
+      aria-label="Target Client Solutions"
+      className={`relative ${useDesktopSplit ? 'h-[220vh]' : 'h-auto py-16'}`}
       style={{
         WebkitFontSmoothing: 'antialiased',
         MozOsxFontSmoothing: 'grayscale',
@@ -126,20 +110,25 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
       {/* Pinned/Sticky Viewport Container (Locks in place on desktop while splitting) */}
       <div
         className={`${
-          isDesktop ? 'sticky top-16 lg:top-20 py-8' : 'relative'
+          useDesktopSplit ? 'sticky top-14 lg:top-16 py-6' : 'relative'
         } max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full`}
       >
-        {/* Mobile-Only Heading (Cards stack cleanly on mobile) */}
-        <div className="md:hidden text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3">
+        {/* Mobile & Reduced-Motion Header */}
+        <div
+          className={`${
+            useDesktopSplit ? 'md:hidden' : 'block'
+          } text-center max-w-2xl mx-auto mb-10`}
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Users2 className="w-3.5 h-3.5" />
             <span>Target Client Solutions</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight leading-tight">
-            Tailored Creative Engines for Ambitious Operators.
+            Creative Built for Brands That Want to{' '}
+            <span className="gradient-text">Stand Out.</span>
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-gray-300 leading-relaxed">
-            From startup sprint velocity to enterprise omnichannel scale.
+            From emerging product brands to established businesses, we create compelling visuals and social content tailored to your audience.
           </p>
         </div>
 
@@ -147,64 +136,62 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
         <div className="relative max-w-[960px] mx-auto">
           {/* ========================================================= */}
           {/* MAIN HEADING OVERLAY (Written OVER the unified card)       */}
-          {/* Holds in place (0 -> 0.20) then dissolves as cards split  */}
           {/* ========================================================= */}
-          <motion.div
-            style={{
-              opacity: overlayOpacity,
-              scale: overlayScale,
-              y: overlayY,
-              pointerEvents: overlayPointerEvents,
-            }}
-            className="hidden md:flex absolute inset-0 z-30 flex-col items-center justify-center p-8 text-center bg-[#070709]/92 backdrop-blur-[6px] rounded-3xl border border-white/[0.14] shadow-2xl transition-all"
-          >
-            {/* Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs font-mono font-bold uppercase tracking-wider shadow-md mb-4">
-              <Users2 className="w-4 h-4 text-gold-400" />
-              <span>Target Client Solutions</span>
-            </div>
+          {useDesktopSplit && (
+            <motion.div
+              style={{
+                opacity: overlayOpacity,
+                scale: overlayScale,
+                y: overlayY,
+                pointerEvents: overlayPointerEvents,
+              }}
+              className="hidden md:flex absolute inset-0 z-30 flex-col items-center justify-center p-8 text-center bg-[#070709]/92 backdrop-blur-[8px] rounded-3xl border border-gold-500/20 shadow-2xl"
+            >
+              {/* Eyebrow Pill */}
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs font-mono font-bold uppercase tracking-wider shadow-md mb-4">
+                <Users2 className="w-4 h-4 text-gold-400" />
+                <span>Target Client Solutions</span>
+              </div>
 
-            {/* Main Prominent Headline */}
-            <h2 className="text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight leading-tight max-w-2xl">
-              Tailored Creative Engines for <br />
-              <span className="gradient-text">Ambitious Operators.</span>
-            </h2>
+              {/* Main Prominent Headline */}
+              <h2 className="text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight leading-tight max-w-2xl">
+                Creative Built for Brands That Want to{' '}
+                <span className="gradient-text">Stand Out.</span>
+              </h2>
 
-            {/* Subtitle */}
-            <p className="mt-3.5 text-sm lg:text-base text-gray-200 max-w-lg leading-relaxed font-normal">
-              Choose Your Growth Engine: Validating startup velocity or scaling an established global enterprise.
-            </p>
+              {/* Supporting Subtext */}
+              <p className="mt-3.5 text-sm lg:text-base text-gray-200 max-w-xl leading-relaxed font-normal">
+                From emerging product brands to established businesses, we create compelling visuals and social content tailored to your audience.
+              </p>
 
-            {/* Dynamic Scroll Indicator */}
-            <div className="mt-6 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/[0.12] text-xs font-mono text-gray-300 shadow-inner">
-              <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
-              <span>Scroll to split solutions</span>
-              <span className="text-gold-400 font-bold text-sm animate-bounce">↓</span>
-            </div>
-          </motion.div>
+              {/* Dynamic Scroll Indicator */}
+              <div className="mt-6 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/[0.12] text-xs font-mono text-gray-200 shadow-inner">
+                <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
+                <span>Scroll to split solutions</span>
+                <span className="text-gold-400 font-bold text-sm animate-bounce">↓</span>
+              </div>
+            </motion.div>
+          )}
 
           {/* ========================================================= */}
-          {/* DUAL SPLIT CARDS (Left: Startups, Right: Brands)          */}
+          {/* DUAL SPLIT CARDS (E-commerce & DTC | Beauty & Lifestyle)  */}
           {/* ========================================================= */}
           <div className="flex flex-col md:flex-row items-stretch justify-center relative">
             {/* ------------------------------------------------------- */}
-            {/* LEFT CARD: For Startups & SaaS                          */}
+            {/* LEFT CARD: E-commerce & DTC Brands                      */}
             {/* ------------------------------------------------------- */}
             <motion.div
-              data-cursor-text="STARTUPS"
-              onMouseMove={handleLeftMouseMove}
-              onMouseLeave={handleLeftMouseLeave}
+              data-cursor-text="E-COMMERCE"
+              onMouseMove={handleSheenMove(leftSheenRef)}
+              onMouseLeave={handleSheenLeave(leftSheenRef)}
               style={{
-                x: isDesktop ? leftX : 0,
-                rotate: isDesktop ? leftRotate : 0,
+                x: useDesktopSplit ? leftX : 0,
+                rotate: useDesktopSplit ? leftRotate : 0,
                 transformOrigin: 'bottom right',
               }}
               className="w-full md:w-1/2 rounded-3xl bg-[#111116] border border-white/[0.1] hover:border-gold-500/50 p-6 flex flex-col justify-between group relative overflow-hidden shadow-2xl mb-6 md:mb-0 transition-colors duration-300 transform-gpu"
             >
-              {/* Ambient Radial Hover Backlight */}
               <div className="absolute top-0 right-0 w-52 h-52 bg-gold-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-gold-500/20 transition-all duration-500" />
-
-              {/* Dynamic Cursor Spotlight Sheen */}
               <div
                 ref={leftSheenRef}
                 className="absolute inset-0 pointer-events-none transition-opacity duration-200 opacity-0"
@@ -212,121 +199,93 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
 
               <motion.div
                 style={{
-                  opacity: isDesktop ? cardContentOpacity : 1,
+                  opacity: useDesktopSplit ? cardContentOpacity : 1,
                 }}
                 className="relative z-10 flex flex-col h-full justify-between"
               >
                 <div>
-                  {/* 1. Top Visual Banner: 180px Dark SaaS Motion Showcase */}
-                  <div className="h-[180px] w-full rounded-2xl overflow-hidden relative bg-[#0B0D13] border border-white/[0.08] group-hover:border-gold-500/40 transition-all duration-300 mb-5">
-                    <div className="absolute inset-0 p-4 flex flex-col justify-between group-hover:scale-105 transition-transform duration-500">
-                      {/* Mockup Mini Header */}
+                  {/* Top Visual Preview: Product Visuals & AI Ad Creatives */}
+                  <div className="h-[164px] w-full rounded-2xl overflow-hidden relative bg-[#0B0D13] border border-white/[0.08] group-hover:border-gold-500/40 transition-all duration-300 mb-5">
+                    <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-red-400" />
-                          <span className="w-2 h-2 rounded-full bg-yellow-400" />
-                          <span className="w-2 h-2 rounded-full bg-green-400" />
-                          <span className="text-[11px] font-mono text-gray-300 ml-1.5 font-semibold">
-                            saas-acquisition.live
-                          </span>
-                        </div>
-                        <span className="text-[9px] font-mono text-gold-400 bg-gold-500/15 border border-gold-500/30 px-2 py-0.5 rounded-full font-bold">
-                          SPRINT S4
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-gold-300 font-bold">
+                          E-COMMERCE &amp; DTC
+                        </span>
+                        <span className="text-[9px] font-mono text-[#FDFBF7]/85 bg-gold-500/15 border border-gold-500/30 px-2 py-0.5 rounded-full font-semibold">
+                          PRODUCT CREATIVE
                         </span>
                       </div>
 
-                      {/* SVG Vector Growth Chart (Needle-sharp vector lines) */}
-                      <div className="relative h-20 w-full my-auto">
-                        <svg
-                          className="w-full h-full overflow-visible"
-                          viewBox="0 0 320 70"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <defs>
-                            <linearGradient id="saasCurveGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#C69341" stopOpacity="0.45" />
-                              <stop offset="100%" stopColor="#C69341" stopOpacity="0.0" />
-                            </linearGradient>
-                          </defs>
-                          <path
-                            d="M 5 62 Q 55 54, 105 44 T 210 24 T 315 8 L 315 68 L 5 68 Z"
-                            fill="url(#saasCurveGrad)"
-                          />
-                          <path
-                            d="M 5 62 Q 55 54, 105 44 T 210 24 T 315 8"
-                            stroke="#DDA74F"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                          />
-                          <circle cx="105" cy="44" r="3.5" fill="#C69341" stroke="#FFFFFF" strokeWidth="1.5" />
-                          <circle cx="210" cy="24" r="3.5" fill="#EAD08C" stroke="#FFFFFF" strokeWidth="1.5" />
-                          <circle cx="315" cy="8" r="5.5" fill="#C69341" className="animate-ping" />
-                          <circle cx="315" cy="8" r="3.5" fill="#F5D791" stroke="#FFFFFF" strokeWidth="2" />
-                        </svg>
+                      {/* 3-Pillar Creative Output Strip */}
+                      <div className="grid grid-cols-3 gap-2 my-auto">
+                        <div className="p-2.5 rounded-xl bg-[#141318] border border-gold-500/20 text-center">
+                          <Camera className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                          <span className="block text-[10px] font-semibold text-[#FDFBF7] leading-tight">
+                            1 Photo → Scenes
+                          </span>
+                        </div>
+                        <div className="p-2.5 rounded-xl bg-[#141318] border border-gold-500/20 text-center">
+                          <Video className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                          <span className="block text-[10px] font-semibold text-[#FDFBF7] leading-tight">
+                            AI UGC Video Ads
+                          </span>
+                        </div>
+                        <div className="p-2.5 rounded-xl bg-[#141318] border border-gold-500/20 text-center">
+                          <Sparkles className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                          <span className="block text-[10px] font-semibold text-[#FDFBF7] leading-tight">
+                            Social Ad Hooks
+                          </span>
+                        </div>
                       </div>
 
-                      {/* Banner Bottom Metrics */}
                       <div className="flex items-center justify-between text-[10px] font-mono text-gray-300 pt-1.5 border-t border-white/[0.06]">
-                        <span className="text-gray-300">Cohort Retention: 87.4%</span>
-                        <span className="text-gold-400 font-bold">Day 30 Velocity</span>
+                        <span>Single-Image Product Studio</span>
+                        <span className="text-gold-400 font-semibold">Paid &amp; Organic</span>
                       </div>
-                    </div>
-
-                    {/* Floating Metric Pill 1: 48h Turnaround */}
-                    <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-[#111116]/95 border border-gold-500/40 text-gold-300 text-[10px] font-mono font-bold flex items-center gap-1.5 shadow-xl">
-                      <Clock className="w-3.5 h-3.5 text-gold-400" />
-                      <span>48h Turnaround</span>
-                    </div>
-
-                    {/* Floating Metric Pill 2: +$48.2k MRR */}
-                    <div className="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-[#111116]/95 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono font-bold flex items-center gap-1.5 shadow-xl">
-                      <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>+$48.2k MRR</span>
                     </div>
                   </div>
 
-                  {/* 2. Crisp, High-Contrast Title */}
+                  {/* Title & Authentic Summary */}
                   <h3 className="text-2xl font-display font-extrabold text-white tracking-tight group-hover:text-gold-300 transition-colors">
-                    For Startups & SaaS
+                    E-commerce &amp; DTC Brands
                   </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    Product visuals, AI ads, and scroll-stopping content designed for modern shoppers.
+                  </p>
 
-                  {/* 3. Three Ultra-Concise Single-Line Badges (100% Crisp) */}
+                  {/* Core Service Alignment */}
                   <div className="mt-4 space-y-2.5">
                     <div className="flex items-center gap-2.5 text-xs text-gray-100 font-medium">
                       <div className="w-5 h-5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
-                        <Zap className="w-3 h-3" />
+                        <Camera className="w-3 h-3" />
                       </div>
-                      <span>TikTok & Meta Hook Testing</span>
+                      <span>AI Product Photography from a Single Photo</span>
                     </div>
 
                     <div className="flex items-center gap-2.5 text-xs text-gray-100 font-medium">
                       <div className="w-5 h-5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
-                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                        <Video className="w-3 h-3" />
                       </div>
-                      <span>Interactive Product UI Motion</span>
+                      <span>AI UGC-Style Video Ads</span>
                     </div>
 
                     <div className="flex items-center gap-2.5 text-xs text-gray-100 font-medium">
                       <div className="w-5 h-5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
-                        <ArrowUpRight className="w-3 h-3" />
+                        <Film className="w-3 h-3" />
                       </div>
-                      <span>High-Converting Landing Pages</span>
+                      <span>Short-Form Social Creatives</span>
                     </div>
                   </div>
                 </div>
 
-                {/* 4. Sleek Footer CTA Link */}
-                <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-gray-400 font-medium">
-                    Early Stage & Series A
-                  </span>
+                {/* Footer CTA */}
+                <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
                   <a
                     href="#booking-calendar"
                     onClick={onScrollToCalendar}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:text-white group-hover:text-gold-300 transition-colors"
                   >
-                    <span>Book Startup Growth Call</span>
+                    <span>Book a Free 30-Minute Creative Call</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </a>
                 </div>
@@ -334,23 +293,20 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
             </motion.div>
 
             {/* ------------------------------------------------------- */}
-            {/* RIGHT CARD: For Established Brands & Agencies           */}
+            {/* RIGHT CARD: Beauty & Lifestyle Brands                   */}
             {/* ------------------------------------------------------- */}
             <motion.div
-              data-cursor-text="BRANDS"
-              onMouseMove={handleRightMouseMove}
-              onMouseLeave={handleRightMouseLeave}
+              data-cursor-text="LIFESTYLE"
+              onMouseMove={handleSheenMove(rightSheenRef)}
+              onMouseLeave={handleSheenLeave(rightSheenRef)}
               style={{
-                x: isDesktop ? rightX : 0,
-                rotate: isDesktop ? rightRotate : 0,
+                x: useDesktopSplit ? rightX : 0,
+                rotate: useDesktopSplit ? rightRotate : 0,
                 transformOrigin: 'bottom left',
               }}
               className="w-full md:w-1/2 rounded-3xl bg-[#111116] border border-white/[0.1] hover:border-gold-500/50 p-6 flex flex-col justify-between group relative overflow-hidden shadow-2xl transition-colors duration-300 transform-gpu"
             >
-              {/* Ambient Radial Hover Backlight */}
               <div className="absolute top-0 right-0 w-52 h-52 bg-bronze/15 rounded-full blur-3xl pointer-events-none group-hover:bg-gold-500/20 transition-all duration-500" />
-
-              {/* Dynamic Cursor Spotlight Sheen */}
               <div
                 ref={rightSheenRef}
                 className="absolute inset-0 pointer-events-none transition-opacity duration-200 opacity-0"
@@ -358,121 +314,157 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
 
               <motion.div
                 style={{
-                  opacity: isDesktop ? cardContentOpacity : 1,
+                  opacity: useDesktopSplit ? cardContentOpacity : 1,
                 }}
                 className="relative z-10 flex flex-col h-full justify-between"
               >
                 <div>
-                  {/* 1. Top Visual Banner: 180px Luxury Omnichannel Showcase */}
-                  <div className="h-[180px] w-full rounded-2xl overflow-hidden relative bg-[#0B0D13] border border-white/[0.08] group-hover:border-gold-500/40 transition-all duration-300 mb-5">
-                    <div className="absolute inset-0 p-4 flex flex-col justify-between group-hover:scale-105 transition-transform duration-500">
-                      {/* Mockup Mini Header */}
+                  {/* Top Visual Preview: Editorial & Social Storytelling */}
+                  <div className="h-[164px] w-full rounded-2xl overflow-hidden relative bg-[#0B0D13] border border-white/[0.08] group-hover:border-gold-500/40 transition-all duration-300 mb-5">
+                    <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-gold-400" />
-                          <span className="text-[11px] font-mono text-champagne font-bold">
-                            24/7 GLOBAL PIPELINE
-                          </span>
-                        </div>
-                        <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold">
-                          ALL TIMEZONES
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-champagne font-bold">
+                          BEAUTY &amp; LIFESTYLE
+                        </span>
+                        <span className="text-[9px] font-mono text-[#FDFBF7]/85 bg-gold-500/15 border border-gold-500/30 px-2 py-0.5 rounded-full font-semibold">
+                          BRAND STORYTELLING
                         </span>
                       </div>
 
-                      {/* Regional Node Matrix */}
-                      <div className="grid grid-cols-4 gap-2 my-auto">
-                        {[
-                          { code: 'AMER', label: 'UTC-10/-3' },
-                          { code: 'EMEA', label: 'UTC+0/+3' },
-                          { code: 'MENA/SA', label: 'UTC+4/+6' },
-                          { code: 'APAC/OCE', label: 'UTC+7/+12' },
-                        ].map((loc, i) => (
-                          <div
-                            key={i}
-                            className="p-2 rounded-xl bg-[#15120c] border border-gold-500/15 text-center"
-                          >
-                            <div className="flex items-center justify-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-ping" />
-                              <span className="text-xs font-mono font-bold text-white">
-                                {loc.code}
-                              </span>
-                            </div>
-                            <span className="text-[8px] font-mono text-champagne block mt-0.5 font-bold">
-                              {loc.label}
-                            </span>
-                          </div>
-                        ))}
+                      {/* 3-Pillar Editorial Output Strip */}
+                      <div className="grid grid-cols-3 gap-2 my-auto">
+                        <div className="p-2.5 rounded-xl bg-[#15120c] border border-gold-500/20 text-center">
+                          <Palette className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                          <span className="block text-[10px] font-semibold text-[#FDFBF7] leading-tight">
+                            Brand Aesthetics
+                          </span>
+                        </div>
+                        <div className="p-2.5 rounded-xl bg-[#15120c] border border-gold-500/20 text-center">
+                          <Film className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                          <span className="block text-[10px] font-semibold text-[#FDFBF7] leading-tight">
+                            Reels &amp; Shorts
+                          </span>
+                        </div>
+                        <div className="p-2.5 rounded-xl bg-[#15120c] border border-gold-500/20 text-center">
+                          <Share2 className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                          <span className="block text-[10px] font-semibold text-[#FDFBF7] leading-tight">
+                            Social Content
+                          </span>
+                        </div>
                       </div>
 
-                      {/* Banner Bottom Metrics */}
                       <div className="flex items-center justify-between text-[10px] font-mono text-gray-300 pt-1.5 border-t border-white/[0.06]">
-                        <span className="text-gray-300">Continuous 24h Handover</span>
-                        <span className="text-champagne font-bold">Global Operations</span>
+                        <span>Cohesive Visual Identity</span>
+                        <span className="text-champagne font-semibold">Reels · TikTok · Shorts</span>
                       </div>
-                    </div>
-
-                    {/* Floating Metric Badge 1: 6 Continents */}
-                    <div className="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-[#111116]/95 border border-gold-500/40 text-champagne text-[10px] font-mono font-bold flex items-center gap-1.5 shadow-xl">
-                      <Globe2 className="w-3.5 h-3.5 text-gold-400" />
-                      <span>6 Continents</span>
-                    </div>
-
-                    {/* Floating Metric Badge 2: 100+ Assets/mo */}
-                    <div className="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-[#111116]/95 border border-gold-500/40 text-white text-[10px] font-mono font-bold flex items-center gap-1.5 shadow-xl">
-                      <Layers className="w-3.5 h-3.5 text-gold-400" />
-                      <span>100+ Assets / mo</span>
                     </div>
                   </div>
 
-                  {/* 2. Crisp, High-Contrast Title */}
+                  {/* Title & Authentic Summary */}
                   <h3 className="text-2xl font-display font-extrabold text-white tracking-tight group-hover:text-champagne transition-colors">
-                    For Established Brands & Agencies
+                    Beauty &amp; Lifestyle Brands
                   </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    Premium visual storytelling that brings your products and identity to life.
+                  </p>
 
-                  {/* 3. Three Ultra-Concise Single-Line Badges (100% Crisp) */}
+                  {/* Core Service Alignment */}
                   <div className="mt-4 space-y-2.5">
                     <div className="flex items-center gap-2.5 text-xs text-gray-100 font-medium">
                       <div className="w-5 h-5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
-                        <Globe2 className="w-3 h-3" />
+                        <Palette className="w-3 h-3" />
                       </div>
-                      <span>Omnichannel Global Distribution</span>
+                      <span>Brand Identity &amp; Cohesive Visual Aesthetics</span>
                     </div>
 
                     <div className="flex items-center gap-2.5 text-xs text-gray-100 font-medium">
                       <div className="w-5 h-5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
-                        <Layers className="w-3 h-3" />
+                        <Film className="w-3 h-3" />
                       </div>
-                      <span>AI Localized Video Dubbing</span>
+                      <span>Reels, TikToks &amp; YouTube Shorts</span>
                     </div>
 
                     <div className="flex items-center gap-2.5 text-xs text-gray-100 font-medium">
                       <div className="w-5 h-5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
-                        <Sparkles className="w-3 h-3" />
+                        <Share2 className="w-3 h-3" />
                       </div>
-                      <span>3D Luxury Brand Systems</span>
+                      <span>Social Media Content &amp; Management</span>
                     </div>
                   </div>
                 </div>
 
-                {/* 4. Sleek Footer CTA Link */}
-                <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-gray-400 font-medium">
-                    High-Growth & Enterprise
-                  </span>
-                  <a
-                    href="#booking-calendar"
-                    onClick={onScrollToCalendar}
+                {/* Footer CTA */}
+                <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                  <Link
+                    to="/portfolio"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:text-white group-hover:text-champagne transition-colors"
                   >
-                    <span>Book Enterprise Call</span>
+                    <span>Explore Our Work</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             </motion.div>
           </div>
+
+          {/* ========================================================= */}
+          {/* ADJACENT INDUSTRY PANELS (Growing Businesses & Agencies)  */}
+          {/* ========================================================= */}
+          <motion.div
+            style={{
+              opacity: useDesktopSplit ? secondaryStripOpacity : 1,
+              y: useDesktopSplit ? secondaryStripY : 0,
+            }}
+            className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
+            {/* Growing Businesses */}
+            <div className="rounded-2xl bg-[#111116] border border-white/[0.1] hover:border-gold-500/45 p-5 flex items-start gap-4 transition-colors duration-300">
+              <div className="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-display font-bold text-white tracking-tight">
+                  Growing Businesses
+                </h3>
+                <p className="mt-1 text-xs text-gray-300 leading-relaxed">
+                  Professional branding, short-form video, and consistent social media content.
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  <span className="text-[10px] font-mono text-gold-300 bg-gold-500/10 border border-gold-500/20 px-2 py-0.5 rounded-full">
+                    Short-Form Video Editing
+                  </span>
+                  <span className="text-[10px] font-mono text-gold-300 bg-gold-500/10 border border-gold-500/20 px-2 py-0.5 rounded-full">
+                    Social Media Management
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Creative & Marketing Agencies */}
+            <div className="rounded-2xl bg-[#111116] border border-white/[0.1] hover:border-gold-500/45 p-5 flex items-start gap-4 transition-colors duration-300">
+              <div className="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
+                <Layers className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-display font-bold text-white tracking-tight">
+                  Creative &amp; Marketing Agencies
+                </h3>
+                <p className="mt-1 text-xs text-gray-300 leading-relaxed">
+                  Reliable creative production support for teams that need extra capacity.
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  <span className="text-[10px] font-mono text-champagne bg-gold-500/10 border border-gold-500/20 px-2 py-0.5 rounded-full">
+                    AI Content Creation
+                  </span>
+                  <span className="text-[10px] font-mono text-champagne bg-gold-500/10 border border-gold-500/20 px-2 py-0.5 rounded-full">
+                    AI UGC &amp; Product Visuals
+                  </span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

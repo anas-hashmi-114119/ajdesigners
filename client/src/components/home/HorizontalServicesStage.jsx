@@ -1,8 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValueEvent,
+  useReducedMotion,
+} from 'framer-motion';
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   X,
@@ -12,402 +18,325 @@ import {
   Smartphone,
   Layers,
   Palette,
-  TrendingUp,
   Share2,
-  Monitor,
-  Search,
-  LayoutGrid,
+  Target,
+  Camera,
   Users,
   Check,
+  Info,
 } from 'lucide-react';
 
-const ALL_10_SERVICES = [
+const SERVICES_DATA = [
   {
     id: '01',
-    slug: 'social-media-management',
+    slug: 'ai-ugc-video-ads',
     number: '01',
-    categoryLabel: 'SERVICE 01 • SOCIAL MEDIA MANAGEMENT',
-    title: 'Social Media Management',
-    microTagline: 'Full-funnel organic viral reach & community distribution',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'reach',
-    overlayBadge: '+214% Reach',
-    overlaySub: 'Omnichannel Algorithm Sync',
-    icon: Share2,
-    typeBadge: 'Social Growth',
-    turnaround: '48h Sprints',
-    idealFor: 'Founders, CEOs & ambitious brands wanting consistent viral presence without founder burnout.',
+    categoryLabel: 'SERVICE 01 • AI UGC-STYLE VIDEO ADS',
+    title: 'AI UGC-Style Video Ads',
+    shortDescription:
+      'AI-powered video ads with compelling hooks, engaging visuals, and ad-ready editing.',
+    startingPrice: 'Starting at $450 (3 ads)',
+    billingType: 'Project / Ad Pack',
+    image:
+      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'ugc',
+    overlayBadge: 'AI Presenter Ads',
+    overlaySub: '3-Ad Creative Pack',
+    icon: Zap,
+    typeBadge: 'Ad Creatives',
+    idealFor:
+      'E-commerce, DTC, and consumer brands testing fresh paid social video concepts.',
     plainSummary:
-      'We take over your entire organic social presence. We research, write, design, and publish high-converting content across TikTok, Instagram, and LinkedIn so your brand consistently gains followers and customer inquiries without eating up your personal time.',
-    businessImpact: '+214% Average Reach Lift • 20+ Hours Saved Weekly',
+      'We script, generate, and edit AI presenter-led video ads built for social feeds. Every creative is structured around clear opening hooks, product storytelling, and clean captions—explicitly framed as AI presenters/creatives and never represented as genuine customer testimonials.',
+    disclosure:
+      'Clearly framed as AI presenters and AI-assisted creatives; never represented as genuine customer testimonials.',
     deliverables: [
       {
-        title: '30+ Monthly Posts & Carousels',
-        desc: 'Custom-crafted for your business with viral-tested hook angles and platform-native formatting.',
+        title: '3 Ad-Ready AI UGC-Style Video Creatives',
+        desc: 'Vertical 9:16 (and feed-ready) edits featuring AI presenters, product callouts, and clear calls to action.',
       },
       {
-        title: 'Advance Monthly Content Calendar',
-        desc: 'Pre-scheduled and shared inside Notion & Slack with simple 1-click reviews and approvals.',
+        title: 'Hook & Script Development',
+        desc: 'Structured opening hooks and benefit-focused scripts tailored to your target audience.',
       },
       {
-        title: 'Daily Community & Comment Moderation',
-        desc: 'Fast replies to prospect comments and questions to guide warm leads into your sales funnel.',
+        title: 'On-Screen Captions & Pacing',
+        desc: 'Readable, brand-matched captions and rhythmic editing suited for sound-on and sound-off viewing.',
       },
       {
-        title: 'Monthly Growth & Lead Report',
-        desc: 'Transparent analytics tracking profile reach, follower gains, and website booking clicks.',
+        title: 'Ad-Ready Exports',
+        desc: 'Delivered in platform-ready formats for Meta, TikTok, and YouTube Shorts.',
       },
     ],
   },
   {
     id: '02',
-    slug: 'content-creation',
+    slug: 'ai-content-creation',
     number: '02',
-    categoryLabel: 'SERVICE 02 • CONTENT CREATION',
-    title: 'Content Creation',
-    microTagline: 'High-retention visual storytelling & viral carousels',
-    image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'carousel',
-    overlayBadge: 'Slide 03 / 08',
-    overlaySub: '94% Hook Retention',
+    categoryLabel: 'SERVICE 02 • AI CONTENT CREATION',
+    title: 'AI Content Creation',
+    shortDescription:
+      'Distinctive AI-powered visuals and creative content tailored to your brand.',
+    startingPrice: 'From $399/month',
+    billingType: 'Monthly',
+    image:
+      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'ai-content',
+    overlayBadge: 'Brand-Matched AI',
+    overlaySub: 'Visual Content Engine',
     icon: Layers,
-    typeBadge: 'Visual Assets',
-    turnaround: '48h Sprints',
-    idealFor: 'B2B SaaS, tech startups, and digital creators wanting maximum saves and shares.',
+    typeBadge: 'AI Visuals',
+    idealFor:
+      'Brands and marketing teams needing a steady stream of on-brand social visuals and campaign imagery.',
     plainSummary:
-      'Turn complicated business concepts into eye-catching visual carousels and infographics that stop people from scrolling. Designed to educate your market, build instant credibility, and get saved and shared widely across LinkedIn and Instagram.',
-    businessImpact: '3.2x Higher Save Rate • 94% Hook Retention Across Feeds',
+      'We combine generative AI workflows with human art direction to produce cohesive, distinctive visuals tailored to your brand palette, tone, and audience—keeping your feeds and campaigns visually consistent every month.',
     deliverables: [
       {
-        title: 'Multi-Slide Visual Carousels',
-        desc: 'Structured with psychological hooks, high-contrast layouts, and clear actionable takeaways.',
+        title: 'Custom Monthly Visual Asset Pack',
+        desc: 'Art-directed AI imagery, editorial scenes, and branded graphics aligned with your visual style.',
       },
       {
-        title: 'Custom Data Infographics & Charts',
-        desc: 'Transforming industry research and statistics into viral visual assets that build authority.',
+        title: 'Carousel & Feed Visuals',
+        desc: 'Multi-slide graphics and standalone visuals sized for Instagram, LinkedIn, and Facebook.',
       },
       {
-        title: 'Feed & Story Distribution Asset Kits',
-        desc: 'Formatted in exact ratios for Instagram, LinkedIn, X, and Facebook.',
+        title: 'Human Art Direction & Retouching',
+        desc: 'Every asset is reviewed, refined, and color-balanced so it feels cohesive and intentional.',
       },
       {
-        title: 'Full Editable Figma & PSD Source Files',
-        desc: '100% full commercial intellectual property ownership of all master artwork and vector assets.',
+        title: 'Platform-Ready File Exports',
+        desc: 'Clean, high-resolution exports organized for immediate publishing.',
       },
     ],
   },
   {
     id: '03',
-    slug: 'ai-powered-creative-production',
+    slug: 'social-media-management',
     number: '03',
-    categoryLabel: 'SERVICE 03 • AI-POWERED PRODUCTION',
-    title: 'AI-Powered Creative Production',
-    microTagline: 'Generative 4K photorealistic product staging & avatars',
-    image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'ai-render',
-    overlayBadge: 'AI Studio Render',
-    overlaySub: '4K Generative Lighting',
-    icon: Zap,
-    typeBadge: 'Generative AI',
-    turnaround: '48h Sprints',
-    idealFor: 'E-commerce, CPG, and luxury brands wanting studio-grade visuals without massive budgets.',
+    categoryLabel: 'SERVICE 03 • SOCIAL MEDIA MANAGEMENT',
+    title: 'Social Media Management',
+    shortDescription:
+      'Content planning, publishing, and consistent brand presence—professionally managed.',
+    startingPrice: 'From $799/month',
+    billingType: 'Monthly',
+    image:
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'social-mgmt',
+    overlayBadge: 'Consistent Presence',
+    overlaySub: 'Planned & Published',
+    icon: Share2,
+    typeBadge: 'Management',
+    idealFor:
+      'Growing businesses and product brands wanting reliable, consistent social publishing without daily manual work.',
     plainSummary:
-      'Create photorealistic 3D product staging, digital human models, and studio-quality imagery without renting an expensive photography studio or hiring a camera crew. We blend generative AI pipelines with human art direction for 10x faster output.',
-    businessImpact: '60% Lower Production Costs • 10x Faster Creative Velocity',
+      'We manage your ongoing organic social presence end-to-end—from monthly content calendars and copywriting to visual design and scheduled publishing—so your brand shows up consistently with a unified voice.',
     deliverables: [
       {
-        title: 'Virtual 3D Product Staging',
-        desc: 'Placing your products in luxury environments with realistic lighting, textures, and shadows.',
+        title: 'Monthly Content Calendar & Planning',
+        desc: 'Organized publishing schedule mapped to your launches, seasonal moments, and brand pillars.',
       },
       {
-        title: 'Synthetic Creator Model Avatars',
-        desc: 'Custom digital personas representing your product across diverse demographics.',
+        title: 'Branded Posts, Captions & Scheduling',
+        desc: 'Platform-appropriate copy, hashtags, and visuals scheduled cleanly across your core channels.',
       },
       {
-        title: '50+ Visual Variations in 48 Hours',
-        desc: 'Test multiple backgrounds, angles, and lighting setups rapidly for social and paid ads.',
+        title: 'Simple Review & Approval Workflow',
+        desc: 'Preview upcoming content batches in advance with straightforward feedback and revisions.',
       },
       {
-        title: '4K Master Ultra-High Resolution Exports',
-        desc: 'Crisp, print-ready, billboard-quality, and ad-ready image files with commercial rights.',
+        title: 'Monthly Summary & Content Review',
+        desc: 'Clear monthly recap of published content, engagement trends, and next-month adjustments.',
       },
     ],
   },
   {
     id: '04',
-    slug: 'graphic-design-branding',
+    slug: 'short-form-video-editing',
     number: '04',
-    categoryLabel: 'SERVICE 04 • GRAPHIC DESIGN & BRANDING',
-    title: 'Graphic Design & Branding',
-    microTagline: 'Luxury dark-mode design systems & typography tokens',
-    image: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'palette',
-    overlayBadge: '100% Vector IP',
-    overlaySub: 'Obsidian & Electric Palette',
-    icon: Palette,
-    typeBadge: 'Brand Identity',
-    turnaround: '48h Sprints',
-    idealFor: 'Startups, consulting firms, and agencies scaling into international markets.',
+    categoryLabel: 'SERVICE 04 • SHORT-FORM VIDEO EDITING',
+    title: 'Short-Form Video Editing',
+    shortDescription:
+      'Scroll-stopping Reels, TikToks, and Shorts crafted to capture attention.',
+    startingPrice: 'From $75/video',
+    billingType: 'Per Video / Retainer',
+    image:
+      'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'waveform',
+    overlayBadge: '9:16 Vertical',
+    overlaySub: 'Reels · TikTok · Shorts',
+    icon: Smartphone,
+    typeBadge: 'Video Editing',
+    idealFor:
+      'Founders, creators, and brands with raw footage who want crisp, engaging vertical edits.',
     plainSummary:
-      'Upgrade your company visual identity so you can command premium international pricing. We build comprehensive brand systems—from bespoke vector marks and typography rules to complete investor pitch decks and packaging guidelines.',
-    businessImpact: 'Instant Enterprise Credibility • Commands 2x–5x Higher Contract Pricing',
+      'Send us your raw clips and we turn them into clean, engaging 9:16 vertical videos built for Instagram Reels, TikTok, and YouTube Shorts—complete with tight pacing, dynamic captions, and balanced audio.',
     deliverables: [
       {
-        title: 'Complete Brand Identity Guide',
-        desc: 'Exact color token palettes, typography rules, and logo usage guidelines.',
+        title: '9:16 Vertical Video Editing',
+        desc: 'Clean cuts, rhythmic pacing, B-roll integration, and smooth visual transitions.',
       },
       {
-        title: 'Scalable Vector Logo Suite',
-        desc: 'Master files in SVG, PNG, EPS for web, mobile apps, physical merchandise, and print.',
+        title: 'Animated Captions & Titles',
+        desc: 'Custom-styled subtitles and hook text overlays designed for mobile readability.',
       },
       {
-        title: 'High-Ticket Investor Pitch Deck',
-        desc: 'Polished dark-mode presentation slides that command respect from investors and clients.',
+        title: 'Audio Cleanup & Sound Design',
+        desc: 'Voice clarity balancing, background music mixing, and subtle SFX accents.',
       },
       {
-        title: 'Packaging & Collateral Standards',
-        desc: 'Templates and mockups for merchandise, business cards, stationery, and digital assets.',
+        title: 'Flexible Per-Video or Retainer Delivery',
+        desc: 'Order single edits or set up a recurring monthly cadence for steady output.',
       },
     ],
   },
   {
     id: '05',
-    slug: 'short-form-video',
+    slug: 'social-media-marketing-strategy',
     number: '05',
-    categoryLabel: 'SERVICE 05 • SHORT-FORM VIDEO & REELS',
-    title: 'Short-Form Video & Reels Creation',
-    microTagline: 'Scroll-stopping algorithmic hooks & sound design',
-    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'waveform',
-    overlayBadge: '9:16 Reels',
-    overlaySub: 'Dynamic Audio Waveform',
-    icon: Smartphone,
-    typeBadge: 'Viral Video',
-    turnaround: '48h Sprints',
-    idealFor: 'Creators, founders, and e-commerce stores wanting viral short-form reach.',
+    categoryLabel: 'SERVICE 05 • SOCIAL MEDIA MARKETING & STRATEGY',
+    title: 'Social Media Marketing & Strategy',
+    shortDescription:
+      'Audience research, creative strategy, and content plans built around your goals.',
+    startingPrice: 'From $399/project',
+    billingType: 'One-Time Project',
+    image:
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'strategy',
+    overlayBadge: 'Strategic Roadmap',
+    overlaySub: 'Research & Content Plan',
+    icon: Target,
+    typeBadge: 'Strategy',
+    idealFor:
+      'Brands and growing businesses seeking clear creative direction before scaling content production.',
     plainSummary:
-      'Hook viewer attention in the first 3 seconds with high-energy vertical videos (9:16). We edit raw video clips with kinetic pacing, animated captions, and sound effects built specifically to maximize watch time on TikTok, Instagram Reels, and YouTube Shorts.',
-    businessImpact: '45%+ Average Watch-Through Rate • Algorithmic Recommendation Lift',
+      'We audit your current channels, research your target audience and category positioning, and deliver an actionable creative strategy and content roadmap tailored to your business goals.',
+    disclosure:
+      'One-time strategy engagement; does not automatically include ongoing paid ad campaign management.',
     deliverables: [
       {
-        title: '15–45s Vertical Video Edits (9:16)',
-        desc: 'Fast-paced cuts, zooms, and seamless transitions engineered for smartphone viewing.',
+        title: 'Audience & Channel Positioning Audit',
+        desc: 'Review of your current social presence, messaging clarity, and competitor landscape.',
       },
       {
-        title: '3-Second Hook Testing Variations',
-        desc: 'Multiple alternative intro hooks per video to test which hook drives the lowest ad CPA.',
+        title: 'Core Content Pillars & Creative Angles',
+        desc: 'Repeatable content themes, hook frameworks, and format recommendations for your niche.',
       },
       {
-        title: 'Kinetic Captions & Sound Design',
-        desc: 'Animated subtitles and sound effects that keep viewers engaged even on mute.',
+        title: 'Actionable 30-to-90 Day Content Plan',
+        desc: 'Structured publishing cadence and topic ideas your team or ours can execute immediately.',
       },
       {
-        title: 'Multi-Language Subtitle Localization',
-        desc: 'Subtitle localization and voice accents tailored for US, UK, and UAE audiences.',
+        title: 'Strategy Walkthrough & Handoff',
+        desc: 'Clear documentation and a walkthrough session to align on priorities.',
       },
     ],
   },
   {
     id: '06',
-    slug: 'digital-advertising',
+    slug: 'ai-product-photography-brand-identity',
     number: '06',
-    categoryLabel: 'SERVICE 06 • DIGITAL ADS & PAID CAMPAIGNS',
-    title: 'Digital Advertising & Paid Campaigns',
-    microTagline: 'Low CPA algorithmic scaling across Meta & TikTok',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'roas',
-    overlayBadge: '3.8x Target ROAS',
-    overlaySub: '-58% Average CPA Drop',
-    icon: TrendingUp,
-    typeBadge: 'Paid Acquisition',
-    turnaround: '48h Sprints',
-    idealFor: 'Brands spending $3k–$50k/mo wanting measurable, profitable customer acquisition.',
-    plainSummary:
-      'Stop wasting money on ads that do not convert. We build and manage high-converting ad campaigns across Meta, TikTok, and Google Ads with aggressive weekly creative testing to lower your cost-per-acquisition and scale revenue predictably.',
-    businessImpact: '3.5x+ Target ROAS • -45% Average Drop in Cost-Per-Acquisition',
-    deliverables: [
+    categoryLabel: 'SERVICE 06 • AI PRODUCT PHOTOGRAPHY & BRAND IDENTITY',
+    title: 'AI Product Photography & Brand Identity',
+    shortDescription:
+      'Studio-quality AI product visuals and distinctive brand identities built to stand out.',
+    startingPrice: 'From $299 / From $1,299',
+    billingType: 'Package / Project',
+    image:
+      'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'dual-offer',
+    overlayBadge: '2 Core Offers',
+    overlaySub: 'Product Photos & Identity',
+    icon: Palette,
+    typeBadge: 'Visual & Brand',
+    isDualOffer: true,
+    offers: [
       {
-        title: 'Complete Pixel & Tracking Attribution',
-        desc: 'Server-side CAPI and conversion tracking verified so every dollar is accounted for.',
+        key: 'product-photo',
+        tabLabel: 'AI Product Photography',
+        headline: 'One Product Photo. Endless Creative Possibilities.',
+        startingPrice: 'From $299 (Product Photo Pack)',
+        billingType: 'Package',
+        icon: Camera,
+        summary:
+          'Turn one clear product photo into realistic studio-inspired visuals across curated scenes, lighting setups, and lifestyle contexts—while preserving your exact product shape, label, packaging, and branding.',
+        idealFor:
+          'E-commerce, beauty, skincare, food & beverage, and DTC brands launching or refreshing product catalogs.',
+        deliverables: [
+          {
+            title: 'Single-Photo to Studio Scene Generation',
+            desc: 'Transform one clean product image into multiple studio-inspired and lifestyle environments.',
+          },
+          {
+            title: 'Exact Label & Packaging Preservation',
+            desc: 'Careful art direction and compositing so your typography, logo, and proportions stay accurate.',
+          },
+          {
+            title: 'Multi-Format E-commerce & Ad Exports',
+            desc: 'High-resolution crops sized for product pages, social feeds, and digital ads.',
+          },
+          {
+            title: 'Lighting & Color Consistency',
+            desc: 'Cohesive shadows, reflections, and color grading across your entire pack.',
+          },
+        ],
       },
       {
-        title: 'Weekly Creative Refresh Sprints',
-        desc: 'Continuous delivery of fresh ad angles and formats to permanently defeat ad fatigue.',
-      },
-      {
-        title: 'High-Intent Retargeting Funnels',
-        desc: 'Bringing warm visitors back to complete purchases, sign up, or book strategy calls.',
-      },
-      {
-        title: 'Real-Time ROAS Dashboard',
-        desc: 'Live dashboard tracking ad spend, cost per lead, and revenue return daily.',
-      },
-    ],
-  },
-  {
-    id: '07',
-    slug: 'b2b-lead-generation',
-    number: '07',
-    categoryLabel: 'SERVICE 07 • B2B LEAD GENERATION',
-    title: 'B2B Lead Generation',
-    microTagline: 'Predictable inbound enterprise customer pipeline',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'pipeline',
-    overlayBadge: 'Qualified Pipeline',
-    overlaySub: '+$48.2k Monthly ARR',
-    icon: LayoutGrid,
-    typeBadge: 'B2B Pipeline',
-    turnaround: '48h Sprints',
-    idealFor: 'B2B SaaS, enterprise consulting, and high-ticket service agencies.',
-    plainSummary:
-      'Fill your sales calendar with qualified corporate decision-makers. We pinpoint your ideal customer profile, craft personalized multi-channel outreach, and book qualified sales appointments directly onto your calendar on autopilot.',
-    businessImpact: '15–35 Pre-Qualified Decision-Maker Discovery Calls Monthly',
-    deliverables: [
-      {
-        title: 'Verified Ideal Customer List',
-        desc: 'Accurate executive contacts with verified work emails and direct LinkedIn profiles.',
-      },
-      {
-        title: 'Multi-Touch Outreach Sequences',
-        desc: 'Highly personalized, non-spammy email & LinkedIn messages that spark conversations.',
-      },
-      {
-        title: 'Direct Calendar Booking Integration',
-        desc: 'Interested prospects book directly onto your team calendar with pre-qualification questions.',
-      },
-      {
-        title: 'CRM Handover & Lead Tracking',
-        desc: 'Automated sync into HubSpot, Notion, or Salesforce with complete prospect notes.',
-      },
-    ],
-  },
-  {
-    id: '08',
-    slug: 'linkedin-marketing',
-    number: '08',
-    categoryLabel: 'SERVICE 08 • LINKEDIN & EXECUTIVE BRANDING',
-    title: 'LinkedIn Marketing & Executive Branding',
-    microTagline: 'C-suite thought leadership & organic authority',
-    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'linkedin',
-    overlayBadge: 'Top Voice',
-    overlaySub: '48k Executive Reach',
-    icon: Share2,
-    typeBadge: 'Executive Brand',
-    turnaround: '48h Sprints',
-    idealFor: 'CEOs, venture-backed founders, partners, and high-ticket consultants.',
-    plainSummary:
-      'Position yourself as an undeniable authority in your industry. We ghostwrite compelling thought-leadership articles and design viral slide decks so enterprise clients, investors, and partners come directly to you.',
-    businessImpact: '50,000+ Monthly Executive Impressions • Inbound Enterprise Dealflow',
-    deliverables: [
-      {
-        title: 'Executive Ghostwriting (3–5 Posts / Week)',
-        desc: 'Thought leadership written in your authentic voice with zero buzzword fluff.',
-      },
-      {
-        title: 'Viral PDF Document Decks',
-        desc: 'High-authority multi-page slide decks formatted for maximum LinkedIn algorithm reach.',
-      },
-      {
-        title: 'Complete Profile Optimization',
-        desc: 'Transforming your personal headline, banner, and featured section into a landing page.',
-      },
-      {
-        title: '45-Minute Monthly Founder Time',
-        desc: 'Requires less than 1 hour of your time per month via a structured async interview.',
+        key: 'brand-identity',
+        tabLabel: 'Logo Design & Brand Identity',
+        headline: 'Built to Be Recognized. Designed to Be Remembered.',
+        startingPrice: 'From $1,299 (Brand Identity)',
+        billingType: 'Project',
+        icon: Palette,
+        summary:
+          'A complete, tailored identity engagement kicked off through a dedicated creative brief—covering custom logo design or modernization, color and typography systems, brand guidelines, and real-world mockups.',
+        idealFor:
+          'New brands launching with authority and established businesses ready for a cohesive visual refresh.',
+        deliverables: [
+          {
+            title: 'Dedicated Creative Brief & Direction',
+            desc: 'Structured brand discovery brief to align on positioning, audience, and visual tone.',
+          },
+          {
+            title: 'Custom Logo Design or Modernization',
+            desc: 'Primary mark, secondary lockups, and icon/monogram variations delivered in vector formats.',
+          },
+          {
+            title: 'Visual System & Brand Guidelines',
+            desc: 'Defined color palette, typography hierarchy, and clear usage rules for consistency.',
+          },
+          {
+            title: 'Brand Mockups & Launch Kit',
+            desc: 'Realistic packaging, social, and collateral mockups plus clean master files.',
+          },
+        ],
       },
     ],
-  },
-  {
-    id: '09',
-    slug: 'landing-page-design',
-    number: '09',
-    categoryLabel: 'SERVICE 09 • LANDING PAGE DESIGN',
-    title: 'Website & Landing Page Content',
-    microTagline: 'Ultra-fast conversion-optimized WebGL pages',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'wireframe',
-    overlayBadge: '99.8% Speed',
-    overlaySub: 'Conversion Wireframe',
-    icon: Monitor,
-    typeBadge: 'WebGL Web',
-    turnaround: '48h Sprints',
-    idealFor: 'New product launches, software platforms, and high-ticket service companies.',
+    idealFor:
+      'Product-led e-commerce, beauty, lifestyle, and growing businesses building a standout visual presence.',
     plainSummary:
-      'Turn traffic into booked calls and paying customers. We design and build custom, ultra-fast landing pages with luxury dark-mode aesthetics, responsive layouts, and conversion-focused copywriting that outperforms generic templates.',
-    businessImpact: '2x–4x Higher Visitor-to-Lead Rate • <0.8s First Contentful Paint',
-    deliverables: [
-      {
-        title: 'Conversion UI/UX Architecture & Copywriting',
-        desc: 'Clear value propositions and structured benefit blocks that eliminate buyer hesitation.',
-      },
-      {
-        title: 'Ultra-Fast React / Tailwind / WebGL Code',
-        desc: 'Loads in under 0.8 seconds with smooth 60fps micro-interactions.',
-      },
-      {
-        title: '100% Mobile & Desktop Responsive',
-        desc: 'Tested and perfected across iPhone, iPad, Android, and 4K desktop screens.',
-      },
-      {
-        title: 'Stripe, Cal.com & CRM Integrations',
-        desc: 'Direct payment, appointment booking, and email capture connected out of the box.',
-      },
-    ],
-  },
-  {
-    id: '10',
-    slug: 'seo-optimization',
-    number: '10',
-    categoryLabel: 'SERVICE 10 • SEO & CONTENT OPTIMIZATION',
-    title: 'SEO & Digital Content Optimization',
-    microTagline: 'Algorithmic search dominance & organic pipeline',
-    image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'seo',
-    overlayBadge: '#1 Search Ranking',
-    overlaySub: 'Top 3 SERP Dominance',
-    icon: Search,
-    typeBadge: 'SEO & Search',
-    turnaround: '48h Sprints',
-    idealFor: 'Businesses wanting predictable organic leads without paying for every ad click.',
-    plainSummary:
-      'Get found by customers actively searching for your services on Google and modern AI engines like ChatGPT and Perplexity. We resolve technical SEO bottlenecks, structure programmatic keywords, and publish authority articles that rank #1.',
-    businessImpact: 'Top 3 Search Dominance • Zero Cost-Per-Click Organic Inbound Leads',
-    deliverables: [
-      {
-        title: 'Technical Website Audit & Speed Repair',
-        desc: 'Fixing Core Web Vitals, site crawlability, indexing errors, and structured schema tags.',
-      },
-      {
-        title: 'High-Intent Keyword Cluster Strategy',
-        desc: 'Targeting specific high-value terms that your ideal buyers type into search engines.',
-      },
-      {
-        title: 'Authority Long-Form Articles & Guides',
-        desc: 'In-depth educational articles engineered to win Google snippets and AI answer quotes.',
-      },
-      {
-        title: 'Monthly Ranking & Traffic Reporting',
-        desc: 'Clear monthly progress tracking keyword movements, impressions, and organic clicks.',
-      },
-    ],
+      'Service 06 brings together two distinct creative offers: AI Product Photography (turning a single product photo into studio-inspired visuals) and Logo Design & Brand Identity (custom logos, visual systems, guidelines, and mockups).',
+    deliverables: [],
   },
 ];
 
 export default function HorizontalServicesStage() {
   const containerRef = useRef(null);
+  const touchStartXRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [selectedService, setSelectedService] = useState(null);
-  const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+  const [activeOfferKey, setActiveOfferKey] = useState('product-photo');
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== 'undefined' ? window.innerWidth : 1200
+  );
 
-  // Responsive window resize listener
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Lock body scroll and pause Lenis when modal is open
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedService(null);
@@ -416,7 +345,6 @@ export default function HorizontalServicesStage() {
     if (selectedService) {
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      // Pause global Lenis smooth scrolling so wheel events only scroll modal content
       if (window.__lenis) {
         window.__lenis.stop();
       }
@@ -432,79 +360,125 @@ export default function HorizontalServicesStage() {
     }
   }, [selectedService]);
 
-  // Continuous bidirectional scroll progress
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  // Spring physics for butter-smooth scrubbing
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 24,
+    stiffness: 95,
+    damping: 25,
     restDelta: 0.001,
   });
 
-  // Update active card index (0 to 9) based on continuous scroll progress
   useMotionValueEvent(smoothProgress, 'change', (latest) => {
     const clampedProgress = Math.min(1, Math.max(0, latest));
-    const rawIndex = Math.round(clampedProgress * (ALL_10_SERVICES.length - 1));
-    const safeIndex = Math.min(ALL_10_SERVICES.length - 1, Math.max(0, rawIndex));
+    const rawIndex = Math.round(clampedProgress * (SERVICES_DATA.length - 1));
+    const safeIndex = Math.min(SERVICES_DATA.length - 1, Math.max(0, rawIndex));
     setActiveCardIndex(safeIndex);
   });
 
-  // Card geometry: width and gap
-  const cardWidth = windowWidth < 640 ? 300 : windowWidth < 1024 ? 350 : 380;
+  const cardWidth = windowWidth < 640 ? 300 : windowWidth < 1024 ? 350 : 388;
   const cardGap = windowWidth < 640 ? 16 : 28;
   const cardPitch = cardWidth + cardGap;
-  const totalTrackTravel = (ALL_10_SERVICES.length - 1) * cardPitch;
+  const totalTrackTravel = (SERVICES_DATA.length - 1) * cardPitch;
 
-  // Horizontal track translation:
-  // At progress 0, Card 01 is centered in viewport.
-  // At progress 1, Card 10 is centered in viewport.
   const trackX = useTransform(smoothProgress, [0, 1], [0, -totalTrackTravel]);
 
-  // Jump smoothly to a specific card index
   const jumpToCard = (index) => {
-    const targetIndex = Math.min(9, Math.max(0, index));
+    const maxIdx = SERVICES_DATA.length - 1;
+    const targetIndex = Math.min(maxIdx, Math.max(0, index));
     if (!containerRef.current) return;
     const containerTop = containerRef.current.offsetTop;
     const containerHeight = containerRef.current.offsetHeight;
     const viewportHeight = window.innerHeight;
     const availableScroll = containerHeight - viewportHeight;
-    const targetScrollY = containerTop + (targetIndex / 9) * availableScroll;
+    const targetScrollY = containerTop + (targetIndex / maxIdx) * availableScroll;
 
     window.scrollTo({
       top: targetScrollY,
-      behavior: 'smooth',
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
   };
 
   const handleNext = () => jumpToCard(activeCardIndex + 1);
   const handlePrev = () => jumpToCard(activeCardIndex - 1);
 
+  const openServiceModal = (service, initialOfferKey = 'product-photo') => {
+    setActiveOfferKey(initialOfferKey);
+    setSelectedService(service);
+  };
+
+  const handleTrackKeyDown = (e) => {
+    if (selectedService) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handlePrev();
+    }
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartXRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const diff = touchStartXRef.current - endX;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) handleNext();
+      else handlePrev();
+    }
+    touchStartXRef.current = null;
+  };
+
+  const scrollToBooking = () => {
+    setSelectedService(null);
+    setTimeout(() => {
+      const el = document.getElementById('booking-calendar');
+      if (el) {
+        el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    }, 80);
+  };
+
+  const activeOffer =
+    selectedService?.isDualOffer
+      ? selectedService.offers.find((o) => o.key === activeOfferKey) ||
+        selectedService.offers[0]
+      : null;
+
   return (
     <section
       id="services-section"
       ref={containerRef}
-      className="relative h-[520vh] bg-[#070709] border-y border-white/[0.08]"
+      tabIndex={0}
+      onKeyDown={handleTrackKeyDown}
+      aria-label="Our Services Carousel"
+      className="relative h-[360vh] bg-[#070709] border-y border-white/[0.08] focus:outline-none"
     >
-      {/* Sticky Viewport Stage (Locked in view while scrolling through 01 to 10) */}
+      {/* Sticky Viewport Stage (Locked in view while scrolling through 01 to 06) */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-8 select-none">
-
         {/* Ambient Stage Lighting */}
         <div className="absolute top-1/4 left-1/3 w-[500px] h-[350px] bg-gold-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
         <div className="absolute bottom-1/4 right-1/3 w-[500px] h-[350px] bg-bronze/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
-        {/* 1. Section Header: Centered "Our Services" */}
+        {/* 1. Section Header */}
         <div className="max-w-xl mx-auto w-full text-center z-20 mb-2">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-white tracking-tight">
             Our Services
           </h2>
         </div>
 
-        {/* 2. Pinned Horizontal Track Canvas with 3-Card Round Fanned Orientation */}
-        <div className="relative w-full my-auto overflow-hidden py-6 z-10">
+        {/* 2. Pinned Horizontal Track Canvas with 3-Card Fanned Orientation */}
+        <div
+          className="relative w-full my-auto overflow-hidden py-6 z-10"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <motion.div
             style={{
               x: trackX,
@@ -513,17 +487,20 @@ export default function HorizontalServicesStage() {
             }}
             className="flex items-center will-change-transform"
           >
-            {ALL_10_SERVICES.map((service, idx) => {
+            {SERVICES_DATA.map((service, idx) => {
               const Icon = service.icon;
               const isCenter = idx === activeCardIndex;
               const isLeftAdjacent = idx === activeCardIndex - 1;
               const isRightAdjacent = idx === activeCardIndex + 1;
 
-              // 3-Card Fanned Orientation Arc:
               let cardFannedStyle = 'rotate-0 scale-90 opacity-25 z-0';
-              if (isCenter) {
+              if (prefersReducedMotion) {
+                cardFannedStyle = isCenter
+                  ? 'scale-100 opacity-100 z-20 border-gold-500/60 shadow-glow-gold'
+                  : 'scale-95 opacity-60 z-10';
+              } else if (isCenter) {
                 cardFannedStyle =
-                  'rotate-0 scale-105 opacity-100 z-20 border-gold-500/60 shadow-glow-gold hover:scale-110';
+                  'rotate-0 scale-105 opacity-100 z-20 border-gold-500/60 shadow-glow-gold hover:scale-[1.08]';
               } else if (isLeftAdjacent) {
                 cardFannedStyle =
                   '-rotate-6 hover:rotate-0 scale-[0.96] opacity-70 hover:opacity-100 z-10 hover:scale-105 hover:z-30 hover:border-gold-500/50 hover:shadow-glow-gold';
@@ -539,152 +516,97 @@ export default function HorizontalServicesStage() {
               return (
                 <div
                   key={service.id}
-                  onClick={() => setSelectedService(service)}
+                  onClick={() => openServiceModal(service)}
                   style={{
                     width: `${cardWidth}px`,
                     marginRight: `${cardGap}px`,
                     transformOrigin: 'bottom center',
                   }}
-                  className={`shrink-0 h-[460px] sm:h-[480px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-all duration-500 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
-                  data-cursor-text="EXPAND"
+                  className={`shrink-0 h-[475px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-all duration-500 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
+                  data-cursor-text="EXPLORE"
                 >
-                  {/* TOP 58% VISUAL SHOWCASE CANVAS */}
-                  <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-black shrink-0">
+                  {/* TOP VISUAL SHOWCASE CANVAS */}
+                  <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-black shrink-0">
                     <img
                       src={service.image}
                       alt={service.title}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 opacity-85 group-hover:opacity-100"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 opacity-80 group-hover:opacity-95"
                     />
-                    {/* Gradient Fade to Bottom Container */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/25 to-transparent" />
 
-                    {/* Top Left: Badge with Icon & Type */}
-                    <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-1.5 shadow-md">
+                    {/* Top Left: Type Badge */}
+                    <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-1.5 shadow-md">
                       <Icon className="w-3 h-3 text-gold-400" />
                       <span>{service.typeBadge}</span>
                     </div>
 
-                    {/* Top Right: Glowing Number Badge */}
-                    <div className="absolute top-4 right-4 z-10">
+                    {/* Top Right: Number Badge */}
+                    <div className="absolute top-3.5 right-3.5 z-10">
                       <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-gold-500/30 text-[11px] font-mono font-bold text-gold-400 shadow-md">
                         {service.number}
                       </span>
                     </div>
 
-                    {/* FLOATING UNIQUE ANIMATED UI GRAPHIC OVERLAY */}
-                    <div className="absolute bottom-4 left-4 right-4 z-10">
-                      {service.overlayType === 'reach' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-emerald-500/30 text-xs shadow-lg">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                          <span className="text-[10px] text-gray-400 font-mono">Organic Lift</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'carousel' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-purple-500/30 text-xs shadow-lg">
-                          <div className="flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                            <span className="w-1.5 h-1.5 rounded-full bg-white/30" />
-                          </div>
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                          <span className="text-[10px] text-purple-300 font-mono">High Save Rate</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'ai-render' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-cyan-500/30 text-xs shadow-lg">
-                          <Zap className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                          <span className="text-[10px] text-cyan-300 font-mono">4K Diffusion</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'palette' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-amber-500/30 text-xs shadow-lg">
-                          <div className="flex items-center gap-1">
-                            <span className="w-3 h-3 rounded-full bg-[#070709] border border-white/30" />
-                            <span className="w-3 h-3 rounded-full bg-[#3B82F6]" />
-                            <span className="w-3 h-3 rounded-full bg-[#8B5CF6]" />
-                            <span className="w-3 h-3 rounded-full bg-white" />
-                          </div>
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'waveform' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-rose-500/30 text-xs shadow-lg">
-                          <div className="flex items-end gap-0.5 h-3.5">
-                            <span className="w-1 bg-rose-400 rounded-full animate-pulse h-2" />
-                            <span className="w-1 bg-rose-400 rounded-full animate-pulse h-3.5" />
-                            <span className="w-1 bg-rose-400 rounded-full animate-pulse h-1.5" />
-                          </div>
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'roas' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-emerald-500/30 text-xs shadow-lg">
-                          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="font-bold text-emerald-400 font-mono">{service.overlayBadge}</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'pipeline' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-blue-500/30 text-xs shadow-lg">
-                          <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'linkedin' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-[#0A66C2]/40 text-xs shadow-lg">
-                          <span className="w-2 h-2 rounded-full bg-[#0A66C2] animate-pulse" />
-                          <span className="font-bold text-white font-mono">{service.overlayBadge}</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'wireframe' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-cyan-500/30 text-xs shadow-lg">
-                          <span className="font-bold text-emerald-400 font-mono">{service.overlayBadge}</span>
-                          <span className="text-[10px] text-cyan-300 font-mono">WebGL Engine</span>
-                        </div>
-                      )}
-
-                      {service.overlayType === 'seo' && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-teal-500/30 text-xs shadow-lg">
-                          <span className="font-bold text-teal-300 font-mono">★ {service.overlayBadge}</span>
-                          <span className="text-[10px] text-gray-400 font-mono">High Intent</span>
-                        </div>
-                      )}
+                    {/* Bottom Visual Pill */}
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-gold-500/30 text-xs shadow-lg">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
+                        <span className="font-semibold text-[#FDFBF7] font-mono text-[11px]">
+                          {service.overlayBadge}
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-mono text-gray-300 bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10">
+                        {service.billingType}
+                      </span>
                     </div>
                   </div>
 
-                  {/* BOTTOM TEXT BODY: Explicitly writes which service it is */}
-                  <div className="p-6 flex-1 flex flex-col justify-between bg-[#111116] border-t border-white/[0.06]">
+                  {/* BOTTOM CONTENT BODY */}
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-[#111116] border-t border-white/[0.06]">
                     <div>
-                      {/* Explicit Service Heading */}
-                      <span className="text-[11px] font-semibold text-gold-400 tracking-wider uppercase block font-mono">
+                      <span className="text-[10px] font-semibold text-gold-400 tracking-wider uppercase block font-mono">
                         {service.categoryLabel}
                       </span>
-                      <h3 className="mt-1.5 text-lg sm:text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug line-clamp-1">
+                      <h3 className="mt-1 text-lg sm:text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug line-clamp-2">
                         {service.title}
                       </h3>
-                      <p className="mt-1 text-xs text-gray-400 line-clamp-1">
-                        {service.microTagline}
+                      <p className="mt-1.5 text-xs text-gray-300 leading-relaxed line-clamp-2">
+                        {service.shortDescription}
                       </p>
+
+                      {/* Service 06 Distinct 2-Offer Quick Selectors */}
+                      {service.isDualOffer && (
+                        <div className="mt-3 grid grid-cols-2 gap-1.5">
+                          {service.offers.map((offer) => (
+                            <button
+                              key={offer.key}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openServiceModal(service, offer.key);
+                              }}
+                              className="text-left px-2.5 py-1.5 rounded-lg bg-[#17161C] hover:bg-gold-500/15 border border-gold-500/25 hover:border-gold-500/60 transition-colors"
+                            >
+                              <span className="block text-[10px] font-bold text-[#FDFBF7] truncate">
+                                {offer.tabLabel}
+                              </span>
+                              <span className="block text-[9px] font-mono text-gold-400 truncate">
+                                {offer.key === 'product-photo' ? 'From $299' : 'From $1,299'}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
-                    <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-gray-400">
-                      <span className="font-mono text-[11px] text-gray-300">
-                        {service.turnaround}
+                    <div className="pt-3.5 mt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs">
+                      <span className="font-mono text-[11px] font-bold text-[#FDFBF7] truncate">
+                        {service.startingPrice}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-gold-400 font-semibold group-hover:translate-x-1 transition-transform">
-                        <span>Inspect Deliverables</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 text-gold-400 font-semibold group-hover:translate-x-1 transition-transform shrink-0">
+                        <span>Explore Service</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
                   </div>
@@ -702,28 +624,30 @@ export default function HorizontalServicesStage() {
               <div
                 className="h-full bg-gradient-to-r from-[#8A5D20] via-[#C69341] to-[#F5D791] rounded-full transition-all duration-200"
                 style={{
-                  width: `${((activeCardIndex + 1) / ALL_10_SERVICES.length) * 100}%`,
+                  width: `${((activeCardIndex + 1) / SERVICES_DATA.length) * 100}%`,
                 }}
               />
             </div>
             <span className="text-xs font-mono text-gray-400 whitespace-nowrap">
-              {Math.round(((activeCardIndex + 1) / ALL_10_SERVICES.length) * 100)}%
+              {Math.round(((activeCardIndex + 1) / SERVICES_DATA.length) * 100)}%
             </span>
           </div>
 
           {/* Center: Step Counter */}
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white shadow-sm">
-              <span className="text-gold-400">{ALL_10_SERVICES[activeCardIndex].number}</span> / 10
+              <span className="text-gold-400">{SERVICES_DATA[activeCardIndex].number}</span> /{' '}
+              {SERVICES_DATA.length}
             </span>
             <span className="text-xs text-gray-300 font-semibold truncate max-w-[200px] sm:max-w-xs">
-              {ALL_10_SERVICES[activeCardIndex].title}
+              {SERVICES_DATA[activeCardIndex].title}
             </span>
           </div>
 
           {/* Right: Quick-Jump Navigation Arrows */}
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={handlePrev}
               disabled={activeCardIndex === 0}
               className={`p-2.5 rounded-full border transition-all ${
@@ -736,10 +660,11 @@ export default function HorizontalServicesStage() {
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
+              type="button"
               onClick={handleNext}
-              disabled={activeCardIndex === ALL_10_SERVICES.length - 1}
+              disabled={activeCardIndex === SERVICES_DATA.length - 1}
               className={`p-2.5 rounded-full border transition-all ${
-                activeCardIndex === ALL_10_SERVICES.length - 1
+                activeCardIndex === SERVICES_DATA.length - 1
                   ? 'border-white/5 text-gray-600 cursor-not-allowed'
                   : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
               }`}
@@ -749,11 +674,10 @@ export default function HorizontalServicesStage() {
             </button>
           </div>
         </div>
-
       </div>
 
       {/* ========================================================= */}
-      {/* 4. DETAIL MODAL (SCROLL TRAPPED & MEANINGFUL CONTENT)     */}
+      {/* 4. DETAIL MODAL                                           */}
       {/* ========================================================= */}
       {selectedService && (
         <div
@@ -768,19 +692,19 @@ export default function HorizontalServicesStage() {
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-[#111116] border border-white/[0.12] rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden overscroll-contain"
+            className="relative w-full max-w-2xl bg-[#111116] border border-white/[0.12] rounded-3xl shadow-2xl flex flex-col max-h-[88vh] overflow-hidden overscroll-contain"
           >
-            {/* Header Banner (Fixed / Shrink-0) */}
-            <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-black shrink-0">
+            {/* Header Banner */}
+            <div className="relative h-40 sm:h-48 w-full overflow-hidden bg-black shrink-0">
               <img
                 src={selectedService.image}
                 alt={selectedService.title}
-                className="w-full h-full object-cover opacity-75"
+                className="w-full h-full object-cover opacity-70"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/50 to-black/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/55 to-black/40" />
 
-              {/* Close Button */}
               <button
+                type="button"
                 onClick={() => setSelectedService(null)}
                 className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/70 border border-white/20 text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
                 aria-label="Close Modal"
@@ -789,12 +713,15 @@ export default function HorizontalServicesStage() {
               </button>
 
               <div className="absolute bottom-4 left-5 right-5">
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="text-[10px] font-mono font-bold tracking-wider text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/30">
                     {selectedService.categoryLabel}
                   </span>
+                  <span className="text-[10px] font-mono text-[#FDFBF7] bg-white/[0.08] px-2.5 py-0.5 rounded-full border border-white/15">
+                    {activeOffer ? activeOffer.startingPrice : selectedService.startingPrice}
+                  </span>
                   <span className="text-[10px] font-mono text-gray-300 bg-white/[0.06] px-2.5 py-0.5 rounded-full border border-white/10">
-                    {selectedService.turnaround}
+                    {activeOffer ? activeOffer.billingType : selectedService.billingType}
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white leading-tight">
@@ -803,81 +730,130 @@ export default function HorizontalServicesStage() {
               </div>
             </div>
 
-            {/* Scrollable Body: Dedicated scroll container with overscroll-contain & data-lenis-prevent */}
+            {/* Scrollable Body */}
             <div
               data-lenis-prevent
-              className="overflow-y-auto overscroll-contain flex-1 p-5 sm:p-7 space-y-6"
+              className="overflow-y-auto overscroll-contain flex-1 p-5 sm:p-7 space-y-5"
             >
-              {/* 1. Plain-English Summary (Easy to Understand) */}
+              {/* Dual-Offer Selector for Service 06 */}
+              {selectedService.isDualOffer && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-[#0B0B0F] border border-white/[0.08]">
+                  {selectedService.offers.map((offer) => {
+                    const OfferIcon = offer.icon;
+                    const isSelected = offer.key === activeOffer?.key;
+                    return (
+                      <button
+                        key={offer.key}
+                        type="button"
+                        onClick={() => setActiveOfferKey(offer.key)}
+                        className={`p-3 rounded-xl text-left transition-all border ${
+                          isSelected
+                            ? 'bg-[#19171E] border-gold-500/60 shadow-glow-gold'
+                            : 'bg-transparent border-transparent hover:bg-white/[0.03]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
+                            <OfferIcon
+                              className={`w-3.5 h-3.5 ${
+                                isSelected ? 'text-gold-400' : 'text-gray-400'
+                              }`}
+                            />
+                            {offer.tabLabel}
+                          </span>
+                          <span className="text-[10px] font-mono text-gold-400 font-semibold">
+                            {offer.billingType}
+                          </span>
+                        </div>
+                        <span className="block mt-1 text-[11px] font-mono text-gray-300">
+                          {offer.startingPrice}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* What This Service Does For You */}
               <div className="p-4 sm:p-5 rounded-2xl bg-[#181820] border border-white/[0.08]">
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-gold-400 mb-2 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-gold-400" />
                   <span>What This Service Does For You</span>
                 </h4>
+
+                {activeOffer && (
+                  <p className="text-sm sm:text-base font-display font-bold text-[#FDFBF7] mb-1.5">
+                    {activeOffer.headline}
+                  </p>
+                )}
+
                 <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
-                  {selectedService.plainSummary}
+                  {activeOffer ? activeOffer.summary : selectedService.plainSummary}
                 </p>
-                <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center gap-2 text-[11px] text-gray-400">
-                  <Users className="w-3.5 h-3.5 text-gold-400 shrink-0" />
-                  <span><strong className="text-gray-300">Ideal For:</strong> {selectedService.idealFor}</span>
+
+                <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-start gap-2 text-[11px] text-gray-300">
+                  <Users className="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white">Ideal For:</strong>{' '}
+                    {activeOffer ? activeOffer.idealFor : selectedService.idealFor}
+                  </span>
                 </div>
               </div>
 
-              {/* 2. Core Deliverables (Tangible Outputs) */}
+              {/* Service Disclosure (when applicable: e.g., AI UGC / Strategy) */}
+              {selectedService.disclosure && (
+                <div className="p-3.5 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-start gap-2.5 text-xs text-gray-200">
+                  <Info className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                  <span>{selectedService.disclosure}</span>
+                </div>
+              )}
+
+              {/* Deliverables & What You Receive */}
               <div>
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 mb-3 flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-emerald-400" />
-                  <span>Exact Deliverables & What You Receive</span>
+                  <Check className="w-4 h-4 text-gold-400" />
+                  <span>Deliverables &amp; What You Receive</span>
                 </h4>
                 <div className="grid grid-cols-1 gap-2.5">
-                  {selectedService.deliverables.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <div>
-                        <h5 className="text-xs sm:text-sm font-bold text-white leading-snug">
-                          {item.title}
-                        </h5>
-                        <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
-                          {item.desc}
-                        </p>
+                  {(activeOffer ? activeOffer.deliverables : selectedService.deliverables).map(
+                    (item, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-start gap-3"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                        <div>
+                          <h5 className="text-xs sm:text-sm font-bold text-white leading-snug">
+                            {item.title}
+                          </h5>
+                          <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
+                            {item.desc}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3. Expected Business Impact Highlight */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 via-yellow-950/30 to-[#111116] border border-gold-500/30 flex items-center gap-3">
-                <TrendingUp className="w-5 h-5 text-gold-400 shrink-0" />
-                <div>
-                  <span className="text-[10px] uppercase font-mono font-bold text-gold-400 block">
-                    Expected Outcome
-                  </span>
-                  <p className="text-xs sm:text-sm font-bold text-white">
-                    {selectedService.businessImpact}
-                  </p>
+                    )
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* Modal Fixed Footer CTA (Shrink-0) */}
+            {/* Modal Fixed Footer CTA */}
             <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#0E0E14] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-              <div className="text-xs text-gray-400 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>100% Commercial IP Rights • Slack & Notion Portals</span>
+              <div className="text-[11px] text-gray-400 flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                <span>
+                  Final deliverables are assigned or licensed per client agreement, subject to AI-generated asset terms and applicable third-party stock/font/audio licenses.
+                </span>
               </div>
 
-              <a
-                href="#booking-calendar"
-                onClick={() => setSelectedService(null)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
+              <button
+                type="button"
+                onClick={scrollToBooking}
+                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
               >
-                <span>Book This Sprint</span>
+                <span>Book a Free 30-Minute Creative Call</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </button>
             </div>
           </div>
         </div>

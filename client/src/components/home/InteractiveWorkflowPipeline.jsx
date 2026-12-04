@@ -3,62 +3,46 @@ import { motion } from 'framer-motion';
 import {
   Search,
   Compass,
-  Cpu,
+  Sparkles,
   SlidersHorizontal,
-  Rocket,
-  Clock,
+  CheckCircle2,
 } from 'lucide-react';
 
 const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Audit',
-    microCaption: 'Brand & Funnel Deep-Dive',
-    timeframe: 'Day 1 – 2',
+    title: 'Discover',
+    description: 'We learn about your brand and objectives.',
     icon: Search,
-    color: 'from-[#8A5D20] to-[#C69341]',
     iconColor: 'text-gold-400',
-    badgeGlow: 'shadow-glow-gold',
   },
   {
     step: '02',
-    title: 'Creative Direction',
-    microCaption: 'Visual Systems & Hooks',
-    timeframe: 'Day 3 – 5',
+    title: 'Strategize',
+    description: 'We plan the creative direction.',
     icon: Compass,
-    color: 'from-[#C69341] to-[#F5D791]',
     iconColor: 'text-champagne',
-    badgeGlow: 'shadow-glow-gold',
   },
   {
     step: '03',
-    title: 'AI Production',
-    microCaption: 'High-Velocity Asset Engine',
-    timeframe: 'Day 6 – 10',
-    icon: Cpu,
-    color: 'from-[#DDA74F] to-[#8A5D20]',
+    title: 'Create',
+    description: 'Our team produces your approved assets.',
+    icon: Sparkles,
     iconColor: 'text-gold-400',
-    badgeGlow: 'shadow-glow-gold',
   },
   {
     step: '04',
-    title: 'Review & Polish',
-    microCaption: '48h Precision Refinement',
-    timeframe: 'Day 11 – 12',
+    title: 'Refine',
+    description: 'We review feedback and polish the work.',
     icon: SlidersHorizontal,
-    color: 'from-[#F5D791] to-[#DDA74F]',
     iconColor: 'text-gold-300',
-    badgeGlow: 'shadow-glow-gold',
   },
   {
     step: '05',
-    title: 'Launch & Scale',
-    microCaption: 'Multi-Market ROAS Growth',
-    timeframe: 'Ongoing Retainer',
-    icon: Rocket,
-    color: 'from-[#C69341] to-[#9E6F24]',
+    title: 'Deliver',
+    description: 'Your final assets are ready for use.',
+    icon: CheckCircle2,
     iconColor: 'text-gold-400',
-    badgeGlow: 'shadow-glow-gold',
   },
 ];
 
@@ -105,21 +89,21 @@ export default function InteractiveWorkflowPipeline() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[250px] bg-gold-500/5 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header with Normalized Font Sizing */}
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
-            <Clock className="w-3.5 h-3.5 text-gold-400" />
-            <span>5-Step Frictionless Delivery</span>
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+            <span>5-Step Process</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight">
-            How It Works.
+            From Your Idea to Standout Creative.
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
-            A frictionless collaborative framework designed for founders who value velocity, craft, and zero operational drag.
+          <p className="mt-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+            A simple, collaborative process designed to make great creative work easy.
           </p>
         </div>
 
-        {/* 5-Step Visual Icon Pipeline with Fast Automatic Cascade Animation */}
+        {/* 5-Step Visual Icon Pipeline */}
         <div className="relative">
           {/* Horizontal Track Line running behind step icons */}
           <div className="hidden md:block absolute top-[44px] left-[8%] right-[8%] h-[2px] bg-white/[0.08] z-0" />
@@ -145,33 +129,26 @@ export default function InteractiveWorkflowPipeline() {
                 <motion.div
                   key={s.step}
                   variants={cardVariants}
-                  className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] hover:border-gold-500/50 hover:shadow-glow-gold hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between items-center text-center group cursor-default"
+                  className="p-5 sm:p-6 rounded-2xl bg-[#111116] border border-white/[0.08] hover:border-gold-500/50 hover:shadow-glow-gold hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center text-center group cursor-default"
                 >
                   {/* Top: Glassmorphic Icon Badge + Step Pill */}
                   <div className="flex flex-col items-center mb-4 relative">
                     <div className="w-12 h-12 rounded-2xl bg-[#15151c] border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:border-gold-400/40 group-hover:bg-[#1a1610] transition-all duration-300 shadow-md">
                       <Icon className={`w-5 h-5 ${s.iconColor} transition-transform duration-300 group-hover:rotate-6`} />
                     </div>
-                    <span className="mt-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/[0.06] group-hover:text-gold-400 group-hover:border-gold-500/30 transition-colors">
+                    <span className="mt-2.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gold-300 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/25 group-hover:border-gold-400/50 transition-colors">
                       Step {s.step}
                     </span>
                   </div>
 
-                  {/* Middle: Title & 3-Word Micro-Caption */}
-                  <div className="space-y-1 my-auto">
-                    <h3 className="text-base font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug">
+                  {/* Title & Description */}
+                  <div className="space-y-1.5">
+                    <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug">
                       {s.title}
                     </h3>
-                    <p className="text-xs text-gray-400 font-medium leading-relaxed">
-                      {s.microCaption}
+                    <p className="text-xs text-gray-300 leading-relaxed">
+                      {s.description}
                     </p>
-                  </div>
-
-                  {/* Bottom: Micro Timeframe Chip */}
-                  <div className="mt-4 pt-3 border-t border-white/[0.06] w-full flex items-center justify-center">
-                    <span className="text-[10px] font-mono text-gray-500 group-hover:text-gray-400 transition-colors">
-                      {s.timeframe}
-                    </span>
                   </div>
                 </motion.div>
               );

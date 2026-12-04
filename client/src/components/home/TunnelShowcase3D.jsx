@@ -8,73 +8,79 @@ const TUNNEL_PROJECTS = [
     id: 'lumen-flagship',
     index: '01',
     title: 'Lumen Luxury Apparel',
-    category: 'AI Website',
+    category: 'AI UGC-Style Video Ads',
+    doorZ: -8,
+    z: -15,
     side: 'left',
-    z: -14,
     image: '/showcase/lumen/slide-1-hero.jpg',
-    metric: '+312% Mobile Sales',
+    metric: 'Ad Creative Pack',
     summary:
-      'High-fashion DTC storefront engineered with editorial video lookbooks, zero-latency collection search, and 1-tap Apple Pay checkout.',
+      'Scroll-stopping AI presenter-led video ads and editorial lookbook reels crafted for modern DTC apparel shoppers.',
   },
   {
     id: 'verdant-roasters',
     index: '02',
     title: 'Verdant Roasters',
-    category: 'AI Commerce',
+    category: 'AI Content Creation',
+    doorZ: -22,
+    z: -29,
     side: 'right',
-    z: -26,
     image: '/showcase/verdant/slide-1-hero.jpg',
-    metric: '+285% Subscription LTV',
+    metric: 'Brand-Matched AI',
     summary:
-      'Specialty coffee flagship featuring an interactive 4-step roast & grind subscription builder and single-origin tasting telemetry.',
+      'Distinctive AI-powered product staging and cohesive monthly visual content tailored to specialty coffee audiences.',
   },
   {
     id: 'kineta-studio',
     index: '03',
     title: 'Kineta Studio',
-    category: 'AI Brand Flagship',
+    category: 'Social Media Management',
+    doorZ: -36,
+    z: -43,
     side: 'left',
-    z: -38,
     image: '/showcase/kineta/slide-1-hero.jpg',
-    metric: '+340% VIP Inquiries',
+    metric: 'Planned & Published',
     summary:
-      'Architectural atelier and bespoke furniture showcase with interactive material tear sheets and multi-city consultation booking.',
+      'End-to-end content planning, editorial copywriting, and consistent brand presence across core social channels.',
   },
   {
     id: 'solis-trail-gear',
     index: '04',
     title: 'Solis Trail Gear',
-    category: 'Web App',
+    category: 'Short-Form Video Editing',
+    doorZ: -50,
+    z: -57,
     side: 'right',
-    z: -50,
     image: '/showcase/solis/slide-1-hero.jpg',
-    metric: '6.8% Builder CVR',
+    metric: '9:16 Vertical Edits',
     summary:
-      'Technical alpinism storefront with 20k/20k fabric spec matrices and an interactive 4-step expedition pack weight customizer.',
+      'High-energy Reels, TikToks, and Shorts edited from raw field clips with tight pacing and kinetic captions.',
   },
   {
     id: 'lumen-ad-reel',
     index: '05',
     title: 'Lumen AW23 Lookbook',
-    category: 'AI Commercial Ad',
+    category: 'Social Media Strategy',
+    doorZ: -64,
+    z: -71,
     side: 'left',
-    z: -62,
     image: '/showcase/lumen/slide-2-collection.jpg',
-    metric: '4.6% Store CVR',
+    metric: 'Creative Roadmap',
     summary:
-      'Multi-device social & paid-media creative system pairing vertical video lookbook reels with instant color-swatch shopping.',
+      'Audience research, content pillars, and a structured seasonal creative roadmap built around brand launch goals.',
   },
   {
     id: 'solis-field-log',
     index: '06',
     title: 'Patagonia Field Journal',
-    category: 'AI Interactive Story',
+    category: 'AI Product Photo & Identity',
+    doorZ: -78,
+    z: -85,
     side: 'right',
-    z: -74,
     image: '/showcase/solis/slide-3-expeditions.jpg',
-    metric: '$380 Avg Order',
+    metric: 'Studio & Brand Kit',
     summary:
-      'Immersive alpine expedition log combining real-time elevation and weather telemetry with 1-click gear loadout commerce.',
+      'Studio-inspired AI product photography from a single photo paired with cohesive brand identity systems.',
   },
 ];
 
@@ -178,20 +184,21 @@ function createPlaqueTexture(project) {
 }
 
 /**
- * Creates a soft radial glow sprite texture for the end-of-tunnel portal.
+ * Creates an ultra-soft, feathered radial glow sprite texture (no hard edges).
  */
-function createGlowTexture(inner = '#FFF1D2', mid = '#C69341') {
+function createGlowTexture(inner = 'rgba(255, 248, 232, 0.92)', mid = 'rgba(221, 167, 79, 0.38)') {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 512;
+  canvas.height = 512;
   const ctx = canvas.getContext('2d');
-  const grad = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
+  const grad = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
   grad.addColorStop(0, inner);
-  grad.addColorStop(0.28, mid);
-  grad.addColorStop(0.65, 'rgba(198, 147, 65, 0.16)');
+  grad.addColorStop(0.18, 'rgba(255, 241, 210, 0.72)');
+  grad.addColorStop(0.42, mid);
+  grad.addColorStop(0.72, 'rgba(198, 147, 65, 0.1)');
   grad.addColorStop(1, 'rgba(7, 7, 9, 0)');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
   return tex;
@@ -494,56 +501,129 @@ export default function TunnelShowcase3D() {
     });
 
     // =========================================================================
-    // END-OF-TUNNEL ARCHITECTURAL PORTAL ARCHWAY (z = -96)
+    // 3D ARCHITECTURAL CHAMBER DOORS (ONE BEFORE EACH SHOWCASE SECTION)
+    // =========================================================================
+    const doorEntries = [];
+    const doorWidth = 4.6;
+    const doorHeight = tunnelHeight - 0.5;
+    const doorPanelGeo = new THREE.BoxGeometry(doorWidth, doorHeight, 0.24);
+    const doorGoldEdgeGeo = new THREE.BoxGeometry(0.08, doorHeight - 0.2, 0.27);
+    const doorJambGeo = new THREE.BoxGeometry(1.75, tunnelHeight, 0.55);
+    const doorLintelGeo = new THREE.BoxGeometry(tunnelWidth, 0.65, 0.55);
+    const doorLintelTrimGeo = new THREE.BoxGeometry(tunnelWidth - 3.4, 0.06, 0.58);
+    const doorMat = new THREE.MeshStandardMaterial({
+      color: 0x121218,
+      roughness: 0.38,
+      metalness: 0.58,
+    });
+    disposableGeos.push(
+      doorPanelGeo,
+      doorGoldEdgeGeo,
+      doorJambGeo,
+      doorLintelGeo,
+      doorLintelTrimGeo
+    );
+    disposableMats.push(doorMat);
+
+    TUNNEL_PROJECTS.forEach((proj) => {
+      const doorGroup = new THREE.Group();
+      doorGroup.position.set(0, 0, proj.doorZ);
+
+      // Architectural left/right bulkhead jambs & top lintel
+      const leftJamb = new THREE.Mesh(doorJambGeo, columnMat);
+      leftJamb.position.set(-tunnelWidth / 2 + 0.875, 0, 0);
+      doorGroup.add(leftJamb);
+
+      const rightJamb = new THREE.Mesh(doorJambGeo, columnMat);
+      rightJamb.position.set(tunnelWidth / 2 - 0.875, 0, 0);
+      doorGroup.add(rightJamb);
+
+      const lintel = new THREE.Mesh(doorLintelGeo, columnMat);
+      lintel.position.set(0, tunnelHeight / 2 - 0.325, 0);
+      doorGroup.add(lintel);
+
+      const lintelTrim = new THREE.Mesh(doorLintelTrimGeo, bronzeTrimMat);
+      lintelTrim.position.set(0, tunnelHeight / 2 - 0.65, 0);
+      doorGroup.add(lintelTrim);
+
+      // Left & Right 3D Sliding/Pivoting Door Leaves
+      const leftDoor = new THREE.Group();
+      leftDoor.position.set(-doorWidth / 2, -0.15, 0);
+      const leftPanel = new THREE.Mesh(doorPanelGeo, doorMat);
+      leftDoor.add(leftPanel);
+      const leftGoldEdge = new THREE.Mesh(doorGoldEdgeGeo, bronzeTrimMat);
+      leftGoldEdge.position.set(doorWidth / 2 - 0.06, 0, 0);
+      leftDoor.add(leftGoldEdge);
+      doorGroup.add(leftDoor);
+
+      const rightDoor = new THREE.Group();
+      rightDoor.position.set(doorWidth / 2, -0.15, 0);
+      const rightPanel = new THREE.Mesh(doorPanelGeo, doorMat);
+      rightDoor.add(rightPanel);
+      const rightGoldEdge = new THREE.Mesh(doorGoldEdgeGeo, bronzeTrimMat);
+      rightGoldEdge.position.set(-doorWidth / 2 + 0.06, 0, 0);
+      rightDoor.add(rightGoldEdge);
+      doorGroup.add(rightDoor);
+
+      scene.add(doorGroup);
+      doorEntries.push({
+        doorZ: proj.doorZ,
+        leftDoor,
+        rightDoor,
+        baseX: doorWidth / 2,
+      });
+    });
+
+    // =========================================================================
+    // END-OF-TUNNEL SOFT BLURRED VOLUMETRIC LIGHT (NO HARD SHAPES)
     // =========================================================================
     const portalGroup = new THREE.Group();
-    portalGroup.position.set(0, 0, -96);
+    portalGroup.position.set(0, 0, -98);
 
-    const portalCoreGeo = new THREE.CircleGeometry(3.8, 48);
-    const portalCoreMat = new THREE.MeshBasicMaterial({
-      color: 0xfff8eb,
-      transparent: true,
-      opacity: 0.96,
-    });
-    const portalCore = new THREE.Mesh(portalCoreGeo, portalCoreMat);
-    portalGroup.add(portalCore);
-
-    const portalRingGeo = new THREE.RingGeometry(3.7, 4.3, 64);
-    const portalRingMat = new THREE.MeshBasicMaterial({
+    const outerGlowTex = createGlowTexture(
+      'rgba(255, 241, 210, 0.55)',
+      'rgba(198, 147, 65, 0.22)'
+    );
+    const portalOuterMat = new THREE.SpriteMaterial({
+      map: outerGlowTex,
       color: 0xf5d791,
       transparent: true,
-      opacity: 0.88,
-      side: THREE.DoubleSide,
+      opacity: 0.78,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     });
-    const portalRing = new THREE.Mesh(portalRingGeo, portalRingMat);
-    portalRing.position.z = 0.05;
-    portalGroup.add(portalRing);
+    const portalOuterSprite = new THREE.Sprite(portalOuterMat);
+    portalOuterSprite.scale.set(28, 22, 1);
+    portalGroup.add(portalOuterSprite);
 
     const portalSpriteMat = new THREE.SpriteMaterial({
       map: glowTex,
-      color: 0xfff1d2,
+      color: 0xfff8eb,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.88,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const portalSprite = new THREE.Sprite(portalSpriteMat);
-    portalSprite.scale.set(20, 20, 1);
+    portalSprite.position.z = -1.5;
+    portalSprite.scale.set(16, 14, 1);
     portalGroup.add(portalSprite);
 
     scene.add(portalGroup);
-    disposableGeos.push(portalCoreGeo, portalRingGeo);
-    disposableMats.push(portalCoreMat, portalRingMat, portalSpriteMat);
+    disposableTextures.push(outerGlowTex);
+    disposableMats.push(portalOuterMat, portalSpriteMat);
 
     // =========================================================================
-    // INPUT & SCROLL STATE (60FPS LERP + RAYCAST)
+    // INPUT & SCROLL STATE (60FPS LERP + DIRECT DIRECTION SYNC + RAYCAST)
     // =========================================================================
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(0, 0);
     let targetYaw = 0;
     let targetPitch = 0;
+    let targetStrafeX = 0;
     let currentYaw = 0;
     let currentPitch = 0;
+    let currentStrafeX = 0;
     let currentZ = 0;
     let isVisible = true;
     let touchStartX = 0;
@@ -555,8 +635,10 @@ export default function TunnelShowcase3D() {
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       pointer.set(nx, ny);
 
-      targetYaw = -nx * THREE.MathUtils.degToRad(18);
-      targetPitch = ny * THREE.MathUtils.degToRad(6);
+      // Wide 48deg look rotation + subtle lateral strafe so left/right works are fully visible
+      targetYaw = -nx * THREE.MathUtils.degToRad(48);
+      targetPitch = ny * THREE.MathUtils.degToRad(12);
+      targetStrafeX = nx * 1.15;
     };
 
     const handleTouchStart = (e) => {
@@ -571,15 +653,16 @@ export default function TunnelShowcase3D() {
         const dx = (e.touches[0].clientX - touchStartX) / window.innerWidth;
         const dy = (e.touches[0].clientY - touchStartY) / window.innerHeight;
         targetYaw = THREE.MathUtils.clamp(
-          -dx * THREE.MathUtils.degToRad(26),
-          -THREE.MathUtils.degToRad(18),
-          THREE.MathUtils.degToRad(18)
+          -dx * THREE.MathUtils.degToRad(62),
+          -THREE.MathUtils.degToRad(48),
+          THREE.MathUtils.degToRad(48)
         );
         targetPitch = THREE.MathUtils.clamp(
-          dy * THREE.MathUtils.degToRad(10),
-          -THREE.MathUtils.degToRad(6),
-          THREE.MathUtils.degToRad(6)
+          dy * THREE.MathUtils.degToRad(16),
+          -THREE.MathUtils.degToRad(12),
+          THREE.MathUtils.degToRad(12)
         );
+        targetStrafeX = THREE.MathUtils.clamp(dx * 1.4, -1.15, 1.15);
       }
     };
 
@@ -628,20 +711,37 @@ export default function TunnelShowcase3D() {
       const rawProgress = THREE.MathUtils.clamp(-rect.top / scrollable, 0, 1);
 
       const targetZ =
-        rawProgress < 0.8
-          ? -rawProgress * 100
-          : -(80 + ((rawProgress - 0.8) / 0.2) * 20);
+        rawProgress < 0.82
+          ? -(rawProgress / 0.82) * 86
+          : -(86 + ((rawProgress - 0.82) / 0.18) * 16);
 
-      const zLerp = hoveredIdRef.current ? 0.12 : 0.55;
+      const zLerp = hoveredIdRef.current ? 0.14 : 0.45;
       currentZ += (targetZ - currentZ) * zLerp;
       camera.position.z = currentZ;
 
-      currentYaw += (targetYaw - currentYaw) * 0.14;
-      currentPitch += (targetPitch - currentPitch) * 0.14;
+      // Direct, responsive mouse-to-camera direction sync
+      currentYaw += (targetYaw - currentYaw) * 0.34;
+      currentPitch += (targetPitch - currentPitch) * 0.34;
+      currentStrafeX += (targetStrafeX - currentStrafeX) * 0.28;
+      camera.position.x = currentStrafeX;
       camera.rotation.order = 'YXZ';
       camera.rotation.y = currentYaw;
       camera.rotation.x = currentPitch;
-      camera.rotation.z = -currentYaw * 0.12;
+      camera.rotation.z = -currentYaw * 0.06;
+
+      // Smooth 3D chamber door opening/closing as camera approaches each section
+      for (let i = 0; i < doorEntries.length; i++) {
+        const { doorZ, leftDoor, rightDoor, baseX } = doorEntries[i];
+        // Door starts opening 13 units before doorZ, fully open 3.5 units before doorZ
+        const dist = currentZ - doorZ;
+        const openT = 1 - THREE.MathUtils.smoothstep(dist, 3.5, 13.5);
+        const slideOffset = openT * (doorWidth * 0.88);
+        const pivotAngle = openT * 0.26;
+        leftDoor.position.x = -baseX - slideOffset;
+        leftDoor.rotation.y = pivotAngle;
+        rightDoor.position.x = baseX + slideOffset;
+        rightDoor.rotation.y = -pivotAngle;
+      }
 
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
@@ -659,16 +759,16 @@ export default function TunnelShowcase3D() {
       frameEntries.forEach(({ rimMat, project }) => {
         const isHit = project.id === hoveredIdRef.current;
         const targetOpacity = isHit ? 0.95 : 0.42;
-        rimMat.opacity += (targetOpacity - rimMat.opacity) * 0.14;
+        rimMat.opacity += (targetOpacity - rimMat.opacity) * 0.18;
         rimMat.color.setHex(isHit ? 0xfff1d2 : 0xc69341);
       });
 
       if (bloomOverlayRef.current) {
         let bloomOpacity = 0;
-        if (rawProgress >= 0.8 && rawProgress <= 0.94) {
-          bloomOpacity = (rawProgress - 0.8) / 0.14;
-        } else if (rawProgress > 0.94) {
-          bloomOpacity = 1 - (rawProgress - 0.94) / 0.06;
+        if (rawProgress >= 0.84 && rawProgress <= 0.95) {
+          bloomOpacity = (rawProgress - 0.84) / 0.11;
+        } else if (rawProgress > 0.95) {
+          bloomOpacity = 1 - (rawProgress - 0.95) / 0.05;
         }
         bloomOverlayRef.current.style.opacity = String(
           THREE.MathUtils.clamp(bloomOpacity, 0, 1)

@@ -140,24 +140,16 @@ export default function Navbar() {
             className="flex items-center gap-0.5 sm:gap-1 group shrink-0"
           >
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center shrink-0">
-              {/* Soft Champagne Backlight so dark A & outline pop cleanly on #070709 */}
-              <span
-                className="absolute inset-0 rounded-full blur-md opacity-75 pointer-events-none"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(255,241,210,0.28) 0%, rgba(198,147,65,0.12) 55%, transparent 75%)',
-                }}
-              />
               <img
-                src="/logo.png"
+                src="/logo.png?v=3"
                 alt="AJ Designers Logo"
-                className="relative w-full h-full object-contain brightness-110 drop-shadow-[0_0_12px_rgba(245,215,145,0.35)] group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-contain scale-[1.22] translate-y-[1px] group-hover:scale-[1.28] transition-transform duration-300"
               />
             </div>
 
             <div className="flex flex-col -ml-1 sm:-ml-1.5">
               <span className="font-display font-extrabold text-lg sm:text-xl md:text-[22px] tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
-                Designers<span className="text-gold-500">.</span>
+                Designers
               </span>
               <span className="text-[8px] sm:text-[9px] tracking-[0.12em] uppercase text-gray-300/85 font-semibold mt-1 whitespace-nowrap">
                 AI-Powered Creative &amp; Marketing Agency

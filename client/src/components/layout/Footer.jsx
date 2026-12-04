@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-bronze/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/[0.08]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-white/[0.08]">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" data-cursor-text="HOME" className="flex items-center gap-1 group">
@@ -85,56 +85,10 @@ export default function Footer() {
                 <Link to="/" className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-white transition-colors">All Services</Link>
-              </li>
-              <li>
-                <Link to="/industries" className="hover:text-white transition-colors">Industries We Serve</Link>
-              </li>
-              <li>
-                <Link to="/portfolio" className="hover:text-white transition-colors">Portfolio & Work</Link>
-              </li>
-              <li>
                 <Link to="/pricing" className="hover:text-white transition-colors">Pricing & Calculator</Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">About Founders</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Services Column */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold tracking-widest uppercase text-white font-mono">Services</h4>
-            <ul className="space-y-2.5 text-xs text-gray-400">
-              <li>
-                <Link to="/services/ai-powered-content" className="hover:text-white transition-colors">
-                  AI UGC Video Ads
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/social-media-management" className="hover:text-white transition-colors">
-                  Social Media Management
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/digital-advertising" className="hover:text-white transition-colors">
-                  Performance Paid Campaigns
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/graphic-design-branding" className="hover:text-white transition-colors">
-                  Brand & Graphic Design
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/short-form-video-reels" className="hover:text-white transition-colors">
-                  Short-Form Reels & TikToks
-                </Link>
-              </li>
-              <li>
-                <Link to="/services/lead-generation" className="hover:text-white transition-colors">
-                  B2B Lead Generation
-                </Link>
+                <Link to="/about" className="hover:text-white transition-colors">About</Link>
               </li>
             </ul>
           </div>

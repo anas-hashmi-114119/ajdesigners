@@ -206,7 +206,7 @@ export default function BookingCalendarWidget({ className = '' }) {
             Let's Plan Your <span className="gradient-text">Growth Engine.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Book a dedicated 30-minute 1-on-1 strategy session with founders Yashwa & Aroosa. We'll audit your creative funnel and design an actionable scale roadmap.
+            Book a dedicated 30-minute 1-on-1 strategy session with founder Joshua. We'll audit your creative funnel and design an actionable scale roadmap.
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export default function BookingCalendarWidget({ className = '' }) {
                 Session Confirmed
               </span>
               <h3 className="mt-4 text-2xl sm:text-3xl font-display font-extrabold text-white">
-                You're Scheduled with Yashwa & Aroosa!
+                You're Scheduled with Joshua!
               </h3>
               <p className="mt-3 text-sm text-gray-300 leading-relaxed">
                 We've sent a calendar invitation and private Google Meet link to{' '}
@@ -428,13 +428,13 @@ export default function BookingCalendarWidget({ className = '' }) {
               <div className="lg:col-span-4 p-8 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#0c0c10] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3">
-                    <div className="flex -space-x-2">
-                      <div className="w-11 h-11 rounded-full ring-2 ring-gold-500 bg-cover bg-center" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80')` }} />
-                      <div className="w-11 h-11 rounded-full ring-2 ring-bronze bg-cover bg-center" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80')` }} />
-                    </div>
+                    <div
+                      className="w-11 h-11 rounded-full ring-2 ring-gold-500 bg-cover bg-top shrink-0"
+                      style={{ backgroundImage: `url('/joshua-founder.jpg')` }}
+                    />
                     <div>
-                      <h4 className="text-sm font-bold text-white">Yashwa & Aroosa</h4>
-                      <p className="text-xs text-gray-400">Co-Founders & Creative Directors</p>
+                      <h4 className="text-sm font-bold text-white">Joshua</h4>
+                      <p className="text-xs text-gray-400">Founder &amp; Creative Director</p>
                     </div>
                   </div>
 

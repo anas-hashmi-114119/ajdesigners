@@ -5,40 +5,12 @@ import { InstagramIcon, LinkedinIcon, TwitterXIcon } from '../common/SocialIcons
 
 const TEAM_MEMBERS = [
   {
-    id: 'alexander',
-    name: 'Alexander Cruz',
+    id: 'joshua',
+    name: 'JOSHUA',
     designation: 'Founder & Managing Director',
     designationBadge: 'FOUNDER & CEO',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
-    bio: 'Alexander directs the strategic vision, enterprise accounts, and market expansion at AJDesigners. With over a decade in brand architecture and venture scaling, he helps high-growth companies build compounding digital market presence.',
-    socials: {
-      linkedin: 'https://www.linkedin.com/company/ajdesigners',
-      twitter: 'https://x.com/ajdesigners',
-      instagram: 'https://www.instagram.com/ajdesigners',
-      email: 'mailto:contact@ajdesigners.com',
-    },
-  },
-  {
-    id: 'sophia',
-    name: 'Sophia Chen',
-    designation: 'Principal Creative Director',
-    designationBadge: 'CREATIVE DIRECTOR',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85',
-    bio: 'Sophia leads identity systems, visual storytelling, and high-impact design across all client flagships. Blending contemporary aesthetics with conversion psychology, her work establishes category leadership for global consumer brands.',
-    socials: {
-      linkedin: 'https://www.linkedin.com/company/ajdesigners',
-      twitter: 'https://x.com/ajdesigners',
-      instagram: 'https://www.instagram.com/ajdesigners',
-      email: 'mailto:contact@ajdesigners.com',
-    },
-  },
-  {
-    id: 'marcus',
-    name: 'Marcus Thorne',
-    designation: 'Head of Growth & Performance',
-    designationBadge: 'HEAD OF GROWTH',
-    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85',
-    bio: 'Marcus oversees data-driven acquisition architectures, paid media systems, and conversion telemetry. He specializes in designing rapid experimentation engines that scale brands profitably across international markets.',
+    image: '/joshua-founder.jpg',
+    bio: 'Joshua directs the strategic vision, enterprise accounts, and market expansion at AJDesigners. With over a decade in brand architecture and venture scaling, he helps high-growth companies build compounding digital market presence.',
     socials: {
       linkedin: 'https://www.linkedin.com/company/ajdesigners',
       twitter: 'https://x.com/ajdesigners',
@@ -90,11 +62,11 @@ export default function MeetTheTeam() {
         <div className="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>MEET THE TEAM</span>
+            <span>MEET THE FOUNDER</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold tracking-tight text-white leading-tight">
-            The Architects Behind <br className="hidden sm:inline" />
+            The Architect Behind <br className="hidden sm:inline" />
             <span className="gradient-text">Your Digital Growth.</span>
           </h2>
         </div>
@@ -144,7 +116,7 @@ export default function MeetTheTeam() {
                       <img
                         src={member.image}
                         alt={`${member.name} - ${member.designation}`}
-                        className="w-full h-full object-cover grayscale-0"
+                        className="w-full h-full object-cover object-top grayscale-0"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent opacity-60 md:opacity-0" />
                     </div>
@@ -235,7 +207,7 @@ export default function MeetTheTeam() {
                       <img
                         src={member.image}
                         alt={`${member.name} - ${member.designation}`}
-                        className={`w-full h-full object-cover transition-all duration-500 ease-out transform-gpu ${
+                        className={`w-full h-full object-cover object-top transition-all duration-500 ease-out transform-gpu ${
                           isHovered
                             ? 'grayscale-0 scale-105 contrast-100 brightness-100'
                             : 'grayscale contrast-[1.08] brightness-90'

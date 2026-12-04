@@ -3,7 +3,6 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import AuthorityGuides from '../components/home/AuthorityGuides';
 import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
 import ScrollHeroSequence from '../components/home/ScrollHeroSequence';
 import TargetClientSolutions from '../components/home/TargetClientSolutions';
@@ -112,14 +111,7 @@ export default function HomePage() {
       </div>
 
       {/* ========================================================= */}
-      {/* 6. "LEARN BEFORE YOU BUY" (AUTHORITY GUIDES)              */}
-      {/* ========================================================= */}
-      <div className="cv-auto">
-        <AuthorityGuides />
-      </div>
-
-      {/* ========================================================= */}
-      {/* 7. INTERACTIVE "MEET THE TEAM" SECTION                    */}
+      {/* 6. INTERACTIVE "MEET THE TEAM" SECTION                    */}
       {/* ========================================================= */}
       <div className="cv-auto">
         <MeetTheTeam />

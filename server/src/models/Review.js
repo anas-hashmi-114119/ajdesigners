@@ -33,18 +33,18 @@ const reviewSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['all', 'ugc', 'performance', 'branding', 'web', 'other'],
-      default: 'branding',
+      enum: ['all', 'ugc-video', 'brand-visuals', 'social-media', 'ugc', 'branding', 'other'],
+      default: 'ugc-video',
     },
     metric: {
       type: String,
       trim: true,
-      default: 'Verified Client',
+      default: '',
     },
     metricLabel: {
       type: String,
       trim: true,
-      default: 'Growth Sprint',
+      default: '',
     },
     headline: {
       type: String,
@@ -60,11 +60,11 @@ const reviewSchema = new mongoose.Schema(
     },
     turnaround: {
       type: String,
-      default: '48h Sprint',
+      default: '',
     },
     isApproved: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   {

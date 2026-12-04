@@ -3,6 +3,7 @@ import {
   motion,
   useScroll,
   useTransform,
+  useReducedMotion,
 } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Calendar } from 'lucide-react';
 
@@ -50,32 +51,38 @@ function AnimatedWordmarkLetter({
   progress,
   iDotRef,
   dotDomOpacity,
+  prefersReducedMotion,
 }) {
   const start = 0.41 + letter.delay;
-  const end = 0.56 + letter.delay;
+  const end = 0.54 + letter.delay;
 
   // Offset from the 'i' letter (index 4) for 3D camera fly-past
   const offsetFromI = idx - 4;
-  const flyX = offsetFromI * 115;
-  const flyY = idx === 4 ? 155 : 55 + Math.abs(offsetFromI) * 16;
-  const flyRotate = offsetFromI * -4.5;
-  const flyScale = idx === 4 ? 2.1 : 2.3 + Math.abs(offsetFromI) * 0.22;
+  const flyX = prefersReducedMotion ? 0 : offsetFromI * 115;
+  const flyY = prefersReducedMotion ? 0 : idx === 4 ? 155 : 55 + Math.abs(offsetFromI) * 16;
+  const flyRotate = prefersReducedMotion ? 0 : offsetFromI * -4.5;
+  const flyScale = prefersReducedMotion ? 1 : idx === 4 ? 2.1 : 2.3 + Math.abs(offsetFromI) * 0.22;
 
-  const x = useTransform(progress, [start, end, 0.74, 0.87], [letter.sx, 0, 0, flyX]);
-  const y = useTransform(progress, [start, end, 0.74, 0.87], [letter.sy, 0, 0, flyY]);
+  const initX = prefersReducedMotion ? 0 : letter.sx;
+  const initY = prefersReducedMotion ? 0 : letter.sy;
+  const initRotate = prefersReducedMotion ? 0 : letter.sr;
+  const initScale = prefersReducedMotion ? 1 : letter.ss;
+
+  const x = useTransform(progress, [start, end, 0.74, 0.87], [initX, 0, 0, flyX]);
+  const y = useTransform(progress, [start, end, 0.74, 0.87], [initY, 0, 0, flyY]);
   const rotate = useTransform(
     progress,
     [start, end, 0.74, 0.87],
-    [letter.sr, 0, 0, flyRotate]
+    [initRotate, 0, 0, flyRotate]
   );
   const scale = useTransform(
     progress,
     [start, end, 0.74, 0.87],
-    [letter.ss, 1, 1, flyScale]
+    [initScale, 1, 1, flyScale]
   );
   const opacity = useTransform(
     progress,
-    [start, start + 0.06, 0.75, 0.86],
+    [start, start + 0.05, 0.75, 0.86],
     [0, 1, 1, 0]
   );
 
@@ -83,7 +90,7 @@ function AnimatedWordmarkLetter({
     return (
       <motion.span
         style={{ x, y, rotate, scale, opacity }}
-        className="relative inline-flex items-baseline will-change-transform text-[clamp(2.5rem,10vw,9rem)] -ml-1 sm:-ml-2 -mr-0.5 sm:-mr-1"
+        className="relative inline-flex items-baseline will-change-transform text-[clamp(2.5rem,10vw,9rem)] mr-0.5 sm:mr-1.5"
       >
         <img
           src="/logo.png?v=3"
@@ -160,6 +167,7 @@ export default function ScrollHeroSequence({
   onScrollToCalendar,
   onScrollToServices,
 }) {
+  const prefersReducedMotion = useReducedMotion();
   const trackRef = useRef(null);
   const stickyRef = useRef(null);
   const iDotRef = useRef(null);
@@ -230,28 +238,32 @@ export default function ScrollHeroSequence({
   const darkWipeScaleY = useTransform(scrollYProgress, [0.22, 0.4], [0, 1]);
   const darkStageOpacity = useTransform(scrollYProgress, [0.35, 0.42], [0, 1]);
 
-  // Stage 3 (40% -> 82%): Horizon beam, 3D wordmark assembly, framing copy & metrics
-  const horizonScaleX = useTransform(scrollYProgress, [0.38, 0.5], [0.04, 1]);
+  // Stage 3 (40% -> 82%): Horizon beam, 3D wordmark assembly, framing copy & pillars
+  const horizonScaleX = useTransform(scrollYProgress, [0.38, 0.49], [0.04, 1]);
   const horizonOpacity = useTransform(
     scrollYProgress,
-    [0.38, 0.46, 0.74, 0.83],
+    [0.38, 0.45, 0.74, 0.82],
     [0, 1, 1, 0]
   );
-  const horizonY = useTransform(scrollYProgress, [0.74, 0.84], [0, 56]);
+  const horizonY = useTransform(scrollYProgress, [0.74, 0.84], [0, prefersReducedMotion ? 0 : 56]);
   const reflectionOpacity = useTransform(
     scrollYProgress,
-    [0.54, 0.68, 0.73, 0.81],
-    [0, 0.36, 0.36, 0]
+    [0.48, 0.59, 0.73, 0.80],
+    [0, 0.38, 0.38, 0]
   );
   const framingOpacity = useTransform(
     scrollYProgress,
-    [0.48, 0.6, 0.72, 0.78],
+    [0.46, 0.57, 0.72, 0.78],
     [0, 1, 1, 0]
   );
-  const metricsY = useTransform(scrollYProgress, [0.52, 0.66], [24, 0]);
+  const metricsY = useTransform(
+    scrollYProgress,
+    [0.49, 0.60],
+    [prefersReducedMotion ? 0 : 18, 0]
+  );
   const metricsOpacity = useTransform(
     scrollYProgress,
-    [0.52, 0.64, 0.72, 0.78],
+    [0.49, 0.59, 0.72, 0.78],
     [0, 1, 1, 0]
   );
 
@@ -659,13 +671,13 @@ export default function ScrollHeroSequence({
             {/* Corner Framing Copy */}
             <motion.div
               style={{ opacity: framingOpacity }}
-              className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-gray-400"
+              className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-gray-400"
             >
               <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DDA74F]" />
-                AI-Powered Creative &amp; Marketing Agency
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DDA74F] shrink-0" />
+                <span>AI-Powered Creative &amp; Marketing Agency</span>
               </span>
-              <span className="text-[#EAD08C] hidden sm:inline">Global Creative Studio</span>
+              <span className="text-[#EAD08C] hidden sm:inline shrink-0">Creative &amp; Marketing Studio</span>
             </motion.div>
 
             {/* Wordmark sitting flush on the 1px horizon edge */}
@@ -673,9 +685,11 @@ export default function ScrollHeroSequence({
               <div
                 className="relative flex items-baseline justify-center select-none translate-y-[3px]"
                 style={{
-                  transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(3px)`,
+                  transform: prefersReducedMotion
+                    ? 'translateY(3px)'
+                    : `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(3px)`,
                   transformStyle: 'preserve-3d',
-                  transition: 'transform 0.25s ease-out',
+                  transition: prefersReducedMotion ? 'none' : 'transform 0.25s ease-out',
                 }}
               >
                 {WORDMARK_LETTERS.map((letter, idx) => (
@@ -686,6 +700,7 @@ export default function ScrollHeroSequence({
                     progress={scrollYProgress}
                     iDotRef={iDotRef}
                     dotDomOpacity={dotDomOpacity}
+                    prefersReducedMotion={prefersReducedMotion}
                   />
                 ))}
               </div>
@@ -769,7 +784,7 @@ export default function ScrollHeroSequence({
                 className="select-none"
               >
                 <div
-                  className="flex items-baseline justify-center blur-[0.6px]"
+                  className="flex items-baseline justify-center blur-[0.5px]"
                   style={{
                     transform: 'scaleY(-0.78)',
                   }}
@@ -777,7 +792,7 @@ export default function ScrollHeroSequence({
                   <img
                     src="/logo.png?v=3"
                     alt=""
-                    className="h-[1.36em] w-auto object-contain text-[clamp(2.5rem,10vw,9rem)] -ml-1 sm:-ml-2 -mr-0.5 sm:-mr-1 opacity-75 translate-y-[0.41em]"
+                    className="h-[1.36em] w-auto object-contain text-[clamp(2.5rem,10vw,9rem)] mr-0.5 sm:mr-1.5 opacity-75 translate-y-[0.41em]"
                   />
                   <span className="block font-display font-semibold tracking-[-0.015em] leading-none text-[clamp(2.5rem,10vw,9rem)] bg-gradient-to-b from-[#FFF7E4] via-[#F3CF82] to-[#644114] bg-clip-text text-transparent">
                     Desıgners
@@ -786,36 +801,27 @@ export default function ScrollHeroSequence({
               </motion.div>
             </div>
 
-            {/* 3 Clean Metric Columns */}
+            {/* 3 Factual Value Pillars */}
             <motion.div
               style={{
                 opacity: metricsOpacity,
                 y: metricsY,
               }}
-              className="relative z-10 max-w-3xl w-full mx-auto px-4 grid grid-cols-3 gap-4 sm:gap-8 text-center"
+              className="relative z-10 max-w-4xl w-full mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-center"
             >
-              <div>
-                <div className="text-xl sm:text-4xl font-display font-extrabold text-[#F5D791] tabular-nums">
-                  180+
-                </div>
-                <div className="text-[10px] sm:text-xs text-gray-400 font-medium mt-1">
-                  Clients Unblocked
+              <div className="px-2">
+                <div className="text-xs sm:text-sm font-display font-bold tracking-wide text-[#F5D791]">
+                  AI Video &amp; Product Visuals
                 </div>
               </div>
-              <div className="border-x border-white/[0.1] px-2">
-                <div className="text-xl sm:text-4xl font-display font-extrabold text-[#F5D791] tabular-nums">
-                  48hr
-                </div>
-                <div className="text-[10px] sm:text-xs text-gray-400 font-medium mt-1">
-                  Average Turnaround
+              <div className="sm:border-x sm:border-white/[0.1] px-2">
+                <div className="text-xs sm:text-sm font-display font-bold tracking-wide text-[#F5D791]">
+                  Brand &amp; Social Content
                 </div>
               </div>
-              <div>
-                <div className="text-xl sm:text-4xl font-display font-extrabold text-[#F5D791] tabular-nums">
-                  2x
-                </div>
-                <div className="text-[10px] sm:text-xs text-gray-400 font-medium mt-1">
-                  Growth Rate
+              <div className="px-2">
+                <div className="text-xs sm:text-sm font-display font-bold tracking-wide text-[#F5D791]">
+                  Built for Growing Brands
                 </div>
               </div>
             </motion.div>

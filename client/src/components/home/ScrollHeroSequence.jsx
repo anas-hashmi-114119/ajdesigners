@@ -312,31 +312,28 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-between h-full pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12"
+            className="relative z-10 flex flex-col justify-between h-full pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-12"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="max-w-3xl space-y-3 sm:space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
+              <div className="max-w-3xl space-y-4 sm:space-y-5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                   <span>END-TO-END DIGITAL &amp; CREATIVE GROWTH</span>
                 </div>
 
-                <h1 className="font-display tracking-tight">
-                  <span className="block text-[clamp(1.75rem,3.4vw,3rem)] font-medium text-white/95 leading-[1.14]">
-                    <strong className="font-extrabold text-white">Stop</strong>{' '}
-                    the{' '}
-                    <strong className="font-extrabold text-white">Scroll</strong>.
+                <h1 className="font-display">
+                  <span className="block text-[clamp(1.75rem,3.2vw,2.8rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.18]">
+                    Stop the Scroll.
                   </span>
                   <span
-                    className="block text-[clamp(2.4rem,5.2vw,4.5rem)] font-semibold leading-[1.06] mt-1 bg-clip-text text-transparent"
+                    className="block text-[clamp(2.5rem,5.2vw,4.55rem)] font-extrabold tracking-[-0.025em] leading-[1.06] mt-1.5 bg-clip-text text-transparent"
                     style={{
                       backgroundImage:
                         'linear-gradient(135deg, #FFF1D2 0%, #F5D791 38%, #DDA74F 72%, #C69341 100%)',
                     }}
                   >
-                    <strong className="font-black">Scale</strong> Your{' '}
-                    <strong className="font-black">Brand</strong>.
+                    Scale Your Brand.
                   </span>
                 </h1>
               </div>

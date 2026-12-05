@@ -298,28 +298,6 @@ export default function BrandIntroAnimation() {
             }}
             className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#DDA74F]/65 to-transparent origin-center will-change-transform"
           />
-
-          {/* Tagline emerging below */}
-          <div style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
-            <motion.span
-              initial={{ y: '115%', opacity: 0 }}
-              animate={
-                isFlying
-                  ? { y: '0%', opacity: 0 }
-                  : isEntering
-                    ? { y: '0%', opacity: 1 }
-                    : { y: '115%', opacity: 0 }
-              }
-              transition={{
-                duration: 0.55,
-                delay: isFlying ? 0 : 0.72,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="block text-[9px] sm:text-[11px] tracking-[0.14em] uppercase text-gray-300/85 font-semibold mt-1.5 whitespace-nowrap will-change-transform"
-            >
-              AI-Powered Creative &amp; Marketing Agency
-            </motion.span>
-          </div>
         </motion.div>
       </div>
     </div>

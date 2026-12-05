@@ -271,7 +271,7 @@ export default function BookingCalendarWidget({ className = '' }) {
                   Book Another Slot
                 </button>
                 <a
-                  href={`https://wa.me/923292020295?text=Hello%20Yashwa%20%26%20Aroosa,%20I%20just%20scheduled%20a%20strategy%20call%20for%20${selectedSlot}!`}
+                  href={`https://wa.me/923254982608?text=Hello%20Joshua,%20I%20just%20scheduled%20a%20strategy%20call%20for%20${selectedSlot}!`}
                   target="_blank"
                   rel="noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs font-extrabold shadow-glow-gold hover:scale-[1.02] transition-transform"

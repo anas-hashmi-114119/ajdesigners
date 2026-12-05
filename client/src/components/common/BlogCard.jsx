@@ -57,7 +57,7 @@ export default function BlogCard({ post }) {
 
       <div className="px-5 pb-5 pt-3 border-t border-white/[0.06] flex items-center justify-between">
         <span className="text-[11px] font-medium text-gray-400">
-          {post.author ? post.author.name : 'Yashwa & Aroosa'}
+          {post.author ? post.author.name : 'Joshua'}
         </span>
 
         <Link

@@ -18,7 +18,7 @@ export default function FloatingWhatsApp() {
                 <div className="text-xs font-bold text-white">AJDesigners Advisory</div>
                 <div className="text-[10px] text-emerald-400 flex items-center gap-1 font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Yashwa & Aroosa Available
+                  Joshua Available
                 </div>
               </div>
             </div>
@@ -45,7 +45,7 @@ export default function FloatingWhatsApp() {
             </a>
 
             <a
-              href="https://wa.me/923292020295?text=Hi%20Yashwa%20%26%20Aroosa%2C%20I%20would%20like%20to%20learn%20more%20about%20AJDesigners%20creative%20services."
+              href="https://wa.me/923254982608?text=Hi%20Joshua%2C%20I%20would%20like%20to%20learn%20more%20about%20AJDesigners%20creative%20services."
               target="_blank"
               rel="noreferrer"
               className="w-full py-2 px-4 rounded-xl text-xs font-semibold text-gray-300 bg-[#181820] hover:bg-white/[0.08] border border-white/[0.08] flex items-center justify-center gap-1.5 transition-colors"

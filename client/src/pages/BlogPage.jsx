@@ -124,7 +124,7 @@ export default function BlogPage() {
 
               <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">
-                  {featuredPost.author?.name || 'Yashwa & Aroosa'}
+                  {featuredPost.author?.name || 'Joshua'}
                 </span>
 
                 <Link

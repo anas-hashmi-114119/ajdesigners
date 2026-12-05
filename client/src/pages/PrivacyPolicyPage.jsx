@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
               <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
                 Privacy Policy
               </h1>
-              <p className="text-xs text-gray-400 font-mono">Last updated: 2026 Edition • Founders: Yashwa & Aroosa</p>
+              <p className="text-xs text-gray-400 font-mono">Last updated: 2026 Edition • Founder: Joshua</p>
             </div>
           </div>
 

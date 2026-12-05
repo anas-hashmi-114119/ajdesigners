@@ -195,7 +195,7 @@ export default function InteractiveRoiCalculator() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <p className="text-[10px] text-gray-500 text-center mt-2.5 font-mono">
-                100% Free Strategy Session • 1-on-1 with Yashwa or Aroosa
+                100% Free Strategy Session • 1-on-1 with Joshua
               </p>
             </div>
 

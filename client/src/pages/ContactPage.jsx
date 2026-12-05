@@ -52,18 +52,23 @@ export default function ContactPage() {
       .catch((err) => console.error('Error fetching settings:', err));
   }, []);
 
-  const serviceOptions = [
+  const baseServiceOptions = [
+    'AI UGC-Style Video Ads',
+    'AI Content Creation',
     'Social Media Management',
-    'Content Creation',
-    'AI-Powered Creative Production',
-    'Graphic Design & Branding',
-    'Short-Form Video & Reels Creation',
-    'Digital Advertising Campaigns',
-    'B2B Lead Generation',
-    'LinkedIn Marketing',
-    'Full Creative Retainer',
-    'Custom Marketing Retainer',
+    'Short-Form Video Editing',
+    'Social Media Marketing & Strategy',
+    'AI Product Photography',
+    'Logo Design & Brand Identity',
+    'Social Media Management — ESSENTIAL',
+    'Social Media Management — GROWTH',
+    'Social Media Management — SCALE',
+    'Custom Creative Plan',
   ];
+  const serviceOptions =
+    preselectedService && !baseServiceOptions.includes(preselectedService)
+      ? [preselectedService, ...baseServiceOptions]
+      : baseServiceOptions;
 
   const budgetOptions = [
     '$199 - $399 (Starter Sprint)',
@@ -177,7 +182,7 @@ export default function ContactPage() {
                 </h3>
 
                 <p className="text-sm text-gray-300 max-w-md mx-auto leading-relaxed">
-                  Your inquiry regarding <strong className="text-white">{successData.service}</strong> has been received by Yashwa and Aroosa.
+                  Your inquiry regarding <strong className="text-white">{successData.service}</strong> has been received by Joshua.
                 </p>
 
                 <div className="p-4 rounded-2xl bg-[#181820] border border-white/[0.08] max-w-sm mx-auto text-xs text-gray-300">
@@ -503,8 +508,8 @@ export default function ContactPage() {
                   <MessageSquare className="w-5 h-5 text-purple-brand shrink-0 mt-0.5" />
                   <div>
                     <div className="font-bold text-white">WhatsApp Client Support</div>
-                    <a href="https://wa.me/923292020295" target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white">
-                      +92 329 2020295 (Direct WhatsApp)
+                    <a href="https://wa.me/923254982608" target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white">
+                      +92 325 4982608 (Direct WhatsApp)
                     </a>
                   </div>
                 </div>
@@ -536,7 +541,7 @@ export default function ContactPage() {
                   <span className="w-5 h-5 rounded-full bg-electric-500/20 text-electric-400 font-bold flex items-center justify-center shrink-0 text-[10px] border border-electric-400/30">
                     1
                   </span>
-                  <span>Yashwa & Aroosa audit your current brand presence and competitor ad hooks.</span>
+                  <span>Joshua audit your current brand presence and competitor ad hooks.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-electric-500/20 text-electric-400 font-bold flex items-center justify-center shrink-0 text-[10px] border border-electric-400/30">

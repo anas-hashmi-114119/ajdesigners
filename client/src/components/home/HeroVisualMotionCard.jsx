@@ -308,7 +308,7 @@ export default function HeroVisualMotionCard() {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
             <span className="text-[11px] text-gray-300">
-              Strategy: Yashwa & Aroosa
+              Strategy: Joshua
             </span>
           </div>
           <span className="text-[10px] text-gold-300 bg-gold-500/15 px-2.5 py-0.5 rounded-full border border-gold-500/30">

@@ -378,7 +378,7 @@ export default function AuthorityGuides() {
           </div>
           <div className="text-xs text-gray-400 flex items-center gap-2 shrink-0">
             <BookOpen className="w-4 h-4 text-gold-400" />
-            <span className="font-mono text-[11px]">Authored by Yashwa & Aroosa</span>
+            <span className="font-mono text-[11px]">Authored by Joshua</span>
           </div>
         </div>
 
@@ -507,7 +507,7 @@ export default function AuthorityGuides() {
                       Direct Implementation
                     </span>
                     <h5 className="text-sm sm:text-base font-bold text-white mt-0.5">
-                      Want Yashwa & Aroosa to build this for your brand?
+                      Want Joshua to build this for your brand?
                     </h5>
                     <p className="text-xs text-gray-400 mt-0.5">
                       Skip months of trial and error with our dedicated creative & growth sprint.

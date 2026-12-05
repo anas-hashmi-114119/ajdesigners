@@ -121,7 +121,7 @@ export default function BlogPostPage() {
               </div>
               <div>
                 <div className="text-xs font-bold text-white">
-                  {post.author ? post.author.name : 'Yashwa & Aroosa'}
+                  {post.author ? post.author.name : 'Joshua'}
                 </div>
                 <div className="text-[11px] text-gray-400">
                   {post.author ? post.author.role : 'Founders & Creative Directors'}
@@ -179,7 +179,7 @@ export default function BlogPostPage() {
           </div>
           <div>
             <div className="text-base font-display font-bold text-white">
-              {post.author ? post.author.name : 'Yashwa & Aroosa'}
+              {post.author ? post.author.name : 'Joshua'}
             </div>
             <div className="text-xs text-electric-400 mb-2 font-mono">
               Co-Founders & Creative Directors

@@ -71,7 +71,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
-              AJDesigners was established by Yashwa and Aroosa with a clear mandate: to help high-growth businesses scale their digital presence through high-converting creative production, AI workflows, and data-driven marketing.
+              AJDesigners was established by Joshua with a clear mandate: to help high-growth businesses scale their digital presence through high-converting creative production, AI workflows, and data-driven marketing.
             </p>
           </div>
         </div>

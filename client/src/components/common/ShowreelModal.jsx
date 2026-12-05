@@ -22,7 +22,7 @@ export default function ShowreelModal({ isOpen, onClose }) {
                 </span>
               </div>
               <div className="text-[10px] text-charcoal-400">
-                Direction by Yashwa & Aroosa • Global Campaign Highlights
+                Direction by Joshua • Global Campaign Highlights
               </div>
             </div>
           </div>

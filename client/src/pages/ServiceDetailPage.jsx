@@ -152,7 +152,7 @@ export default function ServiceDetailPage() {
                 </div>
                 <div>
                   <span className="font-bold text-white block mb-1">Deliverables Governance:</span>
-                  <span>100% human reviewed, brand-aligned quality control by Yashwa & Aroosa</span>
+                  <span>100% human reviewed, brand-aligned quality control by Joshua</span>
                 </div>
               </div>
 

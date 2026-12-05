@@ -478,7 +478,7 @@ const pricingPackagesData = [
       'Paid Ad Creative Variant Testing (Meta / TikTok)',
       'Bi-Weekly Growth Analytics & Competitor Audits',
       'Priority 24-48h Asset Turnaround',
-      'Direct Slack Channel with Yashwa & Aroosa',
+      'Direct Slack Channel with Joshua',
       '2 Revision Rounds per Asset with Rapid Iteration',
     ],
     idealFor: 'Best for high-growth SaaS, E-Commerce, and B2B brands scaling qualified customer pipelines.',
@@ -972,7 +972,7 @@ async function seedDatabase() {
     const existingAdmin = await Admin.findOne({ email: 'admin@ajdesigners.com' });
     if (!existingAdmin) {
       await Admin.create({
-        name: 'Yashwa & Aroosa (Co-Founders)',
+        name: 'Joshua (Founder)',
         email: 'admin@ajdesigners.com',
         password: 'AJDesigners@2025!',
         role: 'superadmin',

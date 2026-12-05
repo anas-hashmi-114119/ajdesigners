@@ -28,15 +28,103 @@ import {
 
 const SERVICES_DATA = [
   {
+    id: '06',
+    slug: 'ai-product-photography-brand-identity',
+    number: '06',
+    categoryLabel: 'SERVICE 06 • AI PRODUCT PHOTOGRAPHY & BRAND IDENTITY',
+    title: 'AI Product Photography & Brand Identity',
+    shortDescription:
+      'Transform a single clear product image into stunning AI-powered visuals, or build a distinctive identity through modern logo design and complete branding.',
+    startingPrice: 'From $299 / 5 Images · Logo from $399',
+    billingType: 'One-time projects',
+    ctaLabel: 'Explore Product & Branding Services',
+    image:
+      'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80',
+    overlayType: 'dual-offer',
+    overlayBadge: '2 Core Offers',
+    overlaySub: 'Product Photos & Identity',
+    icon: Palette,
+    typeBadge: 'Visual & Brand',
+    isDualOffer: true,
+    offers: [
+      {
+        key: 'product-photo',
+        tabLabel: 'AI Product Photography',
+        headline: 'One Product Photo. Endless Creative Possibilities.',
+        startingPrice: 'From $299 / 5 Images',
+        billingType: 'Package',
+        icon: Camera,
+        summary:
+          'Turn one clear product photo into realistic studio-inspired visuals across curated scenes, lighting setups, and lifestyle contexts—while preserving your exact product shape, label, packaging, and branding.',
+        idealFor:
+          'E-commerce, beauty, skincare, food & beverage, and DTC brands launching or refreshing product catalogs.',
+        deliverables: [
+          {
+            title: 'Single-Photo to Studio Scene Generation',
+            desc: 'Transform one clean product image into multiple studio-inspired and lifestyle environments.',
+          },
+          {
+            title: 'Exact Label & Packaging Preservation',
+            desc: 'Careful art direction and compositing so your typography, logo, and proportions stay accurate.',
+          },
+          {
+            title: 'Multi-Format E-commerce & Ad Exports',
+            desc: 'High-resolution crops sized for product pages, social feeds, and digital ads.',
+          },
+          {
+            title: 'Lighting & Color Consistency',
+            desc: 'Cohesive shadows, reflections, and color grading across your entire pack.',
+          },
+        ],
+      },
+      {
+        key: 'brand-identity',
+        tabLabel: 'Logo Design & Brand Identity',
+        headline: 'Built to Be Recognized. Designed to Be Remembered.',
+        startingPrice: 'Logo from $399 · Identity from $1,299',
+        billingType: 'Project',
+        icon: Palette,
+        summary:
+          'A complete, tailored identity engagement kicked off through a dedicated creative brief—covering custom logo design or modernization, color and typography systems, brand guidelines, and real-world mockups.',
+        idealFor:
+          'New brands launching with authority and established businesses ready for a cohesive visual refresh.',
+        deliverables: [
+          {
+            title: 'Dedicated Creative Brief & Direction',
+            desc: 'Structured brand discovery brief to align on positioning, audience, and visual tone.',
+          },
+          {
+            title: 'Custom Logo Design or Modernization',
+            desc: 'Primary mark, secondary lockups, and icon/monogram variations delivered in vector formats.',
+          },
+          {
+            title: 'Visual System & Brand Guidelines',
+            desc: 'Defined color palette, typography hierarchy, and clear usage rules for consistency.',
+          },
+          {
+            title: 'Brand Mockups & Launch Kit',
+            desc: 'Realistic packaging, social, and collateral mockups plus clean master files.',
+          },
+        ],
+      },
+    ],
+    idealFor:
+      'Product-led e-commerce, beauty, lifestyle, and growing businesses building a standout visual presence.',
+    plainSummary:
+      'Service 06 brings together two distinct creative offers: AI Product Photography (turning a single product photo into studio-inspired visuals) and Logo Design & Brand Identity (custom logos, visual systems, guidelines, and mockups).',
+    deliverables: [],
+  },
+  {
     id: '01',
     slug: 'ai-ugc-video-ads',
     number: '01',
     categoryLabel: 'SERVICE 01 • AI UGC-STYLE VIDEO ADS',
     title: 'AI UGC-Style Video Ads',
     shortDescription:
-      'AI-powered video ads with compelling hooks, engaging visuals, and ad-ready editing.',
-    startingPrice: 'Starting at $450 (3 ads)',
-    billingType: 'Project / Ad Pack',
+      'Scroll-stopping AI-powered video ads with compelling hooks, realistic presenters, and creative storytelling built for modern social platforms.',
+    startingPrice: 'Starting at $499 / 3 Videos',
+    billingType: 'One-time project',
+    ctaLabel: 'Explore AI Video Ads',
     image:
       'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
     overlayType: 'ugc',
@@ -76,9 +164,10 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 02 • AI CONTENT CREATION',
     title: 'AI Content Creation',
     shortDescription:
-      'Distinctive AI-powered visuals and creative content tailored to your brand.',
-    startingPrice: 'From $399/month',
+      'Premium AI-assisted visuals, branded social content, and digital creatives designed to make your business instantly recognizable.',
+    startingPrice: 'Starting at $399/month',
     billingType: 'Monthly',
+    ctaLabel: 'Explore AI Content',
     image:
       'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
     overlayType: 'ai-content',
@@ -116,9 +205,10 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 03 • SOCIAL MEDIA MANAGEMENT',
     title: 'Social Media Management',
     shortDescription:
-      'Content planning, publishing, and consistent brand presence—professionally managed.',
-    startingPrice: 'From $799/month',
+      'From content planning to publishing and performance reporting, we manage your social presence while you focus on your business.',
+    startingPrice: 'Starting at $799/month',
     billingType: 'Monthly',
+    ctaLabel: 'Explore Social Management',
     image:
       'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
     overlayType: 'social-mgmt',
@@ -156,9 +246,10 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 04 • SHORT-FORM VIDEO EDITING',
     title: 'Short-Form Video Editing',
     shortDescription:
-      'Scroll-stopping Reels, TikToks, and Shorts crafted to capture attention.',
-    startingPrice: 'From $75/video',
-    billingType: 'Per Video / Retainer',
+      'Turn your footage into attention-grabbing Reels, TikToks, and YouTube Shorts with engaging edits, captions, and motion graphics.',
+    startingPrice: 'Starting at $75/video',
+    billingType: 'Per Video / Pack',
+    ctaLabel: 'Explore Video Editing',
     image:
       'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=80',
     overlayType: 'waveform',
@@ -196,9 +287,10 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 05 • SOCIAL MEDIA MARKETING & STRATEGY',
     title: 'Social Media Marketing & Strategy',
     shortDescription:
-      'Audience research, creative strategy, and content plans built around your goals.',
-    startingPrice: 'From $399/project',
-    billingType: 'One-Time Project',
+      'Audience-focused strategies, content research, and campaign ideas designed to give your brand a clearer path forward.',
+    startingPrice: 'Starting at $499/project',
+    billingType: 'One-Time / Advisory',
+    ctaLabel: 'Explore Marketing Strategy',
     image:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
     overlayType: 'strategy',
@@ -230,92 +322,6 @@ const SERVICES_DATA = [
         desc: 'Clear documentation and a walkthrough session to align on priorities.',
       },
     ],
-  },
-  {
-    id: '06',
-    slug: 'ai-product-photography-brand-identity',
-    number: '06',
-    categoryLabel: 'SERVICE 06 • AI PRODUCT PHOTOGRAPHY & BRAND IDENTITY',
-    title: 'AI Product Photography & Brand Identity',
-    shortDescription:
-      'Studio-quality AI product visuals and distinctive brand identities built to stand out.',
-    startingPrice: 'From $299 / From $1,299',
-    billingType: 'Package / Project',
-    image:
-      'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80',
-    overlayType: 'dual-offer',
-    overlayBadge: '2 Core Offers',
-    overlaySub: 'Product Photos & Identity',
-    icon: Palette,
-    typeBadge: 'Visual & Brand',
-    isDualOffer: true,
-    offers: [
-      {
-        key: 'product-photo',
-        tabLabel: 'AI Product Photography',
-        headline: 'One Product Photo. Endless Creative Possibilities.',
-        startingPrice: 'From $299 (Product Photo Pack)',
-        billingType: 'Package',
-        icon: Camera,
-        summary:
-          'Turn one clear product photo into realistic studio-inspired visuals across curated scenes, lighting setups, and lifestyle contexts—while preserving your exact product shape, label, packaging, and branding.',
-        idealFor:
-          'E-commerce, beauty, skincare, food & beverage, and DTC brands launching or refreshing product catalogs.',
-        deliverables: [
-          {
-            title: 'Single-Photo to Studio Scene Generation',
-            desc: 'Transform one clean product image into multiple studio-inspired and lifestyle environments.',
-          },
-          {
-            title: 'Exact Label & Packaging Preservation',
-            desc: 'Careful art direction and compositing so your typography, logo, and proportions stay accurate.',
-          },
-          {
-            title: 'Multi-Format E-commerce & Ad Exports',
-            desc: 'High-resolution crops sized for product pages, social feeds, and digital ads.',
-          },
-          {
-            title: 'Lighting & Color Consistency',
-            desc: 'Cohesive shadows, reflections, and color grading across your entire pack.',
-          },
-        ],
-      },
-      {
-        key: 'brand-identity',
-        tabLabel: 'Logo Design & Brand Identity',
-        headline: 'Built to Be Recognized. Designed to Be Remembered.',
-        startingPrice: 'From $1,299 (Brand Identity)',
-        billingType: 'Project',
-        icon: Palette,
-        summary:
-          'A complete, tailored identity engagement kicked off through a dedicated creative brief—covering custom logo design or modernization, color and typography systems, brand guidelines, and real-world mockups.',
-        idealFor:
-          'New brands launching with authority and established businesses ready for a cohesive visual refresh.',
-        deliverables: [
-          {
-            title: 'Dedicated Creative Brief & Direction',
-            desc: 'Structured brand discovery brief to align on positioning, audience, and visual tone.',
-          },
-          {
-            title: 'Custom Logo Design or Modernization',
-            desc: 'Primary mark, secondary lockups, and icon/monogram variations delivered in vector formats.',
-          },
-          {
-            title: 'Visual System & Brand Guidelines',
-            desc: 'Defined color palette, typography hierarchy, and clear usage rules for consistency.',
-          },
-          {
-            title: 'Brand Mockups & Launch Kit',
-            desc: 'Realistic packaging, social, and collateral mockups plus clean master files.',
-          },
-        ],
-      },
-    ],
-    idealFor:
-      'Product-led e-commerce, beauty, lifestyle, and growing businesses building a standout visual presence.',
-    plainSummary:
-      'Service 06 brings together two distinct creative offers: AI Product Photography (turning a single product photo into studio-inspired visuals) and Logo Design & Brand Identity (custom logos, visual systems, guidelines, and mockups).',
-    deliverables: [],
   },
 ];
 
@@ -599,7 +605,7 @@ export default function HorizontalServicesStage() {
                                 {offer.tabLabel}
                               </span>
                               <span className="block text-[9px] font-mono text-gold-400 truncate">
-                                {offer.key === 'product-photo' ? 'From $299' : 'From $1,299'}
+                                {offer.key === 'product-photo' ? 'From $299 / 5 Images' : 'Logo $399 · Brand $1,299'}
                               </span>
                             </button>
                           ))}
@@ -612,7 +618,7 @@ export default function HorizontalServicesStage() {
                         {service.startingPrice}
                       </span>
                       <span className="inline-flex items-center gap-1 text-gold-400 font-semibold group-hover:translate-x-1 transition-transform shrink-0">
-                        <span>Explore Service</span>
+                        <span>{service.ctaLabel || 'Explore Service'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>

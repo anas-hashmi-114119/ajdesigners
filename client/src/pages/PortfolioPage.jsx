@@ -86,7 +86,7 @@ export default function PortfolioPage() {
           </p>
 
           <div className="mt-4 text-xs text-gray-400 max-w-xl mx-auto italic font-normal">
-            * Note: To uphold client confidentiality and international NDA agreements, select work represents concept explorations and aesthetic benchmarks engineered by Yashwa and Aroosa.
+            * Note: To uphold client confidentiality and international NDA agreements, select work represents concept explorations and aesthetic benchmarks engineered by Joshua.
           </div>
         </div>
       </section>
@@ -229,7 +229,7 @@ export default function PortfolioPage() {
 
             <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
               <span className="text-xs text-gray-400 font-mono">
-                Creative Direction: Yashwa & Aroosa
+                Creative Direction: Joshua
               </span>
               <a
                 href="#booking-calendar"

@@ -41,7 +41,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-400 max-w-sm leading-relaxed">
-              Creative Minds. Digital Growth. Founded by Yashwa and Aroosa. We partner with ambitious international brands to engineer high-converting AI creative assets, social media management, and performance marketing engines.
+              Creative Minds. Digital Growth. Founded by Joshua. We partner with ambitious international brands to engineer high-converting AI creative assets, social media management, and performance marketing engines.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -132,7 +132,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Policy Links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>© {currentYear} AJDesigners. All rights reserved. Founded by Yashwa & Aroosa.</p>
+          <p>© {currentYear} AJDesigners. All rights reserved. Founded by Joshua.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy

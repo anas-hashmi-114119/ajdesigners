@@ -6,6 +6,7 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Calendar } from 'lucide-react';
+import Horizon3DScene from './Horizon3DScene';
 
 /**
  * Generates a high-resolution edge-to-edge SVG wave path:
@@ -32,137 +33,6 @@ function buildWavePath(amplitude, phase, phaseOffset = 0, ampScale = 1) {
   return points.join(' ');
 }
 
-const WORDMARK_LETTERS = [
-  { type: 'logo', sx: -190, sy: -150, sr: -20, ss: 0.65, delay: 0.0 },
-  { char: 'D', sx: -65, sy: -190, sr: -14, ss: 0.7, delay: 0.02 },
-  { char: 'e', sx: -100, sy: 140, sr: 16, ss: 0.65, delay: 0.032 },
-  { char: 's', sx: 20, sy: -175, sr: -18, ss: 0.65, delay: 0.044 },
-  { char: 'i', sx: 0, sy: 185, sr: 12, ss: 0.65, delay: 0.056 },
-  { char: 'g', sx: 80, sy: -185, sr: 22, ss: 0.7, delay: 0.068 },
-  { char: 'n', sx: 130, sy: 150, sr: -16, ss: 0.65, delay: 0.08 },
-  { char: 'e', sx: 175, sy: -160, sr: 18, ss: 0.65, delay: 0.092 },
-  { char: 'r', sx: 215, sy: 135, sr: -22, ss: 0.65, delay: 0.104 },
-  { char: 's', sx: 250, sy: -140, sr: 24, ss: 0.65, delay: 0.116 },
-];
-
-function AnimatedWordmarkLetter({
-  letter,
-  idx,
-  progress,
-  iDotRef,
-  dotDomOpacity,
-  prefersReducedMotion,
-}) {
-  const start = 0.41 + letter.delay;
-  const end = 0.54 + letter.delay;
-
-  // Offset from the 'i' letter (index 4) for 3D camera fly-past
-  const offsetFromI = idx - 4;
-  const flyX = prefersReducedMotion ? 0 : offsetFromI * 115;
-  const flyY = prefersReducedMotion ? 0 : idx === 4 ? 155 : 55 + Math.abs(offsetFromI) * 16;
-  const flyRotate = prefersReducedMotion ? 0 : offsetFromI * -4.5;
-  const flyScale = prefersReducedMotion ? 1 : idx === 4 ? 2.1 : 2.3 + Math.abs(offsetFromI) * 0.22;
-
-  const initX = prefersReducedMotion ? 0 : letter.sx;
-  const initY = prefersReducedMotion ? 0 : letter.sy;
-  const initRotate = prefersReducedMotion ? 0 : letter.sr;
-  const initScale = prefersReducedMotion ? 1 : letter.ss;
-
-  const x = useTransform(progress, [start, end, 0.74, 0.87], [initX, 0, 0, flyX]);
-  const y = useTransform(progress, [start, end, 0.74, 0.87], [initY, 0, 0, flyY]);
-  const rotate = useTransform(
-    progress,
-    [start, end, 0.74, 0.87],
-    [initRotate, 0, 0, flyRotate]
-  );
-  const scale = useTransform(
-    progress,
-    [start, end, 0.74, 0.87],
-    [initScale, 1, 1, flyScale]
-  );
-  const opacity = useTransform(
-    progress,
-    [start, start + 0.05, 0.75, 0.86],
-    [0, 1, 1, 0]
-  );
-
-  if (letter.type === 'logo') {
-    return (
-      <motion.span
-        style={{ x, y, rotate, scale, opacity }}
-        className="relative inline-flex items-baseline will-change-transform text-[clamp(2.5rem,10vw,9rem)] mr-0.5 sm:mr-1.5"
-      >
-        <img
-          src="/logo.png?v=3"
-          alt="AJ"
-          className="h-[1.36em] w-auto object-contain block translate-y-[0.41em]"
-          style={{
-            filter:
-              'drop-shadow(0 0 18px rgba(245, 215, 145, 0.28)) drop-shadow(0 12px 24px rgba(0,0,0,0.85))',
-          }}
-        />
-      </motion.span>
-    );
-  }
-
-  // Use dotless 'ı' for 'i' so our circular rounded dot IS the actual dot of 'i'
-  const displayChar = letter.char === 'i' ? '\u0131' : letter.char;
-  const isI = letter.char === 'i';
-
-  return (
-    <motion.span
-      style={{ x, y, rotate, scale }}
-      className="relative inline-block will-change-transform"
-    >
-      {/* Letter Body & 3D Depth */}
-      <motion.span style={{ opacity }} className="relative block">
-        {/* Sleek Sculpted 3D Depth Layers */}
-        {[3, 2, 1].map((layer) => (
-          <span
-            key={layer}
-            aria-hidden="true"
-            className="absolute inset-0 font-display font-semibold tracking-[-0.015em] leading-none text-[clamp(2.5rem,10vw,9rem)] pointer-events-none"
-            style={{
-              color: layer === 3 ? '#2A1A06' : layer === 2 ? '#5A3C10' : '#8E6322',
-              transform: `translate3d(0px, ${layer * 0.95}px, -${layer * 3.5}px)`,
-            }}
-          >
-            {displayChar}
-          </span>
-        ))}
-
-        {/* Front Luminous Champagne-Pearl Face */}
-        <span
-          className="relative block font-display font-semibold tracking-[-0.015em] leading-none text-[clamp(2.5rem,10vw,9rem)] bg-clip-text text-transparent"
-          style={{
-            backgroundImage:
-              'linear-gradient(180deg, #FFFFFF 0%, #FFF7E4 48%, #F3CF82 100%)',
-            filter:
-              'drop-shadow(0 0 18px rgba(245, 215, 145, 0.35)) drop-shadow(0 10px 22px rgba(0,0,0,0.82))',
-          }}
-        >
-          {displayChar}
-        </span>
-      </motion.span>
-
-      {/* The single circular rounded dot of 'i' — hands off to crisp vector 3D sphere at 0.74 */}
-      {isI && (
-        <motion.span
-          ref={iDotRef}
-          style={{
-            opacity: dotDomOpacity,
-            background:
-              'radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFF9EB 35%, #F5D791 75%, #DDA74F 100%)',
-            boxShadow:
-              '0 0 14px rgba(255, 246, 223, 0.75), 0 2px 0 #8E6322, 0 6px 14px rgba(0,0,0,0.65)',
-          }}
-          className="absolute top-[0.06em] inset-x-0 mx-auto w-[0.17em] h-[0.17em] text-[clamp(2.5rem,10vw,9rem)] rounded-full pointer-events-none"
-        />
-      )}
-    </motion.span>
-  );
-}
-
 export default function ScrollHeroSequence({
   onScrollToCalendar,
   onScrollToServices,
@@ -170,14 +40,6 @@ export default function ScrollHeroSequence({
   const prefersReducedMotion = useReducedMotion();
   const trackRef = useRef(null);
   const stickyRef = useRef(null);
-  const iDotRef = useRef(null);
-  const [dotMetrics, setDotMetrics] = useState({
-    x: 640,
-    y: 360,
-    r: 12,
-    vw: 1280,
-    vh: 800,
-  });
 
   // =========================================================================
   // 1:1 DIRECT SCROLL CHOREOGRAPHY (NO SPRING LAG / NO BEHIND-SCROLLING)
@@ -186,40 +48,6 @@ export default function ScrollHeroSequence({
     target: trackRef,
     offset: ['start start', 'end end'],
   });
-
-  useEffect(() => {
-    const updateDotCenter = () => {
-      if (iDotRef.current && stickyRef.current) {
-        const dotRect = iDotRef.current.getBoundingClientRect();
-        const stickyRect = stickyRef.current.getBoundingClientRect();
-        if (stickyRect.width > 0 && stickyRect.height > 0 && dotRect.width > 0) {
-          const x = dotRect.left + dotRect.width / 2 - stickyRect.left;
-          const y = dotRect.top + dotRect.height / 2 - stickyRect.top;
-          const r = dotRect.width / 2;
-          setDotMetrics({
-            x: Number(x.toFixed(2)),
-            y: Number(y.toFixed(2)),
-            r: Number(r.toFixed(2)),
-            vw: Math.round(stickyRect.width),
-            vh: Math.round(stickyRect.height),
-          });
-        }
-      }
-    };
-    updateDotCenter();
-    const rafId = requestAnimationFrame(updateDotCenter);
-    const unsubDot = scrollYProgress.on('change', (v) => {
-      if (v >= 0.62 && v <= 0.76) {
-        updateDotCenter();
-      }
-    });
-    window.addEventListener('resize', updateDotCenter);
-    return () => {
-      cancelAnimationFrame(rafId);
-      unsubDot();
-      window.removeEventListener('resize', updateDotCenter);
-    };
-  }, [scrollYProgress]);
 
   // Stage 1 (0% -> 20%): Hero content fade & subtle lift
   const heroOpacity = useTransform(scrollYProgress, [0, 0.16, 0.24], [1, 1, 0]);
@@ -238,79 +66,8 @@ export default function ScrollHeroSequence({
   const darkWipeScaleY = useTransform(scrollYProgress, [0.22, 0.4], [0, 1]);
   const darkStageOpacity = useTransform(scrollYProgress, [0.35, 0.42], [0, 1]);
 
-  // Stage 3 (40% -> 82%): Horizon beam, 3D wordmark assembly, framing copy & pillars
-  const horizonScaleX = useTransform(scrollYProgress, [0.38, 0.49], [0.04, 1]);
-  const horizonOpacity = useTransform(
-    scrollYProgress,
-    [0.38, 0.45, 0.74, 0.82],
-    [0, 1, 1, 0]
-  );
-  const horizonY = useTransform(scrollYProgress, [0.74, 0.84], [0, prefersReducedMotion ? 0 : 56]);
-  const reflectionOpacity = useTransform(
-    scrollYProgress,
-    [0.48, 0.59, 0.73, 0.80],
-    [0, 0.38, 0.38, 0]
-  );
-  const framingOpacity = useTransform(
-    scrollYProgress,
-    [0.46, 0.57, 0.72, 0.78],
-    [0, 1, 1, 0]
-  );
-  const metricsY = useTransform(
-    scrollYProgress,
-    [0.49, 0.60],
-    [prefersReducedMotion ? 0 : 18, 0]
-  );
-  const metricsOpacity = useTransform(
-    scrollYProgress,
-    [0.49, 0.59, 0.72, 0.78],
-    [0, 1, 1, 0]
-  );
-
-  // Stage 4 (74% -> 98%): Crisp Vector 3D Sphere Zoom into the 'i' dot (zero blur)
-  const maxDotRadius = Math.ceil(
-    Math.hypot(dotMetrics.vw, dotMetrics.vh) * 0.75
-  );
-  const dotDomOpacity = useTransform(scrollYProgress, [0.735, 0.745], [1, 0]);
-  const dotSvgOpacity = useTransform(scrollYProgress, [0.735, 0.745], [0, 1]);
-  const dotSvgCx = useTransform(
-    scrollYProgress,
-    [0.74, 0.88],
-    [dotMetrics.x, dotMetrics.vw / 2]
-  );
-  const dotSvgCy = useTransform(
-    scrollYProgress,
-    [0.74, 0.88],
-    [dotMetrics.y, dotMetrics.vh / 2]
-  );
-  const dotSvgR = useTransform(
-    scrollYProgress,
-    [0.74, 0.84, 0.97],
-    [dotMetrics.r, Math.max(dotMetrics.r * 5.5, 72), maxDotRadius]
-  );
-  const dotRing1R = useTransform(
-    scrollYProgress,
-    [0.76, 0.93],
-    [dotMetrics.r * 0.6, maxDotRadius * 0.65]
-  );
-  const dotRing2R = useTransform(
-    scrollYProgress,
-    [0.79, 0.96],
-    [dotMetrics.r * 0.4, maxDotRadius * 0.85]
-  );
-  const dotRingsOpacity = useTransform(
-    scrollYProgress,
-    [0.76, 0.81, 0.89, 0.94],
-    [0, 0.45, 0.3, 0]
-  );
-  const dotBrightOpacity = useTransform(
-    scrollYProgress,
-    [0.84, 0.95],
-    [0, 1]
-  );
-
   // =========================================================================
-  // INTERACTIVE "CLICK AND HOLD" + MAGNETIC BADGE + STAGE 3 PARALLAX
+  // INTERACTIVE "CLICK AND HOLD" + MAGNETIC BADGE
   // =========================================================================
   const [isHolding, setIsHolding] = useState(false);
 
@@ -327,7 +84,8 @@ export default function ScrollHeroSequence({
   const ringCircleRef = useRef(null);
   const holdLabelRef = useRef(null);
   const magnetRef = useRef(null);
-  const wordmarkTiltRef = useRef(null);
+  const heroGlowRef = useRef(null);
+  const heroMouseRef = useRef({ x: 48, y: 28, targetX: 48, targetY: 28 });
 
   const ringRadius = 26;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -366,6 +124,15 @@ export default function ScrollHeroSequence({
 
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
+
+      // Smoothly follow cursor with the Stage 1 golden radial background glow
+      const hm = heroMouseRef.current;
+      const lerpFactor = Math.min(1, dt * 6.5);
+      hm.x += (hm.targetX - hm.x) * lerpFactor;
+      hm.y += (hm.targetY - hm.y) * lerpFactor;
+      if (heroGlowRef.current) {
+        heroGlowRef.current.style.backgroundImage = `radial-gradient(680px circle at ${hm.x.toFixed(2)}% ${hm.y.toFixed(2)}%, rgba(221, 167, 79, 0.22) 0%, rgba(198, 147, 65, 0.11) 38%, rgba(158, 111, 36, 0.04) 62%, rgba(7, 7, 9, 0) 80%)`;
+      }
 
       const targetHold = isHoldingRef.current ? 1 : 0;
       const holdRate = isHoldingRef.current ? 1.2 : 2.6;
@@ -430,20 +197,28 @@ export default function ScrollHeroSequence({
     setIsHolding(false);
   };
 
-  const handleStageMouseMove = (e) => {
-    if (prefersReducedMotion || !wordmarkTiltRef.current) return;
-    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-    const rx = 8 - ny * 4;
-    const ry = nx * 5;
-    wordmarkTiltRef.current.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(3px)`;
-  };
+  const handleHeroMouseMove = useCallback(
+    (e) => {
+      if (prefersReducedMotion || !stickyRef.current) return;
+      const rect = stickyRef.current.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      heroMouseRef.current.targetX = ((e.clientX - rect.left) / rect.width) * 100;
+      heroMouseRef.current.targetY = ((e.clientY - rect.top) / rect.height) * 100;
+    },
+    [prefersReducedMotion]
+  );
+
+  const handleHeroMouseLeave = useCallback(() => {
+    heroMouseRef.current.targetX = 48;
+    heroMouseRef.current.targetY = 28;
+  }, []);
 
   return (
     <section
       id="hero-top"
       ref={trackRef}
-      onMouseMove={handleStageMouseMove}
+      onMouseMove={handleHeroMouseMove}
+      onMouseLeave={handleHeroMouseLeave}
       aria-label="AJ Designers Hero Experience"
       className="relative w-full h-[240vh] sm:h-[310vh] bg-[#070709]"
     >
@@ -453,10 +228,11 @@ export default function ScrollHeroSequence({
         {/* STAGE 1: WARM DARK OBSIDIAN & AMBER-GOLD HERO (MATCHING REF)    */}
         {/* =============================================================== */}
         <div
+          ref={heroGlowRef}
           className="absolute inset-0 bg-[#070709] text-white flex flex-col justify-center"
           style={{
             backgroundImage:
-              'radial-gradient(ellipse 68% 54% at 48% 28%, rgba(198, 147, 65, 0.17) 0%, rgba(158, 111, 36, 0.08) 46%, rgba(7, 7, 9, 0) 76%)',
+              'radial-gradient(680px circle at 48% 28%, rgba(221, 167, 79, 0.22) 0%, rgba(198, 147, 65, 0.11) 38%, rgba(158, 111, 36, 0.04) 62%, rgba(7, 7, 9, 0) 80%)',
           }}
         >
           <motion.div
@@ -672,250 +448,19 @@ export default function ScrollHeroSequence({
         </motion.div>
 
         {/* =============================================================== */}
-        {/* STAGE 3: SINGLE-LINE WATER HORIZON & 3D LETTER ASSEMBLY         */}
+        {/* STAGE 3 & 4: TRUE WEBGL 3D HORIZON WORDMARK & SPHERE PORTAL ZOOM */}
         {/* =============================================================== */}
         <motion.div
           style={{
             opacity: darkStageOpacity,
           }}
-          className="absolute inset-0 bg-[#000000] z-30 pointer-events-none flex flex-col"
+          className="absolute inset-0 bg-[#070502] z-30 pointer-events-none"
         >
-          {/* TOP HALF: SKY ATMOSPHERE + WORDMARK FLUSH ON BOTTOM */}
-          <div
-            className="relative w-full h-[55%] flex flex-col justify-end items-center pt-24 sm:pt-28"
-            style={{
-              background:
-                'linear-gradient(to bottom, #030304 0%, #080709 45%, #161008 76%, #291B0A 95%, rgba(198, 147, 65, 0.25) 100%)',
-            }}
-          >
-            {/* Soft Central Horizon Glow behind Wordmark */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  'radial-gradient(ellipse 48% 55% at 50% 100%, rgba(255, 241, 210, 0.24) 0%, rgba(221, 167, 79, 0.1) 48%, transparent 78%)',
-              }}
-            />
-
-            {/* Wordmark sitting flush on the 1px horizon edge */}
-            <div className="relative z-10 w-full flex justify-center px-4">
-              <div
-                ref={wordmarkTiltRef}
-                className="relative flex items-baseline justify-center select-none translate-y-[3px]"
-                style={{
-                  transform: prefersReducedMotion
-                    ? 'translateY(3px)'
-                    : 'perspective(1000px) rotateX(8deg) rotateY(0deg) translateY(3px)',
-                  transformStyle: 'preserve-3d',
-                  transition: prefersReducedMotion ? 'none' : 'transform 0.25s ease-out',
-                }}
-              >
-                {WORDMARK_LETTERS.map((letter, idx) => (
-                  <AnimatedWordmarkLetter
-                    key={idx}
-                    idx={idx}
-                    letter={letter}
-                    progress={scrollYProgress}
-                    iDotRef={iDotRef}
-                    dotDomOpacity={dotDomOpacity}
-                    prefersReducedMotion={prefersReducedMotion}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* LUMINOUS HORIZON BEAM WITH ORGANIC LEFT RIPPLE */}
-          <motion.div
-            style={{
-              scaleX: horizonScaleX,
-              opacity: horizonOpacity,
-              y: horizonY,
-            }}
-            className="relative z-20 w-full h-[2px] shrink-0 origin-center overflow-visible"
-            aria-hidden="true"
-          >
-            <svg
-              viewBox="0 0 1440 40"
-              preserveAspectRatio="none"
-              className="w-full h-10 -translate-y-1/2 overflow-visible pointer-events-none"
-            >
-              <defs>
-                <linearGradient
-                  id="ajHorizonBeamGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="0%"
-                >
-                  <stop offset="0%" stopColor="#9E6F24" stopOpacity="0.55" />
-                  <stop offset="18%" stopColor="#E69B56" stopOpacity="0.9" />
-                  <stop offset="38%" stopColor="#F5D791" stopOpacity="1" />
-                  <stop offset="50%" stopColor="#FFFDF7" stopOpacity="1" />
-                  <stop offset="68%" stopColor="#DDA74F" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#8A5D20" stopOpacity="0.6" />
-                </linearGradient>
-              </defs>
-              {/* Wide Atmospheric Horizon Bloom */}
-              <path
-                d="M 0 20 Q 55 15 110 20 T 215 17 T 315 21 T 410 20 L 1440 20"
-                fill="none"
-                stroke="url(#ajHorizonBeamGrad)"
-                strokeWidth="9"
-                strokeLinecap="round"
-                opacity="0.22"
-                style={{ filter: 'blur(4px)' }}
-              />
-              {/* Soft Mid Glow */}
-              <path
-                d="M 0 20 Q 55 15 110 20 T 215 17 T 315 21 T 410 20 L 1440 20"
-                fill="none"
-                stroke="url(#ajHorizonBeamGrad)"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                opacity="0.55"
-              />
-              {/* Razor-Sharp Luminous Core */}
-              <path
-                d="M 0 20 Q 55 15 110 20 T 215 17 T 315 21 T 410 20 L 1440 20"
-                fill="none"
-                stroke="url(#ajHorizonBeamGrad)"
-                strokeWidth="1.35"
-                strokeLinecap="round"
-                opacity="0.98"
-              />
-            </svg>
-          </motion.div>
-
-          {/* BOTTOM HALF: PURE BLACK STILL WATER + REFLECTION + METRICS */}
-          <div className="relative w-full h-[45%] bg-[#000000] flex flex-col justify-between items-center pb-10 sm:pb-14 overflow-hidden">
-            {/* Crisp Mirrored Reflection flush against the horizon beam */}
-            <div className="w-full overflow-hidden flex justify-center h-16 sm:h-24 lg:h-28 px-4 pointer-events-none">
-              <motion.div
-                style={{
-                  opacity: reflectionOpacity,
-                  maskImage:
-                    'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.18) 52%, transparent 90%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.18) 52%, transparent 90%)',
-                }}
-                className="select-none"
-              >
-                <div
-                  className="flex items-baseline justify-center blur-[0.5px]"
-                  style={{
-                    transform: 'scaleY(-0.78)',
-                  }}
-                >
-                  <img
-                    src="/logo.png?v=3"
-                    alt=""
-                    className="h-[1.36em] w-auto object-contain text-[clamp(2.5rem,10vw,9rem)] mr-0.5 sm:mr-1.5 opacity-75 translate-y-[0.41em]"
-                  />
-                  <span className="block font-display font-semibold tracking-[-0.015em] leading-none text-[clamp(2.5rem,10vw,9rem)] bg-gradient-to-b from-[#FFF7E4] via-[#F3CF82] to-[#644114] bg-clip-text text-transparent">
-                    Desıgners
-                  </span>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* 3 Factual Value Pillars */}
-            <motion.div
-              style={{
-                opacity: metricsOpacity,
-                y: metricsY,
-              }}
-              className="relative z-10 max-w-4xl w-full mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-center"
-            >
-              <div className="px-2">
-                <div className="text-xs sm:text-sm font-display font-bold tracking-wide text-[#F5D791]">
-                  AI Video &amp; Product Visuals
-                </div>
-              </div>
-              <div className="sm:border-x sm:border-white/[0.1] px-2">
-                <div className="text-xs sm:text-sm font-display font-bold tracking-wide text-[#F5D791]">
-                  Brand &amp; Social Content
-                </div>
-              </div>
-              <div className="px-2">
-                <div className="text-xs sm:text-sm font-display font-bold tracking-wide text-[#F5D791]">
-                  Built for Growing Brands
-                </div>
-              </div>
-            </motion.div>
-          </div>
+          <Horizon3DScene
+            scrollYProgress={scrollYProgress}
+            prefersReducedMotion={prefersReducedMotion}
+          />
         </motion.div>
-
-        {/* =============================================================== */}
-        {/* STAGE 4: CRISP VECTOR 3D SPHERE PORTAL ZOOM (ZERO BLUR)         */}
-        {/* =============================================================== */}
-        <motion.svg
-          style={{ opacity: dotSvgOpacity }}
-          viewBox={`0 0 ${dotMetrics.vw} ${dotMetrics.vh}`}
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full z-40 pointer-events-none"
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient
-              id="ajDot3DSphere"
-              cx="38%"
-              cy="32%"
-              r="68%"
-              fx="34%"
-              fy="28%"
-            >
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="18%" stopColor="#FFF9EB" />
-              <stop offset="46%" stopColor="#F5D791" />
-              <stop offset="76%" stopColor="#DDA74F" />
-              <stop offset="93%" stopColor="#9E6F24" />
-              <stop offset="100%" stopColor="#5C3B0C" />
-            </radialGradient>
-            <clipPath id="ajDotSphereClip">
-              <motion.circle cx={dotSvgCx} cy={dotSvgCy} r={dotSvgR} />
-            </clipPath>
-          </defs>
-
-          {/* Main 3D Lit Golden Sphere */}
-          <motion.circle
-            cx={dotSvgCx}
-            cy={dotSvgCy}
-            r={dotSvgR}
-            fill="url(#ajDot3DSphere)"
-          />
-
-          {/* 3D Depth Tunnel Rings inside the Sphere */}
-          <g clipPath="url(#ajDotSphereClip)">
-            <motion.circle
-              cx={dotSvgCx}
-              cy={dotSvgCy}
-              r={dotRing1R}
-              fill="none"
-              stroke="#FFF9EB"
-              strokeWidth="1.5"
-              style={{ opacity: dotRingsOpacity }}
-            />
-            <motion.circle
-              cx={dotSvgCx}
-              cy={dotSvgCy}
-              r={dotRing2R}
-              fill="none"
-              stroke="#FDFBF7"
-              strokeWidth="1.25"
-              style={{ opacity: dotRingsOpacity }}
-            />
-          </g>
-
-          {/* Smooth Core Brightening to #FDFBF7 for Seamless Exit */}
-          <motion.circle
-            cx={dotSvgCx}
-            cy={dotSvgCy}
-            r={dotSvgR}
-            fill="#FDFBF7"
-            style={{ opacity: dotBrightOpacity }}
-          />
-        </motion.svg>
 
       </div>
     </section>

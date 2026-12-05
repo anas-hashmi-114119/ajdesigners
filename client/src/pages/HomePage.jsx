@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
 import ScrollHeroSequence from '../components/home/ScrollHeroSequence';
 import TargetClientSolutions from '../components/home/TargetClientSolutions';
 import HorizontalServicesStage from '../components/home/HorizontalServicesStage';
-import TunnelShowcase3D from '../components/home/TunnelShowcase3D';
-import InteractiveWorkflowPipeline from '../components/home/InteractiveWorkflowPipeline';
-import MeetTheTeam from '../components/home/MeetTheTeam';
-import ClientReviewsShowcase from '../components/home/ClientReviewsShowcase';
+
+const TunnelShowcase3D = lazy(() => import('../components/home/TunnelShowcase3D'));
+const InteractiveWorkflowPipeline = lazy(() => import('../components/home/InteractiveWorkflowPipeline'));
+const MeetTheTeam = lazy(() => import('../components/home/MeetTheTeam'));
+const ClientReviewsShowcase = lazy(() => import('../components/home/ClientReviewsShowcase'));
+const BookingCalendarWidget = lazy(() => import('../components/common/BookingCalendarWidget'));
 
 export default function HomePage() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
@@ -101,27 +102,35 @@ export default function HomePage() {
       {/* ========================================================= */}
       {/* 4.5. 3D SCROLL-DRIVEN AI SHOWCASE TUNNEL                  */}
       {/* ========================================================= */}
-      <TunnelShowcase3D />
+      <Suspense fallback={<div className="h-screen bg-[#070709]" />}>
+        <TunnelShowcase3D />
+      </Suspense>
 
       {/* ========================================================= */}
       {/* 5. "HOW IT WORKS" (5-STEP HORIZONTAL WORKFLOW PIPELINE)  */}
       {/* ========================================================= */}
       <div className="cv-auto">
-        <InteractiveWorkflowPipeline />
+        <Suspense fallback={null}>
+          <InteractiveWorkflowPipeline />
+        </Suspense>
       </div>
 
       {/* ========================================================= */}
       {/* 6. INTERACTIVE "MEET THE TEAM" SECTION                    */}
       {/* ========================================================= */}
       <div className="cv-auto">
-        <MeetTheTeam />
+        <Suspense fallback={null}>
+          <MeetTheTeam />
+        </Suspense>
       </div>
 
       {/* ========================================================= */}
-      {/* 8. VERIFIED CLIENT REVIEWS & WALL OF PROOF                */}
+      {/* 7. VERIFIED CLIENT REVIEWS & WALL OF PROOF                */}
       {/* ========================================================= */}
       <div className="cv-auto">
-        <ClientReviewsShowcase />
+        <Suspense fallback={null}>
+          <ClientReviewsShowcase />
+        </Suspense>
       </div>
 
       {/* ========================================================= */}
@@ -177,7 +186,9 @@ export default function HomePage() {
       {/* 9. EMBEDDED STRATEGY CALL CALENDAR (CRUCIAL CONVERSION)   */}
       {/* ========================================================= */}
       <div className="cv-auto">
-        <BookingCalendarWidget />
+        <Suspense fallback={null}>
+          <BookingCalendarWidget />
+        </Suspense>
       </div>
     </div>
   );

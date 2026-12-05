@@ -191,9 +191,15 @@ export default function BookingCalendarWidget({ className = '' }) {
 
   return (
     <section id="booking-calendar" className={`relative py-24 bg-[#070709] overflow-hidden ${className}`}>
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-electric-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-purple-brand/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Background ambient lighting (zero-cost radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 40% 50% at 28% 50%, rgba(198, 147, 65, 0.1) 0%, transparent 70%), radial-gradient(ellipse 35% 45% at 72% 50%, rgba(158, 111, 36, 0.08) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

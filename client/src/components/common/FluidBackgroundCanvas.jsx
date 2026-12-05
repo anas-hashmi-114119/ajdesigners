@@ -13,12 +13,16 @@ export default function FluidBackgroundCanvas() {
     const container = mountRef.current;
     if (!container) return;
 
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
     // Check WebGL availability
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: 'high-performance',
       });
     } catch (e) {
@@ -146,7 +150,7 @@ export default function FluidBackgroundCanvas() {
       mouse.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     // Resize handling
     const handleResize = () => {
@@ -155,7 +159,7 @@ export default function FluidBackgroundCanvas() {
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     // Tab visibility handling (pause to save battery & CPU)
     let isTabActive = true;
@@ -164,13 +168,31 @@ export default function FluidBackgroundCanvas() {
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
-    // Animation Loop
-    let animationFrameId;
-    let clock = new THREE.Clock();
+    if (prefersReduced) {
+      renderer.render(scene, camera);
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('resize', handleResize);
+        document.removeEventListener('visibilitychange', handleVisibility);
+        if (container.contains(renderer.domElement)) {
+          container.removeChild(renderer.domElement);
+        }
+        geometry.dispose();
+        material.dispose();
+        renderer.dispose();
+      };
+    }
 
-    const animate = () => {
+    // Animation Loop (capped ~30fps for slow ambient gold dust so main & Tunnel3D stay 60/120fps)
+    let animationFrameId;
+    const clock = new THREE.Clock();
+    let lastRender = 0;
+
+    const animate = (now) => {
       animationFrameId = requestAnimationFrame(animate);
       if (!isTabActive) return;
+      if (now - lastRender < 32) return;
+      lastRender = now;
 
       const elapsedTime = clock.getElapsedTime();
       material.uniforms.uTime.value = elapsedTime;
@@ -191,7 +213,7 @@ export default function FluidBackgroundCanvas() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animationFrameId);

@@ -209,8 +209,15 @@ export default function ClientReviewsShowcase() {
 
   return (
     <section className="py-16 sm:py-20 bg-[#070709] relative overflow-hidden border-t border-white/[0.06]">
-      {/* Ambient Luxury Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gold-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      {/* Ambient Luxury Glow (zero-cost radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse 50% 45% at 50% 50%, rgba(198, 147, 65, 0.1) 0%, transparent 72%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {hasVerifiedReviews ? (

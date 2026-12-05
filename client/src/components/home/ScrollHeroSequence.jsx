@@ -313,13 +313,6 @@ export default function ScrollHeroSequence({
   // INTERACTIVE "CLICK AND HOLD" + MAGNETIC BADGE + STAGE 3 PARALLAX
   // =========================================================================
   const [isHolding, setIsHolding] = useState(false);
-  const [holdProgress, setHoldProgress] = useState(0);
-  const [wavePaths, setWavePaths] = useState(() => ({
-    primary: buildWavePath(46, 0, 0, 1),
-    secondary: buildWavePath(46, 0, 1.1, 0.55),
-  }));
-  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
-  const [tilt, setTilt] = useState({ rx: 8, ry: 0 });
 
   const phaseRef = useRef(0);
   const ampRef = useRef(46);
@@ -327,6 +320,17 @@ export default function ScrollHeroSequence({
   const scrollWaveFactorRef = useRef(1);
   const isHoldingRef = useRef(false);
   const isHeroInViewRef = useRef(true);
+
+  const secondaryPathRef = useRef(null);
+  const glowPathRef = useRef(null);
+  const primaryPathRef = useRef(null);
+  const ringCircleRef = useRef(null);
+  const holdLabelRef = useRef(null);
+  const magnetRef = useRef(null);
+  const wordmarkTiltRef = useRef(null);
+
+  const ringRadius = 26;
+  const ringCircumference = 2 * Math.PI * ringRadius;
 
   useEffect(() => {
     isHoldingRef.current = isHolding;
@@ -350,6 +354,7 @@ export default function ScrollHeroSequence({
   }, []);
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     let frameId;
     let lastTime = performance.now();
 
@@ -370,9 +375,18 @@ export default function ScrollHeroSequence({
         holdRef.current = targetHold;
       }
 
-      setHoldProgress((prev) =>
-        Math.abs(prev - holdRef.current) > 0.02 ? holdRef.current : prev
-      );
+      if (ringCircleRef.current) {
+        ringCircleRef.current.style.strokeDashoffset = String(
+          ringCircumference * (1 - holdRef.current)
+        );
+      }
+      if (holdLabelRef.current) {
+        const nextText =
+          holdRef.current > 0.9 ? 'Signal Supercharged' : 'Click and hold';
+        if (holdLabelRef.current.textContent !== nextText) {
+          holdLabelRef.current.textContent = nextText;
+        }
+      }
 
       const speed = 1.7 + holdRef.current * 7.0;
       phaseRef.current += dt * speed;
@@ -380,43 +394,50 @@ export default function ScrollHeroSequence({
       const targetAmp = (46 + holdRef.current * 44) * scrollWaveFactorRef.current;
       ampRef.current += (targetAmp - ampRef.current) * Math.min(1, dt * 10);
 
-      setWavePaths({
-        primary: buildWavePath(ampRef.current, phaseRef.current, 0, 1),
-        secondary: buildWavePath(ampRef.current, phaseRef.current, 1.25, 0.55),
-      });
+      const primaryD = buildWavePath(ampRef.current, phaseRef.current, 0, 1);
+      const secondaryD = buildWavePath(ampRef.current, phaseRef.current, 1.25, 0.55);
+
+      if (secondaryPathRef.current) {
+        secondaryPathRef.current.setAttribute('d', secondaryD);
+      }
+      if (glowPathRef.current) {
+        glowPathRef.current.setAttribute('d', primaryD);
+      }
+      if (primaryPathRef.current) {
+        primaryPathRef.current.setAttribute('d', primaryD);
+      }
     };
 
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, []);
+  }, [prefersReducedMotion, ringCircumference]);
 
   const handleHoldStart = useCallback(() => setIsHolding(true), []);
   const handleHoldEnd = useCallback(() => setIsHolding(false), []);
 
   const handleBadgeMouseMove = (e) => {
+    if (!magnetRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
     const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-    setMagnet({ x: dx, y: dy });
+    magnetRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
   };
 
   const handleBadgeMouseLeave = () => {
-    setMagnet({ x: 0, y: 0 });
+    if (magnetRef.current) {
+      magnetRef.current.style.transform = 'translate3d(0px, 0px, 0)';
+    }
     setIsHolding(false);
   };
 
   const handleStageMouseMove = (e) => {
+    if (prefersReducedMotion || !wordmarkTiltRef.current) return;
     const nx = (e.clientX / window.innerWidth - 0.5) * 2;
     const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-    setTilt({
-      rx: 8 - ny * 4,
-      ry: nx * 5,
-    });
+    const rx = 8 - ny * 4;
+    const ry = nx * 5;
+    wordmarkTiltRef.current.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(3px)`;
   };
-
-  const ringRadius = 26;
-  const ringCircumference = 2 * Math.PI * ringRadius;
-  const ringOffset = ringCircumference * (1 - holdProgress);
 
   return (
     <section
@@ -496,7 +517,8 @@ export default function ScrollHeroSequence({
 
                 {/* Secondary Trailing Harmonic Echo */}
                 <path
-                  d={wavePaths.secondary}
+                  ref={secondaryPathRef}
+                  d={buildWavePath(46, 0, 1.25, 0.55)}
                   fill="none"
                   stroke="url(#ajWaveGradient)"
                   strokeWidth={2}
@@ -506,7 +528,8 @@ export default function ScrollHeroSequence({
 
                 {/* Soft Ambient Glow Stroke */}
                 <path
-                  d={wavePaths.primary}
+                  ref={glowPathRef}
+                  d={buildWavePath(46, 0, 0, 1)}
                   fill="none"
                   stroke="url(#ajWaveGradient)"
                   strokeWidth={isHolding ? 11 : 7}
@@ -516,7 +539,8 @@ export default function ScrollHeroSequence({
 
                 {/* Crisp Primary Gradient Wave */}
                 <path
-                  d={wavePaths.primary}
+                  ref={primaryPathRef}
+                  d={buildWavePath(46, 0, 0, 1)}
                   fill="none"
                   stroke="url(#ajWaveGradient)"
                   strokeWidth={isHolding ? 5 : 3.5}
@@ -527,8 +551,9 @@ export default function ScrollHeroSequence({
               {/* Magnetic Interactive "Click and hold" Pill Button */}
               <div className="absolute left-1/2 sm:left-[54%] top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                 <div
+                  ref={magnetRef}
                   style={{
-                    transform: `translate(${magnet.x}px, ${magnet.y}px)`,
+                    transform: 'translate3d(0px, 0px, 0)',
                     transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
                 >
@@ -560,6 +585,7 @@ export default function ScrollHeroSequence({
                           strokeWidth="4"
                         />
                         <circle
+                          ref={ringCircleRef}
                           cx="30"
                           cy="30"
                           r={ringRadius}
@@ -568,7 +594,7 @@ export default function ScrollHeroSequence({
                           strokeWidth="4"
                           strokeLinecap="round"
                           strokeDasharray={ringCircumference}
-                          strokeDashoffset={ringOffset}
+                          strokeDashoffset={ringCircumference}
                         />
                       </svg>
                       <span
@@ -579,8 +605,11 @@ export default function ScrollHeroSequence({
                         }`}
                       />
                     </span>
-                    <span className="text-[11px] sm:text-xs font-semibold tracking-wide pr-1 whitespace-nowrap">
-                      {holdProgress > 0.9 ? 'Signal Supercharged' : 'Click and hold'}
+                    <span
+                      ref={holdLabelRef}
+                      className="text-[11px] sm:text-xs font-semibold tracking-wide pr-1 whitespace-nowrap"
+                    >
+                      Click and hold
                     </span>
                   </button>
                 </div>
@@ -671,11 +700,12 @@ export default function ScrollHeroSequence({
             {/* Wordmark sitting flush on the 1px horizon edge */}
             <div className="relative z-10 w-full flex justify-center px-4">
               <div
+                ref={wordmarkTiltRef}
                 className="relative flex items-baseline justify-center select-none translate-y-[3px]"
                 style={{
                   transform: prefersReducedMotion
                     ? 'translateY(3px)'
-                    : `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(3px)`,
+                    : 'perspective(1000px) rotateX(8deg) rotateY(0deg) translateY(3px)',
                   transformStyle: 'preserve-3d',
                   transition: prefersReducedMotion ? 'none' : 'transform 0.25s ease-out',
                 }}

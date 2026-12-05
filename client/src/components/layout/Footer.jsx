@@ -8,9 +8,15 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#070709] text-gray-300 border-t border-white/[0.08] relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-bronze/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Background ambient lighting (zero-cost radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 40% 40% at 35% 15%, rgba(198, 147, 65, 0.09) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 72% 85%, rgba(138, 93, 32, 0.08) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-white/[0.08]">

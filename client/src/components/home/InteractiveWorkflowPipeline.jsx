@@ -85,8 +85,15 @@ const lineVariants = {
 export default function InteractiveWorkflowPipeline() {
   return (
     <section className="py-16 bg-[#09090d] border-y border-white/[0.08] relative overflow-hidden">
-      {/* Subtle Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[250px] bg-gold-500/5 rounded-full blur-[130px] pointer-events-none" />
+      {/* Subtle Ambient Glow (zero-cost radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 45% 35% at 50% 50%, rgba(198, 147, 65, 0.06) 0%, transparent 72%)',
+        }}
+      />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

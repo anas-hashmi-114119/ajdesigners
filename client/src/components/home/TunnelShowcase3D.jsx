@@ -226,22 +226,23 @@ function createPlaqueTexture(project) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvas.width, 4);
 
-  ctx.font = '600 22px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '600 19px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#DDA74F';
+  ctx.textAlign = 'left';
   ctx.fillText(
     `${project.index}  //  ${project.category.toUpperCase()}`,
     28,
-    54
+    46,
+    canvas.width - 56
   );
 
-  ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#FDFBF7';
-  ctx.fillText(project.title, 28, 110);
+  ctx.fillText(project.title, 28, 94, canvas.width - 56);
 
-  ctx.font = '700 22px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '600 20px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#F5D791';
-  ctx.textAlign = 'right';
-  ctx.fillText(project.metric, canvas.width - 28, 54);
+  ctx.fillText(project.metric, 28, 136, canvas.width - 56);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -319,7 +320,7 @@ export default function TunnelShowcase3D() {
       antialias: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -335,9 +336,9 @@ export default function TunnelShowcase3D() {
     dirLight.position.set(0, 8, 12);
     scene.add(dirLight);
 
-    // Warm overhead gallery bay lights spaced down the corridor
-    for (let z = -10; z >= -86; z -= 14) {
-      const bayLight = new THREE.PointLight(0xf5d791, 6.5, 24, 1.4);
+    // Warm overhead gallery bay lights spaced down the corridor (4 lights for fast Mac Retina shading)
+    for (let z = -14; z >= -86; z -= 24) {
+      const bayLight = new THREE.PointLight(0xf5d791, 7.5, 28, 1.3);
       bayLight.position.set(0, 3.1, z);
       scene.add(bayLight);
     }

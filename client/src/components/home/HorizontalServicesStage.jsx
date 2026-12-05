@@ -462,9 +462,15 @@ export default function HorizontalServicesStage() {
     >
       {/* Sticky Viewport Stage (Locked in view while scrolling through 01 to 06) */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-8 select-none">
-        {/* Ambient Stage Lighting */}
-        <div className="absolute top-1/4 left-1/3 w-[500px] h-[350px] bg-gold-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-        <div className="absolute bottom-1/4 right-1/3 w-[500px] h-[350px] bg-bronze/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+        {/* Ambient Stage Lighting (zero-cost radial gradient) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none -z-10"
+          style={{
+            background:
+              'radial-gradient(ellipse 40% 35% at 35% 30%, rgba(198, 147, 65, 0.09) 0%, transparent 70%), radial-gradient(ellipse 40% 35% at 65% 75%, rgba(138, 93, 32, 0.08) 0%, transparent 70%)',
+          }}
+        />
 
         {/* 1. Section Header */}
         <div className="max-w-xl mx-auto w-full text-center z-20 mb-2">
@@ -536,27 +542,27 @@ export default function HorizontalServicesStage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/25 to-transparent" />
 
                     {/* Top Left: Type Badge */}
-                    <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-1.5 shadow-md">
+                    <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-[#070709]/85 border border-white/10 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-1.5 shadow-md">
                       <Icon className="w-3 h-3 text-gold-400" />
                       <span>{service.typeBadge}</span>
                     </div>
 
                     {/* Top Right: Number Badge */}
                     <div className="absolute top-3.5 right-3.5 z-10">
-                      <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-gold-500/30 text-[11px] font-mono font-bold text-gold-400 shadow-md">
+                      <span className="px-2.5 py-1 rounded-full bg-[#070709]/88 border border-gold-500/30 text-[11px] font-mono font-bold text-gold-400 shadow-md">
                         {service.number}
                       </span>
                     </div>
 
                     {/* Bottom Visual Pill */}
                     <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-gold-500/30 text-xs shadow-lg">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#070709]/88 border border-gold-500/30 text-xs shadow-lg">
                         <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
                         <span className="font-semibold text-[#FDFBF7] font-mono text-[11px]">
                           {service.overlayBadge}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-gray-300 bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10">
+                      <span className="text-[10px] font-mono text-gray-300 bg-[#070709]/85 px-2.5 py-1 rounded-lg border border-white/10">
                         {service.billingType}
                       </span>
                     </div>

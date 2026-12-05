@@ -880,9 +880,9 @@ export default function TunnelShowcase3D() {
       id="showcase-tunnel"
       ref={trackRef}
       aria-label="3D Showcase Tunnel"
-      className="relative w-full h-[460vh] bg-[#070709]"
+      className="relative w-full h-[340vh] sm:h-[460vh] bg-[#070709]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#070709]">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#070709]">
         <div
           ref={canvasHostRef}
           data-cursor-text={hoveredProject ? 'VIEW PROJECT' : undefined}

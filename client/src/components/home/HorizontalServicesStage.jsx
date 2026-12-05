@@ -366,8 +366,9 @@ export default function HorizontalServicesStage() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 25,
+    stiffness: 320,
+    damping: 36,
+    mass: 0.5,
     restDelta: 0.001,
   });
 
@@ -461,7 +462,7 @@ export default function HorizontalServicesStage() {
       className="relative h-[360vh] bg-[#070709] border-y border-white/[0.08] focus:outline-none"
     >
       {/* Sticky Viewport Stage (Locked in view while scrolling through 01 to 06) */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-8 select-none">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between py-4 sm:py-8 px-4 sm:px-8 select-none">
         {/* Ambient Stage Lighting (zero-cost radial gradient) */}
         <div
           aria-hidden="true"
@@ -528,7 +529,7 @@ export default function HorizontalServicesStage() {
                     marginRight: `${cardGap}px`,
                     transformOrigin: 'bottom center',
                   }}
-                  className={`shrink-0 h-[475px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-all duration-500 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
+                  className={`shrink-0 h-[430px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-all duration-500 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
                   data-cursor-text="EXPLORE"
                 >
                   {/* TOP VISUAL SHOWCASE CANVAS */}

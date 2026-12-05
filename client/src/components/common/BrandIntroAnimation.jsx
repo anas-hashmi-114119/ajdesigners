@@ -117,7 +117,7 @@ export default function BrandIntroAnimation() {
           duration: 1.45,
           ease: [0.45, 0, 0.15, 1],
         }}
-        className="absolute inset-x-0 top-0 h-[100vh] will-change-transform"
+        className="absolute inset-x-0 top-0 h-[100dvh] will-change-transform"
       >
         <div
           className="w-full h-full bg-[#070709]"

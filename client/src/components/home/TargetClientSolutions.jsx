@@ -57,8 +57,9 @@ export default function TargetClientSolutions({ onScrollToCalendar }) {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 26,
+    stiffness: 320,
+    damping: 36,
+    mass: 0.5,
     restDelta: 0.001,
   });
 

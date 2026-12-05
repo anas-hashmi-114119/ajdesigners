@@ -102,36 +102,30 @@ export default function HomePage() {
       {/* ========================================================= */}
       {/* 4.5. 3D SCROLL-DRIVEN AI SHOWCASE TUNNEL                  */}
       {/* ========================================================= */}
-      <Suspense fallback={<div className="h-screen bg-[#070709]" />}>
+      <Suspense fallback={<div className="h-[100dvh] bg-[#070709]" />}>
         <TunnelShowcase3D />
       </Suspense>
 
       {/* ========================================================= */}
       {/* 5. "HOW IT WORKS" (5-STEP HORIZONTAL WORKFLOW PIPELINE)  */}
       {/* ========================================================= */}
-      <div className="cv-auto">
-        <Suspense fallback={null}>
-          <InteractiveWorkflowPipeline />
-        </Suspense>
-      </div>
+      <Suspense fallback={<div className="min-h-[380px] bg-[#09090d]" />}>
+        <InteractiveWorkflowPipeline />
+      </Suspense>
 
       {/* ========================================================= */}
       {/* 6. INTERACTIVE "MEET THE TEAM" SECTION                    */}
       {/* ========================================================= */}
-      <div className="cv-auto">
-        <Suspense fallback={null}>
-          <MeetTheTeam />
-        </Suspense>
-      </div>
+      <Suspense fallback={<div className="min-h-[420px] bg-[#070709]" />}>
+        <MeetTheTeam />
+      </Suspense>
 
       {/* ========================================================= */}
       {/* 7. VERIFIED CLIENT REVIEWS & WALL OF PROOF                */}
       {/* ========================================================= */}
-      <div className="cv-auto">
-        <Suspense fallback={null}>
-          <ClientReviewsShowcase />
-        </Suspense>
-      </div>
+      <Suspense fallback={<div className="min-h-[220px] bg-[#070709]" />}>
+        <ClientReviewsShowcase />
+      </Suspense>
 
       {/* ========================================================= */}
       {/* 8. FREQUENTLY ASKED QUESTIONS                            */}
@@ -185,11 +179,9 @@ export default function HomePage() {
       {/* ========================================================= */}
       {/* 9. EMBEDDED STRATEGY CALL CALENDAR (CRUCIAL CONVERSION)   */}
       {/* ========================================================= */}
-      <div className="cv-auto">
-        <Suspense fallback={null}>
-          <BookingCalendarWidget />
-        </Suspense>
-      </div>
+      <Suspense fallback={<div className="min-h-[600px] bg-[#070709]" />}>
+        <BookingCalendarWidget />
+      </Suspense>
     </div>
   );
 }

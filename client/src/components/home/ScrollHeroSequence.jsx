@@ -445,10 +445,10 @@ export default function ScrollHeroSequence({
       ref={trackRef}
       onMouseMove={handleStageMouseMove}
       aria-label="AJ Designers Hero Experience"
-      className="relative w-full h-[310vh] bg-[#070709]"
+      className="relative w-full h-[240vh] sm:h-[310vh] bg-[#070709]"
     >
       {/* PINNED STICKY VIEWPORT */}
-      <div ref={stickyRef} className="sticky top-0 h-screen w-full overflow-hidden">
+      <div ref={stickyRef} className="sticky top-0 h-[100dvh] w-full overflow-hidden">
         {/* =============================================================== */}
         {/* STAGE 1: WARM DARK OBSIDIAN & AMBER-GOLD HERO (MATCHING REF)    */}
         {/* =============================================================== */}
@@ -465,7 +465,7 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-between gap-4 sm:gap-6 h-full max-h-[760px] my-auto pt-24 sm:pt-28 pb-8 sm:pb-12"
+            className="relative z-10 flex flex-col justify-between gap-3 sm:gap-6 h-full sm:max-h-[760px] my-auto pt-20 sm:pt-28 pb-6 sm:pb-12"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">

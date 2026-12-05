@@ -14,7 +14,7 @@ import { ArrowRight, ArrowUpRight, Calendar } from 'lucide-react';
  */
 function buildWavePath(amplitude, phase, phaseOffset = 0, ampScale = 1) {
   const width = 1440;
-  const baselineY = 120;
+  const baselineY = 70;
   const waveStart = 690;
   const step = 8;
   const points = [`M 0 ${baselineY} L ${waveStart} ${baselineY}`];
@@ -444,22 +444,22 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-center gap-3 sm:gap-4 lg:gap-5 h-full pt-20 sm:pt-24 pb-6"
+            className="relative z-10 flex flex-col justify-between gap-4 sm:gap-6 h-full max-h-[760px] my-auto pt-24 sm:pt-28 pb-8 sm:pb-12"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="max-w-3xl space-y-4 sm:space-y-5">
+              <div className="max-w-4xl space-y-4 sm:space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                   <span>END-TO-END DIGITAL &amp; CREATIVE GROWTH</span>
                 </div>
 
                 <h1 className="font-display">
-                  <span className="block text-[clamp(1.75rem,3.2vw,2.8rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.18]">
+                  <span className="block text-[clamp(1.9rem,3.4vw,3rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.15]">
                     Stop the Scroll.
                   </span>
                   <span
-                    className="block text-[clamp(2.5rem,5.2vw,4.55rem)] font-extrabold tracking-[-0.025em] leading-[1.06] mt-1.5 bg-clip-text text-transparent"
+                    className="block text-[clamp(2.8rem,5.6vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1.5 bg-clip-text text-transparent"
                     style={{
                       backgroundImage:
                         'linear-gradient(135deg, #FFF1D2 0%, #F5D791 38%, #DDA74F 72%, #C69341 100%)',
@@ -474,9 +474,9 @@ export default function ScrollHeroSequence({
             {/* MIDDLE: FULL-WIDTH DUAL-HARMONIC GRADIENT WAVE + MAGNETIC BADGE */}
             <div className="relative w-full flex items-center">
               <svg
-                viewBox="0 0 1440 240"
+                viewBox="0 0 1440 140"
                 preserveAspectRatio="none"
-                className="w-full h-[76px] sm:h-[96px] lg:h-[108px] overflow-visible"
+                className="w-full h-[56px] sm:h-[72px] lg:h-[82px] overflow-visible"
               >
                 <defs>
                   <linearGradient

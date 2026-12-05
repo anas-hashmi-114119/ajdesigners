@@ -5,82 +5,148 @@ import { ArrowUpRight, Sparkles, X, Eye, Compass } from 'lucide-react';
 
 const TUNNEL_PROJECTS = [
   {
-    id: 'lumen-flagship',
+    id: 'lumen-product-identity',
     index: '01',
-    title: 'Lumen Luxury Apparel',
-    category: 'AI UGC-Style Video Ads',
-    doorZ: -8,
-    z: -15,
+    title: 'Lumen Atelier Identity',
+    category: 'AI Product Photography & Brand Identity',
+    z: -12,
     side: 'left',
     image: '/showcase/lumen/slide-1-hero.jpg',
-    metric: 'Ad Creative Pack',
+    metric: 'Product Photo & Brand Kit',
     summary:
-      'Scroll-stopping AI presenter-led video ads and editorial lookbook reels crafted for modern DTC apparel shoppers.',
+      'Studio-lit AI product photography and cohesive luxury brand identity built from a single product reference.',
   },
   {
-    id: 'verdant-roasters',
+    id: 'verdant-ugc-ads',
     index: '02',
-    title: 'Verdant Roasters',
-    category: 'AI Content Creation',
-    doorZ: -22,
-    z: -29,
+    title: 'Verdant Roasters Hooks',
+    category: 'AI UGC-Style Video Ads',
+    z: -18,
     side: 'right',
     image: '/showcase/verdant/slide-1-hero.jpg',
-    metric: 'Brand-Matched AI',
+    metric: 'AI Presenter Ad Pack',
     summary:
-      'Distinctive AI-powered product staging and cohesive monthly visual content tailored to specialty coffee audiences.',
+      'Scroll-stopping AI presenter-led video ads with clear opening hooks, product callouts, and ad-ready captions.',
   },
   {
-    id: 'kineta-studio',
+    id: 'kineta-ai-content',
     index: '03',
-    title: 'Kineta Studio',
-    category: 'Social Media Management',
-    doorZ: -36,
-    z: -43,
+    title: 'Kineta Visual Engine',
+    category: 'AI Content Creation',
+    z: -24,
     side: 'left',
     image: '/showcase/kineta/slide-1-hero.jpg',
-    metric: 'Planned & Published',
+    metric: 'Brand-Matched AI Visuals',
     summary:
-      'End-to-end content planning, editorial copywriting, and consistent brand presence across core social channels.',
+      'Distinctive AI-generated editorial scenes and campaign visuals tailored to Kineta Studio’s minimalist palette.',
   },
   {
-    id: 'solis-trail-gear',
+    id: 'solis-product-staging',
     index: '04',
-    title: 'Solis Trail Gear',
-    category: 'Short-Form Video Editing',
-    doorZ: -50,
-    z: -57,
+    title: 'Solis Trail Gear Studio',
+    category: 'AI Product Photography & Brand Identity',
+    z: -30,
     side: 'right',
-    image: '/showcase/solis/slide-1-hero.jpg',
-    metric: '9:16 Vertical Edits',
+    image: '/showcase/solis/slide-2-product.jpg',
+    metric: 'Studio Product Staging',
     summary:
-      'High-energy Reels, TikToks, and Shorts edited from raw field clips with tight pacing and kinetic captions.',
+      'High-contrast outdoor product staging and packaging identity systems engineered for ecommerce launches.',
   },
   {
-    id: 'lumen-ad-reel',
+    id: 'lumen-ugc-reel',
     index: '05',
-    title: 'Lumen AW23 Lookbook',
-    category: 'Social Media Strategy',
-    doorZ: -64,
-    z: -71,
+    title: 'Lumen AW23 UGC Reel',
+    category: 'AI UGC-Style Video Ads',
+    z: -36,
     side: 'left',
     image: '/showcase/lumen/slide-2-collection.jpg',
-    metric: 'Creative Roadmap',
+    metric: '9:16 Vertical Ad Creatives',
     summary:
-      'Audience research, content pillars, and a structured seasonal creative roadmap built around brand launch goals.',
+      'Vertical AI UGC-style video creatives structured for Meta and TikTok paid social testing.',
   },
   {
-    id: 'solis-field-log',
+    id: 'verdant-ai-campaign',
     index: '06',
-    title: 'Patagonia Field Journal',
-    category: 'AI Product Photo & Identity',
-    doorZ: -78,
-    z: -85,
+    title: 'Verdant Ritual Series',
+    category: 'AI Content Creation',
+    z: -42,
+    side: 'right',
+    image: '/showcase/verdant/slide-3-product.jpg',
+    metric: 'Monthly Visual Pack',
+    summary:
+      'Art-directed AI imagery and carousel assets crafted for consistent multi-platform social storytelling.',
+  },
+  {
+    id: 'kineta-brand-kit',
+    index: '07',
+    title: 'Kineta Architectural Kit',
+    category: 'AI Product Photography & Brand Identity',
+    z: -48,
+    side: 'left',
+    image: '/showcase/kineta/slide-3-atelier.jpg',
+    metric: 'Brand Identity System',
+    summary:
+      'Refined typography, art-directed product stills, and cohesive brand guidelines for modern design studios.',
+  },
+  {
+    id: 'solis-ugc-launch',
+    index: '08',
+    title: 'Solis Field Ad Sprint',
+    category: 'AI UGC-Style Video Ads',
+    z: -54,
+    side: 'right',
+    image: '/showcase/solis/slide-1-hero.jpg',
+    metric: 'Hook & Script Sprints',
+    summary:
+      'AI presenter video ads pairing rugged product storytelling with crisp, readable on-screen captions.',
+  },
+  {
+    id: 'lumen-ai-editorial',
+    index: '09',
+    title: 'Lumen Editorial Drops',
+    category: 'AI Content Creation',
+    z: -60,
+    side: 'left',
+    image: '/showcase/lumen/slide-3-search-journal.jpg',
+    metric: 'Campaign Art Direction',
+    summary:
+      'Human-retouched generative AI lookbook scenes maintaining strict garment and color fidelity.',
+  },
+  {
+    id: 'verdant-product-photo',
+    index: '10',
+    title: 'Verdant Roast & Pack',
+    category: 'AI Product Photography & Brand Identity',
+    z: -66,
+    side: 'right',
+    image: '/showcase/verdant/slide-2-subscription.jpg',
+    metric: 'Ecommerce Packshots',
+    summary:
+      'Clean, studio-grade AI product photography and subscription packaging visuals ready for storefronts.',
+  },
+  {
+    id: 'kineta-ugc-spotlight',
+    index: '11',
+    title: 'Kineta Studio Spotlight',
+    category: 'AI UGC-Style Video Ads',
+    z: -72,
+    side: 'left',
+    image: '/showcase/kineta/slide-2-projects.jpg',
+    metric: 'Ad-Ready Exports',
+    summary:
+      'Structured presenter-led video ads highlighting key product benefits and clear calls to action.',
+  },
+  {
+    id: 'solis-ai-expeditions',
+    index: '12',
+    title: 'Solis Expedition Visuals',
+    category: 'AI Content Creation',
+    z: -78,
     side: 'right',
     image: '/showcase/solis/slide-3-expeditions.jpg',
-    metric: 'Studio & Brand Kit',
+    metric: 'Visual Content Engine',
     summary:
-      'Studio-inspired AI product photography from a single photo paired with cohesive brand identity systems.',
+      'Bespoke AI-assisted campaign imagery and social feed visuals built for high-growth outdoor brands.',
   },
 ];
 
@@ -212,10 +278,12 @@ export default function TunnelShowcase3D() {
   const hudDepthRef = useRef(null);
 
   const [hoveredProject, setHoveredProject] = useState(null);
+  const [focusedProject, setFocusedProject] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const hoveredIdRef = useRef(null);
+  const focusedIdRef = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -436,29 +504,30 @@ export default function TunnelShowcase3D() {
       coveLightMat,
     ];
 
-    const frameW = 4.6;
-    const frameH = 2.58;
+    const frameW = 3.6;
+    const frameH = 2.02;
     const frameGeo = new THREE.PlaneGeometry(frameW, frameH);
-    const backingGeo = new THREE.BoxGeometry(frameW + 0.24, frameH + 0.24, 0.14);
+    const backingGeo = new THREE.BoxGeometry(frameW + 0.22, frameH + 0.22, 0.14);
     const rimGeo = new THREE.PlaneGeometry(frameW + 0.14, frameH + 0.14);
-    const plaqueGeo = new THREE.PlaneGeometry(frameW, 1.0);
-    const strutGeo = new THREE.BoxGeometry(0.12, 0.12, 1.4);
+    const plaqueGeo = new THREE.PlaneGeometry(frameW, 0.9);
+    const strutGeo = new THREE.BoxGeometry(0.12, 0.12, 1.35);
     disposableGeos.push(frameGeo, backingGeo, rimGeo, plaqueGeo, strutGeo);
 
     TUNNEL_PROJECTS.forEach((proj) => {
       const group = new THREE.Group();
       const isLeft = proj.side === 'left';
-      group.position.set(isLeft ? -4.85 : 4.85, 0.18, proj.z);
-      group.rotation.y = isLeft ? 0.36 : -0.36;
+      // Positioned cleanly inside the ±5.65 column line & ±6.2 walls so frames never clip into walls
+      group.position.set(isLeft ? -3.7 : 3.7, 0.18, proj.z);
+      group.rotation.y = isLeft ? 0.3 : -0.3;
 
       // Solid physical brushed-bronze frame housing
       const backingMesh = new THREE.Mesh(backingGeo, bronzeTrimMat);
       backingMesh.position.z = -0.09;
       group.add(backingMesh);
 
-      // Wall anchor strut connecting frame housing physically to wall
+      // Wall anchor strut connecting frame housing behind the backing to the wall
       const strut = new THREE.Mesh(strutGeo, columnMat);
-      strut.position.set(isLeft ? -0.9 : 0.9, 0, -0.75);
+      strut.position.set(isLeft ? -0.85 : 0.85, 0, -0.72);
       group.add(strut);
 
       // Glowing Rim Highlight
@@ -498,80 +567,6 @@ export default function TunnelShowcase3D() {
       frameEntries.push({ group, rimMat, project: proj });
       disposableTextures.push(imgTex, plaqueTex);
       disposableMats.push(rimMat, imgMat, plaqueMat);
-    });
-
-    // =========================================================================
-    // 3D ARCHITECTURAL CHAMBER DOORS (ONE BEFORE EACH SHOWCASE SECTION)
-    // =========================================================================
-    const doorEntries = [];
-    const doorWidth = 4.6;
-    const doorHeight = tunnelHeight - 0.5;
-    const doorPanelGeo = new THREE.BoxGeometry(doorWidth, doorHeight, 0.24);
-    const doorGoldEdgeGeo = new THREE.BoxGeometry(0.08, doorHeight - 0.2, 0.27);
-    const doorJambGeo = new THREE.BoxGeometry(1.75, tunnelHeight, 0.55);
-    const doorLintelGeo = new THREE.BoxGeometry(tunnelWidth, 0.65, 0.55);
-    const doorLintelTrimGeo = new THREE.BoxGeometry(tunnelWidth - 3.4, 0.06, 0.58);
-    const doorMat = new THREE.MeshStandardMaterial({
-      color: 0x121218,
-      roughness: 0.38,
-      metalness: 0.58,
-    });
-    disposableGeos.push(
-      doorPanelGeo,
-      doorGoldEdgeGeo,
-      doorJambGeo,
-      doorLintelGeo,
-      doorLintelTrimGeo
-    );
-    disposableMats.push(doorMat);
-
-    TUNNEL_PROJECTS.forEach((proj) => {
-      const doorGroup = new THREE.Group();
-      doorGroup.position.set(0, 0, proj.doorZ);
-
-      // Architectural left/right bulkhead jambs & top lintel
-      const leftJamb = new THREE.Mesh(doorJambGeo, columnMat);
-      leftJamb.position.set(-tunnelWidth / 2 + 0.875, 0, 0);
-      doorGroup.add(leftJamb);
-
-      const rightJamb = new THREE.Mesh(doorJambGeo, columnMat);
-      rightJamb.position.set(tunnelWidth / 2 - 0.875, 0, 0);
-      doorGroup.add(rightJamb);
-
-      const lintel = new THREE.Mesh(doorLintelGeo, columnMat);
-      lintel.position.set(0, tunnelHeight / 2 - 0.325, 0);
-      doorGroup.add(lintel);
-
-      const lintelTrim = new THREE.Mesh(doorLintelTrimGeo, bronzeTrimMat);
-      lintelTrim.position.set(0, tunnelHeight / 2 - 0.65, 0);
-      doorGroup.add(lintelTrim);
-
-      // Left & Right 3D Sliding/Pivoting Door Leaves
-      const leftDoor = new THREE.Group();
-      leftDoor.position.set(-doorWidth / 2, -0.15, 0);
-      const leftPanel = new THREE.Mesh(doorPanelGeo, doorMat);
-      leftDoor.add(leftPanel);
-      const leftGoldEdge = new THREE.Mesh(doorGoldEdgeGeo, bronzeTrimMat);
-      leftGoldEdge.position.set(doorWidth / 2 - 0.06, 0, 0);
-      leftDoor.add(leftGoldEdge);
-      doorGroup.add(leftDoor);
-
-      const rightDoor = new THREE.Group();
-      rightDoor.position.set(doorWidth / 2, -0.15, 0);
-      const rightPanel = new THREE.Mesh(doorPanelGeo, doorMat);
-      rightDoor.add(rightPanel);
-      const rightGoldEdge = new THREE.Mesh(doorGoldEdgeGeo, bronzeTrimMat);
-      rightGoldEdge.position.set(-doorWidth / 2 + 0.06, 0, 0);
-      rightDoor.add(rightGoldEdge);
-      doorGroup.add(rightDoor);
-
-      scene.add(doorGroup);
-      doorEntries.push({
-        doorZ: proj.doorZ,
-        leftDoor,
-        rightDoor,
-        baseX: doorWidth / 2,
-      });
     });
 
     // =========================================================================
@@ -701,6 +696,8 @@ export default function TunnelShowcase3D() {
     // =========================================================================
     // 60FPS RENDER LOOP
     // =========================================================================
+    let autoYaw = 0;
+    let autoStrafeX = 0;
     let frameId;
     const animate = () => {
       frameId = requestAnimationFrame(animate);
@@ -715,33 +712,52 @@ export default function TunnelShowcase3D() {
           ? -(rawProgress / 0.82) * 86
           : -(86 + ((rawProgress - 0.82) / 0.18) * 16);
 
-      const zLerp = hoveredIdRef.current ? 0.14 : 0.45;
+      const zLerp = 0.35;
       currentZ += (targetZ - currentZ) * zLerp;
       camera.position.z = currentZ;
 
-      // Direct, responsive mouse-to-camera direction sync
-      currentYaw += (targetYaw - currentYaw) * 0.34;
+      // Determine which product frame is currently in focus as user scrolls
+      let activeScrollProject = null;
+      let bestFocusScore = 0;
+      for (let i = 0; i < frameEntries.length; i++) {
+        const proj = frameEntries[i].project;
+        const aheadDist = currentZ - proj.z;
+        if (aheadDist >= 2.0 && aheadDist <= 10.5) {
+          const score = 1 - Math.abs(aheadDist - 6.0) / 4.5;
+          if (score > bestFocusScore) {
+            bestFocusScore = score;
+            activeScrollProject = proj;
+          }
+        }
+      }
+
+      const nextFocusedId = activeScrollProject ? activeScrollProject.id : null;
+      if (nextFocusedId !== focusedIdRef.current) {
+        focusedIdRef.current = nextFocusedId;
+        setFocusedProject(activeScrollProject);
+      }
+
+      // Smoothly steer camera toward the currently scrolled-to product one by one
+      // (Independent of hover state so hovering near a frame edge never causes oscillation)
+      const desiredAutoYaw = activeScrollProject
+        ? (activeScrollProject.side === 'left' ? 0.2 : -0.2) * bestFocusScore
+        : 0;
+      const desiredAutoStrafeX = activeScrollProject
+        ? (activeScrollProject.side === 'left' ? -0.4 : 0.4) * bestFocusScore
+        : 0;
+
+      autoYaw += (desiredAutoYaw - autoYaw) * 0.08;
+      autoStrafeX += (desiredAutoStrafeX - autoStrafeX) * 0.08;
+
+      // Blend automatic scroll-focus with manual mouse/touch look
+      currentYaw += (targetYaw + autoYaw - currentYaw) * 0.22;
       currentPitch += (targetPitch - currentPitch) * 0.34;
-      currentStrafeX += (targetStrafeX - currentStrafeX) * 0.28;
+      currentStrafeX += (targetStrafeX + autoStrafeX - currentStrafeX) * 0.22;
       camera.position.x = currentStrafeX;
       camera.rotation.order = 'YXZ';
       camera.rotation.y = currentYaw;
       camera.rotation.x = currentPitch;
-      camera.rotation.z = -currentYaw * 0.06;
-
-      // Smooth 3D chamber door opening/closing as camera approaches each section
-      for (let i = 0; i < doorEntries.length; i++) {
-        const { doorZ, leftDoor, rightDoor, baseX } = doorEntries[i];
-        // Door starts opening 13 units before doorZ, fully open 3.5 units before doorZ
-        const dist = currentZ - doorZ;
-        const openT = 1 - THREE.MathUtils.smoothstep(dist, 3.5, 13.5);
-        const slideOffset = openT * (doorWidth * 0.88);
-        const pivotAngle = openT * 0.26;
-        leftDoor.position.x = -baseX - slideOffset;
-        leftDoor.rotation.y = pivotAngle;
-        rightDoor.position.x = baseX + slideOffset;
-        rightDoor.rotation.y = -pivotAngle;
-      }
+      camera.rotation.z = -currentYaw * 0.05;
 
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
@@ -757,7 +773,9 @@ export default function TunnelShowcase3D() {
       }
 
       frameEntries.forEach(({ rimMat, project }) => {
-        const isHit = project.id === hoveredIdRef.current;
+        const isHit =
+          project.id === hoveredIdRef.current ||
+          (!hoveredIdRef.current && project.id === focusedIdRef.current);
         const targetOpacity = isHit ? 0.95 : 0.42;
         rimMat.opacity += (targetOpacity - rimMat.opacity) * 0.18;
         rimMat.color.setHex(isHit ? 0xfff1d2 : 0xc69341);
@@ -854,12 +872,14 @@ export default function TunnelShowcase3D() {
     );
   }
 
+  const activeHudProject = hoveredProject || focusedProject;
+
   return (
     <section
       id="showcase-tunnel"
       ref={trackRef}
       aria-label="3D Showcase Tunnel"
-      className="relative w-full h-[380vh] bg-[#070709]"
+      className="relative w-full h-[460vh] bg-[#070709]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#070709]">
         <div
@@ -886,17 +906,24 @@ export default function TunnelShowcase3D() {
           </div>
         </div>
 
-        {/* Hover Inspection Pill */}
-        {hoveredProject && (
-          <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#111116]/90 backdrop-blur-xl border border-gold-400/50 text-white shadow-glow-gold">
-            <Eye className="w-4 h-4 text-gold-400" />
-            <span className="text-xs font-bold tracking-wide">
-              {hoveredProject.title}
+        {/* Active Focus / Hover Inspection Pill */}
+        {activeHudProject && (
+          <button
+            type="button"
+            onClick={() => setSelectedProject(activeHudProject)}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#111116]/90 backdrop-blur-xl border border-gold-400/50 text-white shadow-glow-gold hover:border-gold-300 transition-all max-w-[92vw]"
+          >
+            <Eye className="w-4 h-4 text-gold-400 shrink-0" />
+            <span className="text-[11px] font-mono text-gold-400 shrink-0">
+              {activeHudProject.index}
             </span>
-            <span className="text-[11px] font-mono text-gold-300">
-              • Click to Inspect
+            <span className="text-xs font-bold tracking-wide truncate">
+              {activeHudProject.title}
             </span>
-          </div>
+            <span className="text-[11px] font-mono text-gold-300 hidden sm:inline shrink-0">
+              • {activeHudProject.category}
+            </span>
+          </button>
         )}
 
         {/* Bottom Flight Progress Hairline */}

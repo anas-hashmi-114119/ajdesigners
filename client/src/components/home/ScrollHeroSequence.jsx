@@ -444,7 +444,7 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-center gap-6 sm:gap-8 lg:gap-9 h-full pt-20 sm:pt-24 pb-8"
+            className="relative z-10 flex flex-col justify-center gap-3 sm:gap-4 lg:gap-5 h-full pt-20 sm:pt-24 pb-6"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
@@ -476,7 +476,7 @@ export default function ScrollHeroSequence({
               <svg
                 viewBox="0 0 1440 240"
                 preserveAspectRatio="none"
-                className="w-full h-[96px] sm:h-[130px] lg:h-[148px] overflow-visible"
+                className="w-full h-[76px] sm:h-[96px] lg:h-[108px] overflow-visible"
               >
                 <defs>
                   <linearGradient
@@ -651,9 +651,9 @@ export default function ScrollHeroSequence({
           }}
           className="absolute inset-0 bg-[#000000] z-30 pointer-events-none flex flex-col"
         >
-          {/* TOP HALF: SKY ATMOSPHERE + FRAMING COPY + WORDMARK FLUSH ON BOTTOM */}
+          {/* TOP HALF: SKY ATMOSPHERE + WORDMARK FLUSH ON BOTTOM */}
           <div
-            className="relative w-full h-[55%] flex flex-col justify-between items-center pt-24 sm:pt-28"
+            className="relative w-full h-[55%] flex flex-col justify-end items-center pt-24 sm:pt-28"
             style={{
               background:
                 'linear-gradient(to bottom, #030304 0%, #080709 45%, #161008 76%, #291B0A 95%, rgba(198, 147, 65, 0.25) 100%)',
@@ -667,18 +667,6 @@ export default function ScrollHeroSequence({
                   'radial-gradient(ellipse 48% 55% at 50% 100%, rgba(255, 241, 210, 0.24) 0%, rgba(221, 167, 79, 0.1) 48%, transparent 78%)',
               }}
             />
-
-            {/* Corner Framing Copy */}
-            <motion.div
-              style={{ opacity: framingOpacity }}
-              className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-gray-400"
-            >
-              <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DDA74F] shrink-0" />
-                <span>AI-Powered Creative &amp; Marketing Agency</span>
-              </span>
-              <span className="text-[#EAD08C] hidden sm:inline shrink-0">Creative &amp; Marketing Studio</span>
-            </motion.div>
 
             {/* Wordmark sitting flush on the 1px horizon edge */}
             <div className="relative z-10 w-full flex justify-center px-4">

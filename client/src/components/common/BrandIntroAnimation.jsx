@@ -11,32 +11,55 @@ const INTRO_LETTERS = ['D', 'e', 's', 'i', 'g', 'n', 'e', 'r', 's'];
 export default function BrandIntroAnimation() {
   // 'idle' waits for initial mount/paint so the letter emergence is never skipped
   const [phase, setPhase] = useState('idle'); // 'idle' -> 'enter' -> 'fly' -> 'done'
-  const [target, setTarget] = useState({ x: 0, y: 0, scale: 0.55 });
+  const [target, setTarget] = useState({ x: 0, y: 0, scale: 0.46 });
   const lockupRef = useRef(null);
+  const introImgRef = useRef(null);
 
   useEffect(() => {
+    const navLogo = document.querySelector('[data-navbar-logo="true"]');
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
     if (prefersReduced) {
+      if (navLogo) navLogo.style.opacity = '1';
       setPhase('done');
       return;
     }
 
+    // Hide navbar logo while intro is active so it never duplicates during flight
+    if (navLogo) {
+      navLogo.style.opacity = '0';
+    }
+
     const computeExactLanding = () => {
-      const navLogo = document.querySelector('[data-navbar-logo="true"]');
+      const currentNavLogo = document.querySelector('[data-navbar-logo="true"]');
+      const navImg = currentNavLogo?.querySelector('img');
       const lockup = lockupRef.current;
-      if (navLogo && lockup) {
-        const navRect = navLogo.getBoundingClientRect();
-        const introRect = lockup.getBoundingClientRect();
+      const introImg = introImgRef.current;
+      if (navImg && lockup && introImg) {
+        const navImgRect = navImg.getBoundingClientRect();
+        const lockupRect = lockup.getBoundingClientRect();
+        const introImgRect = introImg.getBoundingClientRect();
+
+        // Scale based on the AJ monogram height so both logo & wordmark match the navbar size
         const scale = Math.min(
-          0.75,
-          Math.max(0.35, navRect.height / Math.max(1, introRect.height))
+          0.85,
+          Math.max(0.35, navImgRect.height / Math.max(1, introImgRect.height))
         );
-        const dx =
-          navRect.left + navRect.width / 2 - (introRect.left + introRect.width / 2);
-        const dy =
-          navRect.top + navRect.height / 2 - (introRect.top + introRect.height / 2);
+
+        const lockupCx = lockupRect.left + lockupRect.width / 2;
+        const lockupCy = lockupRect.top + lockupRect.height / 2;
+        const introImgCx = introImgRect.left + introImgRect.width / 2;
+        const introImgCy = introImgRect.top + introImgRect.height / 2;
+        const navImgCx = navImgRect.left + navImgRect.width / 2;
+        const navImgCy = navImgRect.top + navImgRect.height / 2;
+
+        // Offset of introImg from lockup center, scaled by `scale`
+        const ox = introImgCx - lockupCx;
+        const oy = introImgCy - lockupCy;
+
+        const dx = navImgCx - lockupCx - ox * scale;
+        const dy = navImgCy - lockupCy - oy * scale;
         setTarget({ x: dx, y: dy, scale });
       }
     };
@@ -61,8 +84,10 @@ export default function BrandIntroAnimation() {
         }, 2050);
 
         doneTimer = setTimeout(() => {
+          const currentNavLogo = document.querySelector('[data-navbar-logo="true"]');
+          if (currentNavLogo) currentNavLogo.style.opacity = '1';
           setPhase('done');
-        }, 3650);
+        }, 3520);
       });
     });
 
@@ -72,6 +97,8 @@ export default function BrandIntroAnimation() {
       clearTimeout(enterTimer);
       clearTimeout(flyTimer);
       clearTimeout(doneTimer);
+      const currentNavLogo = document.querySelector('[data-navbar-logo="true"]');
+      if (currentNavLogo) currentNavLogo.style.opacity = '1';
     };
   }, []);
 
@@ -182,6 +209,7 @@ export default function BrandIntroAnimation() {
               className="relative w-14 h-14 sm:w-20 sm:h-20 flex items-center justify-center shrink-0 will-change-transform"
             >
               <img
+                ref={introImgRef}
                 src="/logo.png?v=3"
                 alt="AJ Logo"
                 className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.85)]"

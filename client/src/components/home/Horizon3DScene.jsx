@@ -262,7 +262,6 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
   const containerRef = useRef(null);
   const progressRef = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
-  const hudTopRef = useRef(null);
   const hudStatsRef = useRef(null);
   const portalFadeRef = useRef(null);
 
@@ -740,9 +739,6 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       camera.lookAt(targetLookAt);
 
       const hudVis = smoothstep(0.46, 0.56, p) * (1 - smoothstep(0.71, 0.77, p));
-      if (hudTopRef.current) {
-        hudTopRef.current.style.opacity = String(hudVis * 0.72);
-      }
       if (hudStatsRef.current) {
         hudStatsRef.current.style.opacity = String(hudVis);
         hudStatsRef.current.style.transform = `translate3d(0, ${(1 - assembleT) * 14}px, 0)`;
@@ -778,16 +774,6 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     <div className="relative w-full h-full overflow-hidden">
       {/* Three.js WebGL Canvas Container */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full" />
-
-      {/* Minimal Top HUD Micro-Labels (fades out on scroll zoom) */}
-      <div
-        ref={hudTopRef}
-        style={{ opacity: 0 }}
-        className="absolute top-20 sm:top-24 inset-x-0 z-10 max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between text-[11px] sm:text-xs tracking-wide text-[#F5D791]/75 pointer-events-none"
-      >
-        <span>AJ Designers Studio</span>
-        <span>Creative &amp; Growth Engineering</span>
-      </div>
 
       {/* Subtle 3-Column Metrics Row over Lower Reflective Floor */}
       <div

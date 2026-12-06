@@ -61,28 +61,34 @@ export default function HomePage() {
       />
 
       {/* ========================================================= */}
-      {/* 2. STUDIO & PROCESS REVEAL (SEAMLESS #FDFBF7 PORTAL EXIT) */}
+      {/* 2. STUDIO & PROCESS REVEAL (DARK OBSIDIAN & #C69440 GOLD) */}
       {/* ========================================================= */}
-      <section className="relative z-40 -mt-[8vh] bg-[#FDFBF7] text-[#070709] overflow-hidden">
+      <section
+        className="relative z-40 -mt-[8vh] bg-[#070709] text-gray-100 overflow-hidden border-t border-white/[0.06]"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(198, 148, 64, 0.1) 0%, rgba(7, 7, 9, 0) 70%)',
+        }}
+      >
         <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-14 pb-16 sm:pt-20 sm:pb-24">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
             <div className="md:col-span-3 pt-1">
-              <span className="text-xs font-medium tracking-wide text-[#070709]/60">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#C69440]">
                 The studio
               </span>
             </div>
             <div className="md:col-span-9">
-              <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-[#070709]">
+              <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-white">
                 One creative studio for brand, visuals, and growth.
               </h2>
-              <p className="mt-4 text-base sm:text-xl text-[#070709]/65 font-normal max-w-2xl leading-relaxed">
+              <p className="mt-4 text-base sm:text-xl text-gray-300 font-normal max-w-2xl leading-relaxed">
                 Real designers and strategists, from your first call to long after launch.
               </p>
 
               {/* Thin Signature Golden Divider (#C69440) */}
-              <div className="mt-10 mb-6 h-[1.5px] w-full bg-[#C69440]" />
+              <div className="mt-10 mb-6 h-[1.5px] w-full bg-[#C69440]/80" />
 
-              <div className="text-xs font-medium text-[#070709]/55 mb-7">
+              <div className="text-xs font-medium text-gray-400 mb-7">
                 How a project runs
               </div>
 
@@ -113,10 +119,10 @@ export default function HomePage() {
                     <span className="text-xs font-mono font-bold text-[#C69440] block">
                       {step.num}
                     </span>
-                    <h3 className="text-base font-display font-bold text-[#070709]">
+                    <h3 className="text-base font-display font-bold text-white">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[#070709]/65 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
@@ -126,27 +132,26 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="py-5 border-y border-[#C69440]/25 bg-[#FDFBF7]">
+        <div className="py-5 border-y border-[#C69440]/25 bg-[#0b0b0f]">
           <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#070709]">
+              <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-white">
                 <span className="hover:text-[#C69440] transition-colors">AI UGC Ads</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#9E6F24] transition-colors">Social Media Management</span>
+                <span className="hover:text-[#F5D791] transition-colors">Social Media Management</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
                 <span className="hover:text-[#C69440] transition-colors">Content Creation</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#9E6F24] transition-colors">Paid Campaigns</span>
+                <span className="hover:text-[#F5D791] transition-colors">Paid Campaigns</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
                 <span className="hover:text-[#C69440] transition-colors">Graphic Design & Branding</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#9E6F24] transition-colors">Web & Landing Pages</span>
+                <span className="hover:text-[#F5D791] transition-colors">Web & Landing Pages</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
               </div>
             ))}
           </div>
         </div>
-        <div className="h-5 bg-gradient-to-b from-[#FDFBF7] to-[#070709]" />
       </section>
 
       {/* ========================================================= */}

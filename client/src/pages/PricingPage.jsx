@@ -743,7 +743,7 @@ export default function PricingPage() {
               <button
                 type="button"
                 onClick={() => scrollToSection('custom-calculator')}
-                className="px-7 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+                className="px-7 py-3.5 rounded-full bg-[#070709] hover:bg-[#191510] hover:text-[#F5D791] border border-white/15 hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.38)] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all"
               >
                 <span>Build Your Custom Plan</span>
                 <ArrowRight className="w-4 h-4 text-gold-400" />

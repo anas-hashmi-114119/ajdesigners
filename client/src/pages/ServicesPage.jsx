@@ -360,7 +360,7 @@ export default function ServicesPage() {
             </Link>
             <Link
               to="/contact"
-              className="px-7 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white text-xs font-bold transition-all"
+              className="px-7 py-3.5 rounded-full bg-[#070709] hover:bg-[#191510] hover:text-[#F5D791] border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.38)] text-white text-xs font-bold transition-all"
             >
               Contact Strategy Team
             </Link>

@@ -273,7 +273,7 @@ export default function ScrollHeroSequence({
                     Stop the Scroll
                   </span>
                   <span className="block text-[clamp(2.8rem,5.6vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1.5 text-[#C69440]">
-                    Scale Your Brand
+                    Scale Your Brand.
                   </span>
                 </h1>
               </div>
@@ -351,11 +351,10 @@ export default function ScrollHeroSequence({
                     onPointerCancel={handleHoldEnd}
                     onMouseMove={handleBadgeMouseMove}
                     onMouseLeave={handleBadgeMouseLeave}
-                    className={`group relative inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 sm:py-2.5 rounded-full select-none touch-none transition-all duration-300 ${
-                      isHolding
-                        ? 'scale-95 bg-[#C69440] text-black shadow-[0_0_32px_rgba(198,148,64,0.55)]'
-                        : 'bg-[#070709] text-white hover:bg-[#C69440] hover:text-black hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-105 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
-                    } border border-[#C69440]/55 hover:border-[#C69440]`}
+                    className={`group relative inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 sm:py-2.5 rounded-full select-none touch-none transition-all duration-300 ${isHolding
+                        ? 'scale-95 bg-[#1b160e] text-[#FFF1D2] shadow-[0_0_32px_rgba(198,148,64,0.55)]'
+                        : 'bg-[#070709] text-white hover:bg-[#191510] hover:text-[#F5D791] hover:shadow-[0_0_24px_rgba(198,148,64,0.4)] hover:scale-105 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
+                      } border border-[#C69440]/55 hover:border-[#C69440]`}
                   >
                     {isHolding && (
                       <span className="absolute inset-0 rounded-full border border-[#F5D791]/70 animate-ping pointer-events-none" />
@@ -385,11 +384,10 @@ export default function ScrollHeroSequence({
                         />
                       </svg>
                       <span
-                        className={`absolute w-2 h-2 rounded-full transition-transform duration-200 ${
-                          isHolding
+                        className={`absolute w-2 h-2 rounded-full transition-transform duration-200 ${isHolding
                             ? 'bg-[#FFF1D2] scale-125'
                             : 'bg-[#C69440] group-hover:scale-110'
-                        }`}
+                          }`}
                       />
                     </span>
                     <span
@@ -428,10 +426,10 @@ export default function ScrollHeroSequence({
                     href="#services-section"
                     onClick={onScrollToServices}
                     data-cursor-text="SERVICES"
-                    className="group inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-gray-200 bg-[#070709] hover:bg-[#C69440] hover:text-black border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shrink-0 shadow-md"
+                    className="group inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-gray-200 bg-[#070709] hover:bg-[#191510] hover:text-[#F5D791] border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shrink-0 shadow-md"
                   >
                     <span>Explore Services</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#C69440] group-hover:text-black transition-colors shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-[#C69440] group-hover:text-[#F5D791] transition-colors shrink-0" />
                   </a>
                 </div>
               </div>

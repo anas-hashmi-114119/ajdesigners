@@ -111,46 +111,24 @@ function buildGlyphShape(char) {
     }
 
     case 's': {
-      const steps = 44;
-      const halfT = 0.105;
-      const spine = [];
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        let x, y;
-        if (t < 0.5) {
-          const u = t / 0.5;
-          const a = 0.32 + u * (Math.PI * 1.18);
-          x = 0.44 + 0.30 * Math.cos(a);
-          y = 0.72 + 0.175 * Math.sin(a);
-        } else {
-          const u = (t - 0.5) / 0.5;
-          const a = Math.PI * 0.52 - u * (Math.PI * 1.18);
-          x = 0.44 + 0.32 * Math.cos(a);
-          y = 0.29 + 0.185 * Math.sin(a);
-        }
-        spine.push(new THREE.Vector2(x, y));
-      }
-
-      const leftPts = [];
-      const rightPts = [];
-      for (let i = 0; i < spine.length; i++) {
-        const prev = spine[Math.max(0, i - 1)];
-        const next = spine[Math.min(spine.length - 1, i + 1)];
-        const dir = new THREE.Vector2().subVectors(next, prev).normalize();
-        const normal = new THREE.Vector2(-dir.y, dir.x);
-        leftPts.push(spine[i].clone().addScaledVector(normal, halfT));
-        rightPts.push(spine[i].clone().addScaledVector(normal, -halfT));
-      }
-
-      shape.moveTo(leftPts[0].x, leftPts[0].y);
-      for (let i = 1; i < leftPts.length; i++) {
-        shape.lineTo(leftPts[i].x, leftPts[i].y);
-      }
-      for (let i = rightPts.length - 1; i >= 0; i--) {
-        shape.lineTo(rightPts[i].x, rightPts[i].y);
-      }
+      // Smooth Plus-Jakarta-style geometric 's' with wide top/bottom curves & flat terminals
+      shape.moveTo(0.84, 0.74);
+      shape.bezierCurveTo(0.81, 0.91, 0.66, 0.98, 0.45, 0.98);
+      shape.bezierCurveTo(0.21, 0.98, 0.06, 0.87, 0.06, 0.71);
+      shape.bezierCurveTo(0.06, 0.53, 0.20, 0.47, 0.44, 0.42);
+      shape.bezierCurveTo(0.61, 0.38, 0.68, 0.34, 0.68, 0.27);
+      shape.bezierCurveTo(0.68, 0.19, 0.58, 0.17, 0.45, 0.17);
+      shape.bezierCurveTo(0.32, 0.17, 0.25, 0.19, 0.24, 0.24);
+      shape.lineTo(0.04, 0.24);
+      shape.bezierCurveTo(0.05, 0.07, 0.21, 0.00, 0.45, 0.00);
+      shape.bezierCurveTo(0.71, 0.00, 0.88, 0.11, 0.88, 0.28);
+      shape.bezierCurveTo(0.88, 0.46, 0.73, 0.53, 0.49, 0.58);
+      shape.bezierCurveTo(0.32, 0.61, 0.26, 0.65, 0.26, 0.71);
+      shape.bezierCurveTo(0.26, 0.78, 0.34, 0.81, 0.45, 0.81);
+      shape.bezierCurveTo(0.56, 0.81, 0.63, 0.79, 0.64, 0.74);
       shape.closePath();
-      return { shapes: [shape], width: 0.90 };
+
+      return { shapes: [shape], width: 0.92 };
     }
 
     case 'ı': {
@@ -165,36 +143,33 @@ function buildGlyphShape(char) {
     }
 
     case 'g': {
-      // Bold Plus-Jakarta-style geometric 'g' resting cleanly on y = 0 (no reflection collision)
-      const cx = 0.48;
-      const cy = 0.66;
-      const R = 0.34;
+      // Bold Plus-Jakarta-style geometric 'g' with wide U-loop & flat horizontal terminal
+      const cx = 0.46;
+      const cy = 0.63;
+      const R = 0.35;
       const sw = 0.19;
-      const r = R - sw; // 0.15
-      const stemInX = 0.63; // cx + r
-      const stemOutX = 0.82; // cx + R
+      const r = R - sw; // 0.16
+      const stemInX = cx + r; // 0.62
+      const stemOutX = cx + R; // 0.81
       const joinA = Math.acos((stemInX - cx) / R);
-      const hookCx = 0.56;
-      const hookCy = 0.26;
-      const hookR = 0.26; // bottom sits cleanly at y = 0.00
-      const hookr = hookR - sw;
-      const hookEndA = -Math.PI * 0.82;
 
       shape.moveTo(stemOutX, 0.98);
       shape.lineTo(stemInX, 0.98);
       shape.lineTo(stemInX, cy + R * Math.sin(joinA));
       shape.absarc(cx, cy, R, joinA, Math.PI * 2 - joinA, false);
-      shape.lineTo(stemInX, hookCy);
-      shape.absarc(hookCx, hookCy, hookr, 0, hookEndA, true);
-      shape.lineTo(hookCx + hookR * Math.cos(hookEndA), hookCy + hookR * Math.sin(hookEndA));
-      shape.absarc(hookCx, hookCy, hookR, hookEndA, 0, false);
+      shape.lineTo(stemInX, 0.28);
+      shape.bezierCurveTo(stemInX, 0.18, 0.54, 0.17, 0.42, 0.17);
+      shape.bezierCurveTo(0.32, 0.17, 0.28, 0.19, 0.27, 0.23);
+      shape.lineTo(0.08, 0.23);
+      shape.bezierCurveTo(0.11, 0.04, 0.25, 0.00, 0.44, 0.00);
+      shape.bezierCurveTo(0.68, 0.00, stemOutX, 0.10, stemOutX, 0.28);
       shape.closePath();
 
       const bowlHole = new THREE.Path();
       bowlHole.absarc(cx, cy, r, 0, Math.PI * 2, false);
       shape.holes.push(bowlHole);
 
-      return { shapes: [shape], width: 0.90 };
+      return { shapes: [shape], width: 0.89 };
     }
 
     case 'n': {

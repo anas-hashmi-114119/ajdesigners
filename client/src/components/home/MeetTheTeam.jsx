@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { X, Mail, Quote, ArrowUpRight } from 'lucide-react';
+import { X, Mail, ArrowUpRight } from 'lucide-react';
 import { InstagramIcon, LinkedinIcon, TwitterXIcon } from '../common/SocialIcons';
 
 const TEAM_MEMBERS = [
@@ -21,32 +21,9 @@ const TEAM_MEMBERS = [
 ];
 
 export default function MeetTheTeam() {
-  const [expandedId, setExpandedId] = useState(null);
+  const [expandedId, setExpandedId] = useState('joshua');
   const [hoveredId, setHoveredId] = useState(null);
   const containerRef = useRef(null);
-
-  // Close expansion on outside click or Escape key
-  useEffect(() => {
-    const handleOutsideClick = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setExpandedId(null);
-      }
-    };
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setExpandedId(null);
-      }
-    };
-
-    document.addEventListener('mousedown', handleOutsideClick);
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
 
   const toggleExpand = (id) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -78,7 +55,7 @@ export default function MeetTheTeam() {
         {/* Interactive Founder Spotlight */}
         <div
           ref={containerRef}
-          className={`flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 mx-auto ${expandedId ? 'max-w-3xl' : 'max-w-5xl'}`}
+          className="flex items-center justify-center max-w-4xl mx-auto"
         >
           {TEAM_MEMBERS.map((member) => {
             const isExpanded = expandedId === member.id;
@@ -99,7 +76,7 @@ export default function MeetTheTeam() {
                 onMouseLeave={() => setHoveredId(null)}
                 data-cursor-text={isExpanded ? '' : 'VIEW'}
                 className={`relative rounded-2xl overflow-hidden transition-all duration-300 transform-gpu shrink-0 ${isExpanded
-                  ? 'w-full md:w-[600px] lg:w-[640px] h-auto md:h-[320px] bg-[#111116] border border-[#C69440]/40 shadow-[0_0_35px_rgba(198,148,64,0.22)] z-30 cursor-default'
+                  ? 'w-full md:w-[680px] lg:w-[740px] h-auto md:h-[340px] bg-[#111116] border border-[#C69440]/40 shadow-[0_0_40px_rgba(198,148,64,0.18)] z-30 cursor-default'
                   : 'w-full max-w-[280px] sm:w-[270px] h-[340px] border border-white/[0.1] hover:border-[#C69440]/50 shadow-2xl cursor-pointer z-10 hover:-translate-y-1'
                   }`}
                 style={{
@@ -112,7 +89,7 @@ export default function MeetTheTeam() {
                 {isExpanded ? (
                   <div className="flex flex-col md:flex-row h-full w-full">
                     {/* Left: Member Portrait Frame */}
-                    <div className="w-full md:w-[220px] h-[220px] md:h-full shrink-0 relative bg-black overflow-hidden">
+                    <div className="w-full md:w-[250px] lg:w-[270px] h-[240px] md:h-full shrink-0 relative bg-black overflow-hidden">
                       <img
                         src={member.image}
                         alt={`${member.name} - ${member.designation}`}
@@ -122,7 +99,7 @@ export default function MeetTheTeam() {
                     </div>
 
                     {/* Right: Designation, Name, Bio, and Platform Links */}
-                    <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between relative bg-[#111116]">
+                    <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between relative bg-[#111116]">
                       {/* Close Button */}
                       <button
                         onClick={(e) => {
@@ -140,59 +117,49 @@ export default function MeetTheTeam() {
                         <div className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#C69440]">
                           {member.designation}
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight mt-0.5">
+                        <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight mt-1">
                           {member.name}
                         </h3>
                       </div>
 
                       {/* Bio Paragraph */}
-                      <p className="text-xs sm:text-[13px] text-gray-300 leading-relaxed font-normal my-3">
+                      <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal my-4">
                         {member.bio}
                       </p>
 
                       {/* Platforms Links */}
-                      <div className="pt-2 border-t border-white/[0.08] flex items-center gap-2">
+                      <div className="pt-3 border-t border-white/[0.08] flex items-center gap-2.5">
                         <a
                           href={member.socials.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
+                          className="w-9 h-9 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
                           aria-label={`${member.name} LinkedIn`}
                           title="LinkedIn"
                         >
-                          <LinkedinIcon className="w-3.5 h-3.5 text-[#C69440]" />
+                          <LinkedinIcon className="w-4 h-4 text-[#C69440]" />
                         </a>
-                        <a
-                          href={member.socials.twitter}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
-                          aria-label={`${member.name} X / Twitter`}
-                          title="X / Twitter"
-                        >
-                          <TwitterXIcon className="w-3.5 h-3.5 text-[#C69440]" />
-                        </a>
+
                         <a
                           href={member.socials.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
+                          className="w-9 h-9 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
                           aria-label={`${member.name} Instagram`}
                           title="Instagram"
                         >
-                          <InstagramIcon className="w-3.5 h-3.5 text-[#C69440]" />
+                          <InstagramIcon className="w-4 h-4 text-[#C69440]" />
                         </a>
                         <a
                           href={member.socials.email}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
+                          className="w-9 h-9 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
                           aria-label={`Email ${member.name}`}
                           title="Email"
                         >
-                          <Mail className="w-3.5 h-3.5 text-[#C69440]" />
+                          <Mail className="w-4 h-4 text-[#C69440]" />
                         </a>
                       </div>
                     </div>
@@ -235,98 +202,6 @@ export default function MeetTheTeam() {
               </motion.div>
             );
           })}
-
-          {/* Executive Spotlight Panel (balances the single-founder layout cleanly) */}
-          {!expandedId && (
-            <div className="flex-1 w-full rounded-3xl bg-[#0e0e13] border border-white/[0.08] p-7 sm:p-9 shadow-2xl space-y-6">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#C69440] font-bold">
-                  <Quote className="w-3.5 h-3.5" />
-                  <span>Founder&apos;s Note</span>
-                </span>
-                <span className="text-[11px] font-mono text-gray-400">
-                  AJDesigners · Est. Leadership
-                </span>
-              </div>
-
-              <blockquote className="border-l-2 border-[#C69440] pl-4 sm:pl-5 text-base sm:text-lg font-display font-semibold text-white leading-relaxed">
-                &ldquo;Design without commercial purpose is just decoration. Every visual, campaign, and AI workflow we ship is built to earn attention and compound brand equity.&rdquo;
-              </blockquote>
-
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                {TEAM_MEMBERS[0].bio}
-              </p>
-
-              {/* Executive Highlights */}
-              <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="rounded-xl bg-[#14141b] border border-white/[0.07] p-3.5">
-                  <div className="text-lg sm:text-xl font-display font-extrabold text-white">10+ Yrs</div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">Brand Architecture</div>
-                </div>
-                <div className="rounded-xl bg-[#14141b] border border-white/[0.07] p-3.5">
-                  <div className="text-lg sm:text-xl font-display font-extrabold text-[#C69440]">Global</div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">Multi-Timezone Ops</div>
-                </div>
-                <div className="rounded-xl bg-[#14141b] border border-white/[0.07] p-3.5">
-                  <div className="text-lg sm:text-xl font-display font-extrabold text-white">AI + Pro</div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">Senior Art Direction</div>
-                </div>
-              </div>
-
-              {/* Footer bar: Connect + Hint */}
-              <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <a
-                    href={TEAM_MEMBERS[0].socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
-                    aria-label="Joshua LinkedIn"
-                    title="LinkedIn"
-                  >
-                    <LinkedinIcon className="w-3.5 h-3.5 text-[#C69440]" />
-                  </a>
-                  <a
-                    href={TEAM_MEMBERS[0].socials.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
-                    aria-label="Joshua X / Twitter"
-                    title="X / Twitter"
-                  >
-                    <TwitterXIcon className="w-3.5 h-3.5 text-[#C69440]" />
-                  </a>
-                  <a
-                    href={TEAM_MEMBERS[0].socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
-                    aria-label="Joshua Instagram"
-                    title="Instagram"
-                  >
-                    <InstagramIcon className="w-3.5 h-3.5 text-[#C69440]" />
-                  </a>
-                  <a
-                    href={TEAM_MEMBERS[0].socials.email}
-                    className="w-8 h-8 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
-                    aria-label="Email Joshua"
-                    title="Email"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#C69440]" />
-                  </a>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => toggleExpand(TEAM_MEMBERS[0].id)}
-                  className="text-xs font-semibold text-[#C69440] hover:text-[#F5D791] inline-flex items-center gap-1 transition-colors"
-                >
-                  <span>Expand Founder Card</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

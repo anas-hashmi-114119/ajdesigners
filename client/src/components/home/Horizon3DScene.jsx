@@ -413,10 +413,26 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     const letterMeshes = [];
     const reflectionMeshes = [];
 
+    // Deterministic 3D scatter & tumble presets per glyph (plus 'i' dot sphere)
+    const tumblePresets = [
+      { dx: -1.8, dy: 2.1, dz: 1.4, rx: 0.9, ry: -1.2, rz: 1.8 },
+      { dx: -1.1, dy: -1.6, dz: -1.2, rx: -1.1, ry: 1.4, rz: -2.2 },
+      { dx: -0.7, dy: 2.4, dz: 1.8, rx: 1.3, ry: 0.8, rz: -1.5 },
+      { dx: -0.2, dy: -1.9, dz: 1.1, rx: -0.8, ry: -1.6, rz: 2.4 },
+      { dx: 0.1, dy: 2.6, dz: -1.5, rx: 1.2, ry: 1.1, rz: -1.7 },
+      { dx: 0.0, dy: -1.4, dz: 1.6, rx: -1.4, ry: 0.9, rz: 2.1 },
+      { dx: 0.4, dy: 2.2, dz: 1.3, rx: 0.7, ry: -1.5, rz: -2.5 },
+      { dx: 0.9, dy: -2.1, dz: -1.1, rx: -1.2, ry: 1.7, rz: 1.9 },
+      { dx: 1.3, dy: 1.9, dz: 1.5, rx: 1.1, ry: -0.9, rz: -1.6 },
+      { dx: 1.7, dy: -1.7, dz: 1.2, rx: -0.9, ry: 1.3, rz: 2.3 },
+      { dx: 2.1, dy: 2.3, dz: -1.4, rx: 1.4, ry: -1.1, rz: -2.0 },
+    ];
+
     let cursorX = -totalWidth / 2;
     let iDotLocalPos = new THREE.Vector3(0, 1.32, 0);
+    let meshIdx = 0;
 
-    builtGlyphs.forEach((item, idx) => {
+    builtGlyphs.forEach((item) => {
       if (item.ch === ' ' || !item.shapes) {
         cursorX += item.width + letterSpacing;
         return;
@@ -426,17 +442,26 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       geo.computeBoundingBox();
       disposableGeometries.push(geo);
 
+      const preset = tumblePresets[meshIdx % tumblePresets.length];
+      const baseZ = -extrudeSettings.depth / 2;
+
       const mesh = new THREE.Mesh(geo, letterMaterial);
-      mesh.position.set(cursorX, 0, -extrudeSettings.depth / 2);
+      mesh.position.set(cursorX, 0, baseZ);
       mesh.userData = {
-        idx,
-        initOffsetY: (idx % 2 === 0 ? 1 : -1) * 0.28,
+        idx: meshIdx,
+        basePos: new THREE.Vector3(cursorX, 0, baseZ),
+        initPos: new THREE.Vector3(
+          cursorX + preset.dx,
+          preset.dy,
+          baseZ + preset.dz
+        ),
+        initRot: new THREE.Euler(preset.rx, preset.ry, preset.rz),
       };
       wordmarkGroup.add(mesh);
       letterMeshes.push(mesh);
 
       const refMesh = new THREE.Mesh(geo, reflectionMaterial);
-      refMesh.position.set(cursorX, -0.02, -extrudeSettings.depth / 2);
+      refMesh.position.set(cursorX, -0.02, baseZ);
       refMesh.scale.set(1, -1, 1);
       reflectionGroup.add(refMesh);
       reflectionMeshes.push(refMesh);
@@ -449,6 +474,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
         );
       }
 
+      meshIdx += 1;
       cursorX += item.width + letterSpacing;
     });
 
@@ -459,6 +485,16 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
 
     const iDotSphere = new THREE.Mesh(sphereGeo, sphereMaterial);
     iDotSphere.position.copy(iDotLocalPos);
+    iDotSphere.userData = {
+      idx: meshIdx,
+      basePos: iDotLocalPos.clone(),
+      initPos: new THREE.Vector3(
+        iDotLocalPos.x + 0.35,
+        iDotLocalPos.y + 2.4,
+        iDotLocalPos.z + 1.5
+      ),
+      initRot: new THREE.Euler(1.1, -1.3, 1.8),
+    };
     wordmarkGroup.add(iDotSphere);
 
     const iDotReflection = new THREE.Mesh(sphereGeo, reflectionMaterial);
@@ -666,18 +702,64 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.06;
       mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.06;
 
-      const assembleT = prefersReducedMotion ? 1 : smoothstep(0.39, 0.54, p);
-      const horizonAppearT = prefersReducedMotion ? 1 : smoothstep(0.38, 0.49, p);
+      // Stage A (0.38->0.42): Horizon appears first over empty stage
+      // Stage B (0.40->0.56): Staggered 3D letter tumble-in + reflection sync
+      // Stage C (0.46->0.60): Whole-word collective 3D tilt & settle onto y = 0
+      // Stage D (0.60->0.98): Resting view -> camera dolly to 'i' sphere -> #FDFBF7 portal
+      const horizonAppearT = prefersReducedMotion ? 1 : smoothstep(0.38, 0.42, p);
       const dollyT = prefersReducedMotion ? 0 : smoothstep(0.72, 0.89, p);
       const sphereZoomT = prefersReducedMotion ? 0 : smoothstep(0.86, 0.965, p);
-      const portalFillT = prefersReducedMotion ? smoothstep(0.88, 0.96, p) : smoothstep(0.925, 0.975, p);
+      const portalFillT = prefersReducedMotion
+        ? smoothstep(0.88, 0.96, p)
+        : smoothstep(0.925, 0.975, p);
+
+      const updateTumbleMesh = (m, refM, idx) => {
+        const start = 0.40 + idx * 0.0055;
+        const end = 0.50 + idx * 0.0055;
+        const rawT = prefersReducedMotion ? 1 : clamp01((p - start) / (end - start));
+        const ease = 1 - Math.pow(1 - rawT, 3);
+        const appear = prefersReducedMotion
+          ? 1
+          : smoothstep(start - 0.012, start + 0.012, p);
+
+        const { basePos, initPos, initRot } = m.userData;
+        m.position.lerpVectors(initPos, basePos, ease);
+        m.rotation.set(
+          lerp(initRot.x, 0, ease),
+          lerp(initRot.y, 0, ease),
+          lerp(initRot.z, 0, ease)
+        );
+        const s = Math.max(0.001, appear * lerp(0.55, 1.0, ease));
+        m.scale.set(s, s, s);
+
+        if (refM) {
+          refM.position.set(m.position.x, -m.position.y - 0.02, m.position.z);
+          refM.rotation.set(-m.rotation.x, m.rotation.y, -m.rotation.z);
+          refM.scale.set(s, -s, s);
+        }
+      };
 
       letterMeshes.forEach((m, i) => {
-        const localT = prefersReducedMotion
-          ? 1
-          : smoothstep(0.39 + i * 0.008, 0.52 + i * 0.008, p);
-        m.position.y = lerp(m.userData.initOffsetY, 0, localT);
+        updateTumbleMesh(m, reflectionMeshes[i], m.userData.idx);
       });
+      updateTumbleMesh(iDotSphere, iDotReflection, iDotSphere.userData.idx);
+
+      // Whole-word collective 3D tilt & settle onto the horizon line
+      const wordRawT = prefersReducedMotion ? 1 : clamp01((p - 0.46) / 0.14);
+      const wordEase = 1 - Math.pow(1 - wordRawT, 3);
+      wordmarkGroup.rotation.set(
+        lerp(0.05, 0, wordEase),
+        lerp(-0.07, 0, wordEase),
+        lerp(0.045, 0, wordEase)
+      );
+      wordmarkGroup.position.y = lerp(0.18, 0, wordEase);
+
+      reflectionGroup.rotation.set(
+        -wordmarkGroup.rotation.x,
+        wordmarkGroup.rotation.y,
+        -wordmarkGroup.rotation.z
+      );
+      reflectionGroup.position.y = -wordmarkGroup.position.y;
 
       const horizonFadeOut = 1 - smoothstep(0.72, 0.80, p);
       skyMat.uniforms.uOpacity.value = horizonFadeOut;
@@ -686,7 +768,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       horizonMat.uniforms.uIntensity.value = horizonAppearT * horizonFadeOut;
       horizonMat.uniforms.uTime.value = elapsed;
 
-      const refVis = smoothstep(0.46, 0.58, p) * horizonFadeOut;
+      const refVis = smoothstep(0.41, 0.50, p) * horizonFadeOut;
       reflectionMaterial.opacity = 0.36 * refVis;
       reflectionGroup.visible = refVis > 0.01;
       floorPlane.visible = horizonFadeOut > 0.01;
@@ -694,9 +776,12 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
 
       scene.background.copy(bgObsidian).lerp(bgPureBlack, dollyT);
 
-      // Slightly wider baseZ to comfortably frame "AJ Desıgners"
-      const aspect = camera.aspect || 1.6;
-      const baseZ = aspect < 1.0 ? 16.2 : aspect < 1.35 ? 12.6 : 10.2;
+      // Dynamically fit the full wordmark width on every viewport (phone, tablet, laptop, desktop)
+      const aspect = Math.max(0.35, camera.aspect || 1.6);
+      const tanHalfV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const tanHalfH = tanHalfV * aspect;
+      const fillRatio = aspect < 0.8 ? 0.88 : aspect < 1.3 ? 0.82 : 0.76;
+      const baseZ = Math.max(11.5, (totalWidth / 2) / (tanHalfH * fillRatio));
 
       const restPos = new THREE.Vector3(
         mouseRef.current.x * 0.25 * (1 - dollyT),
@@ -738,10 +823,11 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       camera.position.copy(currentCamPos);
       camera.lookAt(targetLookAt);
 
-      const hudVis = smoothstep(0.46, 0.56, p) * (1 - smoothstep(0.71, 0.77, p));
+      const hudVis = smoothstep(0.58, 0.64, p) * (1 - smoothstep(0.71, 0.77, p));
+      const hudSlide = prefersReducedMotion ? 1 : smoothstep(0.58, 0.64, p);
       if (hudStatsRef.current) {
         hudStatsRef.current.style.opacity = String(hudVis);
-        hudStatsRef.current.style.transform = `translate3d(0, ${(1 - assembleT) * 14}px, 0)`;
+        hudStatsRef.current.style.transform = `translate3d(0, ${(1 - hudSlide) * 14}px, 0)`;
       }
       if (portalFadeRef.current) {
         portalFadeRef.current.style.opacity = String(portalFillT);

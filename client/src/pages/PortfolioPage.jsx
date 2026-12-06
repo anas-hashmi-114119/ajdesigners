@@ -9,17 +9,17 @@ import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
 
 const SIX_SERVICE_CREATIVES = [
   {
-    _id: 'creative-01',
-    title: 'Velora Skincare — AI Presenter & UGC Ad Suite',
-    category: 'AI UGC Video Ads',
-    industry: 'DTC Beauty & Skincare',
+    _id: 'creative-06',
+    title: 'Aurelia Botanics — AI Product Shoots & Brand Identity',
+    category: 'Product Photography & Branding',
+    industry: 'Luxury Fragrance & Skincare',
     coverImage:
-      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
     summary:
-      'High-converting AI-generated UGC video ads with multi-hook testing, realistic presenters, and platform-native 9:16 captions built for Meta & TikTok.',
+      'Studio-grade AI product photography scenes paired with custom logo architecture, typography, and complete visual identity.',
     fullDescription:
-      'Engineered a 6-variant AI UGC video ad batch for Velora Skincare featuring 3-second scroll-stopping hooks, realistic AI spokesperson delivery, dynamic product cutaways, and burned-in captions tailored for paid social acquisition.',
-    servicesProvided: ['AI Presenters', 'Hook Scripting', '9:16 Paid Social Cuts', 'Captions & SFX'],
+      'Combined a bespoke luxury wordmark, gold-and-obsidian color system, and typography guidelines with photorealistic AI product photography across studio pedestal and lifestyle environments from a single product reference.',
+    servicesProvided: ['AI Product Shoots', 'Logo & Wordmark', 'Color & Typography', 'Brand Guidelines'],
     isConcept: true,
   },
   {
@@ -34,6 +34,20 @@ const SIX_SERVICE_CREATIVES = [
     fullDescription:
       'Produced a cohesive monthly drop of AI-assisted launch visuals and promotional social creatives for Kinetix Audio, blending generative lighting environments with crisp typography and product-accurate compositing.',
     servicesProvided: ['AI Branded Visuals', 'Social Carousels', 'Campaign Graphics', 'Art Direction'],
+    isConcept: true,
+  },
+  {
+    _id: 'creative-01',
+    title: 'Velora Skincare — AI Presenter & UGC Ad Suite',
+    category: 'AI UGC Video Ads',
+    industry: 'DTC Beauty & Skincare',
+    coverImage:
+      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+    summary:
+      'High-converting AI-generated UGC video ads with multi-hook testing, realistic presenters, and platform-native 9:16 captions built for Meta & TikTok.',
+    fullDescription:
+      'Engineered a 6-variant AI UGC video ad batch for Velora Skincare featuring 3-second scroll-stopping hooks, realistic AI spokesperson delivery, dynamic product cutaways, and burned-in captions tailored for paid social acquisition.',
+    servicesProvided: ['AI Presenters', 'Hook Scripting', '9:16 Paid Social Cuts', 'Captions & SFX'],
     isConcept: true,
   },
   {
@@ -78,30 +92,16 @@ const SIX_SERVICE_CREATIVES = [
     servicesProvided: ['Audience Research', 'Campaign Architecture', 'Content Pillars', 'Creative Testing'],
     isConcept: true,
   },
-  {
-    _id: 'creative-06',
-    title: 'Aurelia Botanics — AI Product Shoots & Brand Identity',
-    category: 'Product Photography & Branding',
-    industry: 'Luxury Fragrance & Skincare',
-    coverImage:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
-    summary:
-      'Studio-grade AI product photography scenes paired with custom logo architecture, typography, and complete visual identity.',
-    fullDescription:
-      'Combined a bespoke luxury wordmark, gold-and-obsidian color system, and typography guidelines with photorealistic AI product photography across studio pedestal and lifestyle environments from a single product reference.',
-    servicesProvided: ['AI Product Shoots', 'Logo & Wordmark', 'Color & Typography', 'Brand Guidelines'],
-    isConcept: true,
-  },
 ];
 
 const CATEGORIES = [
   'All',
-  'AI UGC Video Ads',
+  'Product Photography & Branding',
   'AI Content Creation',
+  'AI UGC Video Ads',
   'Social Media Management',
   'Short-Form Video Editing',
   'Marketing & Strategy',
-  'Product Photography & Branding',
 ];
 
 export default function PortfolioPage() {

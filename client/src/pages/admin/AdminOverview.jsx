@@ -3,21 +3,24 @@ import { Link } from 'react-router-dom';
 import {
   Inbox,
   Briefcase,
-  FileText,
-  DollarSign,
+  MessageSquareQuote,
+  Settings,
   ArrowRight,
   TrendingUp,
   Clock,
   CheckCircle2,
-  AlertCircle,
-  ExternalLink,
+  Sparkles,
 } from 'lucide-react';
-import { inquiryAPI, portfolioAPI, blogAPI, serviceAPI } from '../../services/api';
+import { inquiryAPI, portfolioAPI, reviewAPI } from '../../services/api';
+import {
+  PRIMARY_SERVICES,
+  MONTHLY_GROWTH_PACKAGES,
+} from '../../data/servicesAndPricing';
 
 export default function AdminOverview() {
   const [stats, setStats] = useState({ total: 0, new: 0, contacted: 0, qualified: 0, converted: 0 });
   const [recentInquiries, setRecentInquiries] = useState([]);
-  const [counts, setCounts] = useState({ portfolio: 0, blog: 0, services: 0 });
+  const [counts, setCounts] = useState({ portfolio: 0, reviewsPending: 0, reviewsTotal: 0 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -25,16 +28,16 @@ export default function AdminOverview() {
       inquiryAPI.getStats(),
       inquiryAPI.getAll({ limit: 5 }),
       portfolioAPI.getAll({ all: 'true' }),
-      blogAPI.getAll({ all: 'true' }),
-      serviceAPI.getAll({ all: 'true' }),
+      reviewAPI.getAllAdmin(),
     ])
-      .then(([statsRes, inqRes, portRes, blogRes, srvRes]) => {
+      .then(([statsRes, inqRes, portRes, revRes]) => {
         if (statsRes.data.success) setStats(statsRes.data.stats);
         if (inqRes.data.success) setRecentInquiries(inqRes.data.inquiries || []);
+        const allReviews = revRes.data.data || [];
         setCounts({
           portfolio: portRes.data.count || portRes.data.projects?.length || 0,
-          blog: blogRes.data.pagination?.total || blogRes.data.posts?.length || 0,
-          services: srvRes.data.count || srvRes.data.services?.length || 0,
+          reviewsTotal: allReviews.length,
+          reviewsPending: allReviews.filter((r) => !r.isApproved).length,
         });
       })
       .catch((err) => console.error('Error fetching admin dashboard data:', err))
@@ -43,7 +46,7 @@ export default function AdminOverview() {
 
   const statCards = [
     { title: 'Total Inquiries', value: stats.total, color: 'text-navy-900', bg: 'bg-white', icon: Inbox },
-    { title: 'New (Unread)', value: stats.new, color: 'text-electric-600', bg: 'bg-electric-100/50', icon: Clock },
+    { title: 'New (Unread)', value: stats.new, color: 'text-amber-600', bg: 'bg-amber-50/70', icon: Clock },
     { title: 'In Discussion', value: stats.contacted + stats.qualified, color: 'text-purple-brand', bg: 'bg-purple-soft/50', icon: TrendingUp },
     { title: 'Converted Clients', value: stats.converted, color: 'text-green-600', bg: 'bg-green-50', icon: CheckCircle2 },
   ];
@@ -57,13 +60,13 @@ export default function AdminOverview() {
             Agency Management Console
           </h1>
           <p className="text-xs sm:text-sm text-charcoal-500 mt-1">
-            Real-time pipeline monitoring, content management, and client inquiries.
+            Manage client inquiries, strategy calls, portfolio projects, client reviews, and studio settings.
           </p>
         </div>
 
         <Link
           to="/admin/inquiries"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-electric-500 hover:bg-electric-600 shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] shadow-sm hover:opacity-95 transition-opacity"
         >
           <Inbox className="w-4 h-4" />
           <span>Manage Inquiries</span>
@@ -72,11 +75,11 @@ export default function AdminOverview() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {statCards.map((c, i) => {
+        {statCards.map((c) => {
           const Icon = c.icon;
           return (
             <div
-              key={i}
+              key={c.title}
               className={`p-6 rounded-2xl border border-charcoal-200/80 shadow-sm flex items-center justify-between ${c.bg}`}
             >
               <div>
@@ -95,61 +98,91 @@ export default function AdminOverview() {
         })}
       </div>
 
-      {/* Catalog Counts Strip */}
+      {/* Active Frontend Modules Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Link
           to="/admin/portfolio"
-          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-electric-500/40 transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-electric-100 text-electric-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#9E6F24] flex items-center justify-center">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-navy-900 group-hover:text-electric-600 transition-colors">
-                Portfolio Projects
-              </div>
-              <div className="text-xs text-charcoal-500">{counts.portfolio} published concept items</div>
+              <div className="text-xs font-bold text-navy-900">Portfolio Projects</div>
+              <div className="text-xs text-charcoal-500">{counts.portfolio} live samples</div>
             </div>
           </div>
           <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />
         </Link>
 
         <Link
-          to="/admin/blog"
-          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-electric-500/40 transition-all flex items-center justify-between group"
+          to="/admin/reviews"
+          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-purple-soft text-purple-brand flex items-center justify-center">
-              <FileText className="w-5 h-5" />
+              <MessageSquareQuote className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-navy-900 group-hover:text-purple-brand transition-colors">
-                Blog Articles
+              <div className="text-xs font-bold text-navy-900">Client Reviews</div>
+              <div className="text-xs text-charcoal-500">
+                {counts.reviewsPending} pending · {counts.reviewsTotal} total
               </div>
-              <div className="text-xs text-charcoal-500">{counts.blog} educational guides</div>
             </div>
           </div>
           <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />
         </Link>
 
         <Link
-          to="/admin/pricing"
-          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-electric-500/40 transition-all flex items-center justify-between group"
+          to="/admin/settings"
+          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
-              <DollarSign className="w-5 h-5" />
+              <Settings className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-navy-900 group-hover:text-green-700 transition-colors">
-                Services & Pricing
-              </div>
-              <div className="text-xs text-charcoal-500">{counts.services} disciplines configured</div>
+              <div className="text-xs font-bold text-navy-900">Studio Settings</div>
+              <div className="text-xs text-charcoal-500">WhatsApp, email &amp; password</div>
             </div>
           </div>
           <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />
         </Link>
+      </div>
+
+      {/* Live Frontend Pricing & Services Reference */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal-200/80 shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-charcoal-100">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#C69341]" />
+            <h2 className="text-base font-display font-bold text-navy-900">
+              Active Frontend Catalog ({PRIMARY_SERVICES.length} Services · {MONTHLY_GROWTH_PACKAGES.length} Monthly Plans)
+            </h2>
+          </div>
+          <Link
+            to="/pricing"
+            target="_blank"
+            className="text-xs font-bold text-[#9E6F24] hover:underline"
+          >
+            Preview Live Pricing Page →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {PRIMARY_SERVICES.map((srv) => (
+            <div
+              key={srv.id}
+              className="p-3.5 rounded-xl bg-surface-light border border-charcoal-200/70 flex flex-col justify-between gap-1"
+            >
+              <span className="text-[10px] font-mono font-bold text-[#9E6F24]">
+                SERVICE {srv.number}
+              </span>
+              <span className="text-xs font-bold text-navy-900">{srv.title}</span>
+              <span className="text-[11px] font-mono text-charcoal-600">{srv.startingPrice}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Recent Inquiries Table */}
@@ -160,12 +193,12 @@ export default function AdminOverview() {
               Recent Client Inquiries
             </h2>
             <p className="text-xs text-charcoal-500">
-              Latest incoming project requests from the website contact forms.
+              Latest incoming project requests, custom quotes, and strategy call bookings.
             </p>
           </div>
           <Link
             to="/admin/inquiries"
-            className="text-xs font-bold text-electric-600 hover:underline inline-flex items-center gap-1"
+            className="text-xs font-bold text-[#9E6F24] hover:underline inline-flex items-center gap-1"
           >
             <span>View All Inquiries</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -201,7 +234,7 @@ export default function AdminOverview() {
                     <td className="py-3 px-3 text-charcoal-700 whitespace-nowrap">
                       {inq.businessName}
                     </td>
-                    <td className="py-3 px-3 font-semibold text-electric-600 whitespace-nowrap">
+                    <td className="py-3 px-3 font-semibold text-[#9E6F24] whitespace-nowrap">
                       {inq.serviceRequired}
                     </td>
                     <td className="py-3 px-3 whitespace-nowrap">
@@ -222,7 +255,7 @@ export default function AdminOverview() {
                     <td className="py-3 px-3 text-right whitespace-nowrap">
                       <Link
                         to={`/admin/inquiries?id=${inq._id}`}
-                        className="text-xs font-bold text-navy-900 hover:text-electric-600"
+                        className="text-xs font-bold text-navy-900 hover:text-[#9E6F24]"
                       >
                         Inspect →
                       </Link>
@@ -237,4 +270,3 @@ export default function AdminOverview() {
     </div>
   );
 }
-

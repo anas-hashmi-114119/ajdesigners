@@ -113,6 +113,9 @@ export const uploadAPI = {
 export const reviewAPI = {
   getAll: (params) => api.get('/reviews', { params }),
   create: (data) => api.post('/reviews', data),
+  getAllAdmin: () => api.get('/reviews/admin/all'),
+  toggleApproval: (id) => api.patch(`/reviews/${id}/approve`),
+  delete: (id) => api.delete(`/reviews/${id}`),
 };
 
 export default api;

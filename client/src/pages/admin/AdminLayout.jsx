@@ -4,8 +4,7 @@ import {
   LayoutDashboard,
   Inbox,
   Briefcase,
-  FileText,
-  DollarSign,
+  MessageSquareQuote,
   Settings,
   LogOut,
   ExternalLink,
@@ -40,24 +39,23 @@ export default function AdminLayout() {
 
   const navItems = [
     { name: 'Dashboard Overview', path: '/admin', icon: LayoutDashboard, exact: true },
-    { name: 'Inquiries Manager', path: '/admin/inquiries', icon: Inbox },
+    { name: 'Inquiries & Calls', path: '/admin/inquiries', icon: Inbox },
     { name: 'Portfolio Projects', path: '/admin/portfolio', icon: Briefcase },
-    { name: 'Blog & Insights', path: '/admin/blog', icon: FileText },
-    { name: 'Pricing & Retainers', path: '/admin/pricing', icon: DollarSign },
+    { name: 'Client Reviews', path: '/admin/reviews', icon: MessageSquareQuote },
     { name: 'Site Settings', path: '/admin/settings', icon: Settings },
   ];
 
   return (
     <div className="min-h-screen bg-surface-light flex flex-col lg:flex-row">
       {/* Mobile Top Bar */}
-      <div className="lg:hidden bg-navy-900 text-white px-4 py-3 flex items-center justify-between border-b border-white/10 z-30">
+      <div className="lg:hidden bg-[#070709] text-white px-4 py-3 flex items-center justify-between border-b border-white/10 z-30">
         <div className="flex items-center gap-2.5">
           <img src="/logo.png" alt="AJDesigners" className="w-8 h-8 object-contain drop-shadow-md" />
           <span className="font-display font-bold text-sm">AJDesigners Admin</span>
         </div>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="p-1.5 rounded-lg text-charcoal-300 hover:text-white"
+          className="p-1.5 rounded-lg text-gray-300 hover:text-white"
         >
           {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -65,7 +63,7 @@ export default function AdminLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-navy-900 text-white flex flex-col justify-between transition-transform duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#070709] text-white flex flex-col justify-between border-r border-white/[0.08] transition-transform duration-300 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -76,7 +74,7 @@ export default function AdminLayout() {
               <img src="/logo.png" alt="AJDesigners" className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(198,147,65,0.3)]" />
               <div>
                 <span className="font-display font-bold text-base block text-white">AJDesigners</span>
-                <span className="text-[10px] text-charcoal-400 uppercase tracking-widest block">Staff Console</span>
+                <span className="text-[10px] text-[#F5D791] uppercase tracking-widest block">Staff Console</span>
               </div>
             </Link>
           </div>
@@ -94,8 +92,8 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'bg-electric-500 text-white shadow-sm'
-                        : 'text-charcoal-400 hover:text-white hover:bg-white/5'
+                        ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-bold shadow-sm'
+                        : 'text-gray-400 hover:text-white hover:bg-white/5'
                     }`
                   }
                 >

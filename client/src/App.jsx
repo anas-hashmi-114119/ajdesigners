@@ -34,8 +34,7 @@ const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
 const AdminInquiries = lazy(() => import('./pages/admin/AdminInquiries'));
 const AdminPortfolio = lazy(() => import('./pages/admin/AdminPortfolio'));
-const AdminBlog = lazy(() => import('./pages/admin/AdminBlog'));
-const AdminPricing = lazy(() => import('./pages/admin/AdminPricing'));
+const AdminReviews = lazy(() => import('./pages/admin/AdminReviews'));
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
 
 // Public Layout Container
@@ -108,8 +107,7 @@ export default function App() {
             <Route index element={<AdminOverview />} />
             <Route path="inquiries" element={<AdminInquiries />} />
             <Route path="portfolio" element={<AdminPortfolio />} />
-            <Route path="blog" element={<AdminBlog />} />
-            <Route path="pricing" element={<AdminPricing />} />
+            <Route path="reviews" element={<AdminReviews />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>

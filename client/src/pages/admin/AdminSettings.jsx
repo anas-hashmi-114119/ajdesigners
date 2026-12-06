@@ -5,11 +5,11 @@ import { settingsAPI, authAPI } from '../../services/api';
 export default function AdminSettings() {
   const [settings, setSettings] = useState({
     businessName: 'AJDesigners',
-    tagline: 'Creative Minds. Digital Growth.',
+    tagline: 'AI-Powered Creative & Marketing Agency',
     officialEmail: 'contact@ajdesigners.com',
     supportEmail: 'hello@ajdesigners.com',
-    whatsappNumber: '+1 (555) 019-2834',
-    phone: '+1 (555) 019-2834',
+    whatsappNumber: '+92 325 4982608',
+    phone: '+92 325 4982608',
     address: 'Remote Global Studio Operations',
     socialLinks: {
       instagram: 'https://instagram.com/ajdesigners',

@@ -1,635 +1,815 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  Camera,
+  Palette,
+  Video,
   Sparkles,
+  Share2,
+  Scissors,
+  Target,
   Check,
-  ShieldCheck,
   ArrowRight,
-  Sliders,
-  CheckCircle2,
-  HelpCircle,
-  ChevronDown,
-  ChevronUp,
-  AlertTriangle,
-  Plus,
-  Minus,
-  Calendar,
 } from 'lucide-react';
-import {
-  CALCULATOR_CATEGORIES,
-  INDIVIDUAL_PRICING,
-  MONTHLY_GROWTH_PACKAGES,
-  PACKAGE_NOTES,
-  PRICING_FAQS,
-} from '../data/servicesAndPricing';
-import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
+
+const PRICING_SERVICES = [
+  {
+    id: 'ai-product-photography',
+    tabLabel: 'AI Product Photography',
+    icon: Camera,
+    volumeLabel: 'YOUR PRODUCT VOLUME',
+    sliderLabel: 'Product images per project',
+    min: 5,
+    max: 20,
+    step: 5,
+    defaultVal: 10,
+    ticks: [5, 10, 20],
+    unitSingular: 'image',
+    baseUnitPrice: 60,
+    toggle1Label: 'Studio & lifestyle scene variations',
+    toggle2Label: 'Multi-format e-commerce & ad crops',
+    scopeNote:
+      'Turn a single clear product photo into realistic studio and lifestyle scenes with label & packaging quality checks.',
+    tiers: [
+      {
+        name: 'Product Starter',
+        price: 299,
+        unit: '/project',
+        units: 5,
+        perUnitText: '$59.80 per image · 1 product',
+        desc: 'Ideal for testing fresh studio and lifestyle scenes for a hero SKU.',
+        features: [
+          '5 AI product images (1 product)',
+          'Curated studio & lifestyle scenes',
+          'Label & packaging preservation',
+          'High-res e-commerce exports',
+          '2 revision rounds included',
+        ],
+      },
+      {
+        name: 'Product Growth',
+        price: 499,
+        unit: '/project',
+        units: 10,
+        perUnitText: '$49.90 per image · 17% saved vs starter',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: '10 studio & lifestyle visuals across up to 2 products.',
+        features: [
+          '10 AI product images (up to 2 products)',
+          'Mixed studio & lifestyle environments',
+          'Exact label & packaging quality check',
+          'E-commerce + paid social ad crops',
+          'Cohesive lighting & color grading',
+          '2 revision rounds included',
+        ],
+      },
+      {
+        name: 'Brand Campaign',
+        price: 899,
+        unit: '/project',
+        units: 20,
+        perUnitText: '$44.95 per image · 25% saved vs starter',
+        desc: 'Full campaign visual suite for up to 4 products.',
+        features: [
+          '20 AI product images (up to 4 products)',
+          'Custom campaign art direction',
+          'Studio, editorial & lifestyle scenes',
+          'Multi-aspect ratio ad exports',
+          'Priority production turnaround',
+          'Dedicated brand consistency review',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'logo-brand-identity',
+    tabLabel: 'Logo & Brand Identity',
+    icon: Palette,
+    volumeLabel: 'YOUR BRAND SCOPE',
+    sliderLabel: 'Identity depth level',
+    min: 1,
+    max: 3,
+    step: 1,
+    defaultVal: 2,
+    ticks: [1, 2, 3],
+    unitSingular: 'tier',
+    baseUnitPrice: 1299,
+    toggle1Label: 'Include social media templates',
+    toggle2Label: 'Include real-world branded mockups',
+    scopeNote:
+      'Complete, tailored identity systems built through a dedicated creative brief—vector master files included.',
+    tiers: [
+      {
+        name: 'Logo Essentials',
+        price: 399,
+        unit: '/project',
+        units: 1,
+        perUnitText: 'One-time logo development',
+        desc: 'Clean, modern logo creation or redesign with vector deliverables.',
+        features: [
+          'Brand discovery questionnaire',
+          '2 initial logo directions',
+          '1 selected logo refined',
+          'Primary & secondary versions',
+          '2 revision rounds',
+          'Final PNG, PDF & vector SVG files',
+        ],
+      },
+      {
+        name: 'Brand Identity Essentials',
+        price: 1299,
+        unit: '/project',
+        units: 2,
+        perUnitText: 'Core visual identity system',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: 'Logo system, color palette, typography, guidelines, and mockups.',
+        features: [
+          'Everything in Logo Essentials',
+          'Brand color & contrast system',
+          'Typography pairing & hierarchy',
+          'Supporting visual elements',
+          'Basic brand guidelines PDF',
+          '3 branded real-world mockups',
+        ],
+      },
+      {
+        name: 'Complete Brand Identity',
+        price: 2499,
+        unit: '/project',
+        units: 3,
+        perUnitText: 'Extended brand system & kit',
+        desc: 'Full brand direction, guidelines, social templates, and 5 mockups.',
+        features: [
+          'Brand discovery & creative direction',
+          'Complete logo & monogram system',
+          'Extended brand guidelines',
+          'Supporting patterns & visual assets',
+          '6 custom social media templates',
+          '5 branded mockups · up to 3 revisions',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-ugc-video-ads',
+    tabLabel: 'AI UGC Video Ads',
+    icon: Video,
+    volumeLabel: 'YOUR AD VOLUME',
+    sliderLabel: 'AI video ads per batch',
+    min: 3,
+    max: 12,
+    step: 3,
+    defaultVal: 6,
+    ticks: [3, 6, 12],
+    unitSingular: 'video',
+    baseUnitPrice: 166,
+    toggle1Label: 'Multiple opening hook variations',
+    toggle2Label: 'Platform-ready 9:16 + captions',
+    scopeNote:
+      'Finished AI presenter-led video ads up to 30 seconds each, with scripting, captions, and 2 revision rounds per batch.',
+    tiers: [
+      {
+        name: 'Launch',
+        price: 499,
+        unit: '/3 videos',
+        units: 3,
+        perUnitText: '$166.33 per video ad · One-time',
+        desc: 'Test fresh AI presenter hooks and product storytelling.',
+        features: [
+          '3 AI UGC-style video ads (up to 30s)',
+          'Hook & script development',
+          'AI presenter & product visuals',
+          'Animated on-screen captions',
+          '2 revision rounds per batch',
+        ],
+      },
+      {
+        name: 'Growth',
+        price: 899,
+        unit: '/6 videos',
+        units: 6,
+        perUnitText: '$149.83 per video ad · 10% saved',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: '6 AI video ads with hook variations built for paid social testing.',
+        features: [
+          '6 AI UGC-style video ads (up to 30s)',
+          'Multiple hooks tested per concept',
+          'Product callouts & pacing edits',
+          'Platform-ready 9:16 exports',
+          'Captions & sound balancing',
+          '2 revision rounds per batch',
+        ],
+      },
+      {
+        name: 'Scale',
+        price: 1699,
+        unit: '/12 videos',
+        units: 12,
+        perUnitText: '$141.58 per video ad · 15% saved',
+        desc: '12 AI video ads for brands scaling creative testing across channels.',
+        features: [
+          '12 AI UGC-style video ads (up to 30s)',
+          'Full creative hook matrix',
+          'Multi-angle product storytelling',
+          'Priority production turnaround',
+          'Meta, TikTok & Shorts ready exports',
+          '2 revision rounds per batch',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-content-creation',
+    tabLabel: 'AI Content Creation',
+    icon: Sparkles,
+    volumeLabel: 'YOUR VISUAL OUTPUT',
+    sliderLabel: 'Branded visuals per month',
+    min: 8,
+    max: 22,
+    step: 2,
+    defaultVal: 14,
+    ticks: [8, 14, 22],
+    unitSingular: 'visual',
+    baseUnitPrice: 50,
+    toggle1Label: 'Carousel & promotional graphics',
+    toggle2Label: 'Brand palette & typography lock',
+    scopeNote:
+      'Unique static branded visuals with human art direction and retouching. Social posting and video production are separate.',
+    tiers: [
+      {
+        name: 'Essential',
+        price: 399,
+        unit: '/month',
+        units: 8,
+        perUnitText: '$49.88 per branded visual',
+        desc: 'Steady monthly stream of art-directed brand visuals.',
+        features: [
+          '8 unique branded visuals / month',
+          'AI-assisted creative direction',
+          'Professional design refinement',
+          'Brand color & style alignment',
+          'Social-ready high-res exports',
+        ],
+      },
+      {
+        name: 'Growth',
+        price: 599,
+        unit: '/month',
+        units: 14,
+        perUnitText: '$42.79 per visual · 14% saved',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: '14 branded visuals a month for active social and campaign calendars.',
+        features: [
+          '14 unique branded visuals / month',
+          'Promotional & campaign graphics',
+          'Carousel & feed-ready layouts',
+          'Human art direction & retouching',
+          'Consistent brand adaptation',
+          'Organized monthly delivery',
+        ],
+      },
+      {
+        name: 'Premium',
+        price: 899,
+        unit: '/month',
+        units: 22,
+        perUnitText: '$40.86 per visual · 18% saved',
+        desc: '22 branded visuals a month for multi-campaign marketing teams.',
+        features: [
+          '22 unique branded visuals / month',
+          'Multi-campaign visual variations',
+          'Editorial & promotional creatives',
+          'Priority creative turnaround',
+          'Dedicated art-direction review',
+          'All source & export formats',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'social-media-management',
+    tabLabel: 'Social Management',
+    icon: Share2,
+    volumeLabel: 'YOUR CHANNEL SCALE',
+    sliderLabel: 'Total monthly assets',
+    min: 10,
+    max: 24,
+    step: 2,
+    defaultVal: 16,
+    ticks: [10, 16, 24],
+    unitSingular: 'asset',
+    baseUnitPrice: 80,
+    toggle1Label: 'Monthly strategy & calendar planning',
+    toggle2Label: 'Community support & monthly report',
+    scopeNote:
+      'All quantities refer to unique deliverables, not cross-posting counts. Short-form editing assumes client-provided footage.',
+    tiers: [
+      {
+        name: 'Essential',
+        price: 799,
+        unit: '/month',
+        units: 10,
+        perUnitText: '8 static posts + 2 video edits · 1 platform',
+        desc: 'For businesses building a consistent, professional social presence.',
+        features: [
+          '8 custom static social posts',
+          '2 short-form video edits',
+          '1 social platform managed',
+          'Monthly content calendar',
+          'Captions, scheduling & report',
+          '1 revision round per asset',
+        ],
+      },
+      {
+        name: 'Growth',
+        price: 1499,
+        unit: '/month',
+        units: 16,
+        perUnitText: '12 static posts + 4 video edits · 2 platforms',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: 'For brands ready for stronger, multi-platform content output.',
+        features: [
+          '12 custom static social posts',
+          '4 short-form video edits',
+          'Up to 2 social platforms',
+          'Monthly content strategy & calendar',
+          '1 monthly strategy call',
+          '2 revision rounds per asset',
+        ],
+      },
+      {
+        name: 'Scale',
+        price: 2499,
+        unit: '/month',
+        units: 24,
+        perUnitText: '16 static posts + 8 video edits · 3 platforms',
+        desc: 'For established brands needing high output and community support.',
+        features: [
+          '16 custom static social posts',
+          '8 short-form video edits',
+          'Up to 3 social platforms',
+          'Up to 5 hrs community support / mo',
+          '2 strategy & review calls / mo',
+          'Priority production planning',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'short-form-video-editing',
+    tabLabel: 'Short-Form Editing',
+    icon: Scissors,
+    volumeLabel: 'YOUR EDIT VOLUME',
+    sliderLabel: 'Edited shorts per month',
+    min: 1,
+    max: 16,
+    step: 1,
+    defaultVal: 8,
+    ticks: [1, 8, 16],
+    unitSingular: 'video',
+    baseUnitPrice: 75,
+    toggle1Label: 'Animated captions & hook titles',
+    toggle2Label: 'Motion graphics & sound design',
+    scopeNote:
+      'Editing of client-supplied footage up to 60 seconds per finished video, including 2 revision rounds per video.',
+    tiers: [
+      {
+        name: 'Single Video',
+        price: 75,
+        unit: '/video',
+        units: 1,
+        perUnitText: '$75 per edited short · One-time',
+        desc: 'Order a single crisp vertical edit from your raw footage.',
+        features: [
+          '1 edited short (up to 60s)',
+          '9:16 Reels, TikTok & Shorts format',
+          'Animated captions & transitions',
+          'Basic motion graphics & audio mix',
+          '2 revision rounds included',
+        ],
+      },
+      {
+        name: 'Creator Pack',
+        price: 499,
+        unit: '/month',
+        units: 8,
+        perUnitText: '$62.38 per video · 17% saved vs single',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: '8 edited shorts a month for consistent vertical reach.',
+        features: [
+          '8 edited shorts / month (up to 60s)',
+          'Dynamic cuts & hook pacing',
+          'Brand-matched animated captions',
+          'Sound design & SFX balancing',
+          '2 revision rounds per video',
+        ],
+      },
+      {
+        name: 'Growth Pack',
+        price: 899,
+        unit: '/month',
+        units: 16,
+        perUnitText: '$56.19 per video · 25% saved vs single',
+        desc: '16 edited shorts a month for high-frequency creators and brands.',
+        features: [
+          '16 edited shorts / month (up to 60s)',
+          'High-retention editing & transitions',
+          'Custom motion graphics & titles',
+          'Audio cleanup & music mixing',
+          'Priority turnaround & 2 revisions',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'social-media-marketing-strategy',
+    tabLabel: 'Marketing Strategy',
+    icon: Target,
+    volumeLabel: 'YOUR STRATEGY SCOPE',
+    sliderLabel: 'Strategy engagement depth',
+    min: 1,
+    max: 3,
+    step: 1,
+    defaultVal: 1,
+    ticks: [1, 2, 3],
+    unitSingular: 'plan',
+    baseUnitPrice: 499,
+    toggle1Label: 'Competitor & audience research',
+    toggle2Label: 'Creative testing recommendations',
+    scopeNote:
+      'Focused on creative strategy and content direction. Paid media buying and ad spend are not included.',
+    tiers: [
+      {
+        name: '30-Day Growth Blueprint',
+        price: 499,
+        unit: '/project',
+        units: 1,
+        perUnitText: 'Audit + 30-day roadmap',
+        badge: 'MOST POPULAR',
+        fitBadge: 'BEST FIT',
+        highlighted: true,
+        desc: 'Clear channel audit, competitor research, and 30-day action plan.',
+        features: [
+          'Review of up to 2 social platforms',
+          'Research into up to 3 competitors',
+          'Audience & content opportunities',
+          'Content pillars & 30-day roadmap',
+          '1 strategy consultation call',
+        ],
+      },
+      {
+        name: '90-Day Creative Roadmap',
+        price: 899,
+        unit: '/project',
+        units: 2,
+        perUnitText: 'Extended strategy + campaign plan',
+        desc: '90-day content planning, campaign concepts, and testing matrix.',
+        features: [
+          'Everything in 30-Day Blueprint',
+          '90-day multi-month content plan',
+          'Campaign directions & concepts',
+          'Structured creative-testing plan',
+          'Strategy walkthrough & handoff',
+        ],
+      },
+      {
+        name: 'Ongoing Strategy Advisory',
+        price: 699,
+        unit: '/month',
+        units: 3,
+        perUnitText: 'Monthly optimization & advisory',
+        desc: 'Continuous creative direction with 2 monthly strategy calls.',
+        features: [
+          '2 monthly strategy calls',
+          'Ongoing content recommendations',
+          'Monthly performance review',
+          'Creative testing iteration',
+          'Direct async advisory support',
+        ],
+      },
+    ],
+  },
+];
 
 export default function PricingPage() {
   const navigate = useNavigate();
+  const [activeServiceId, setActiveServiceId] = useState(PRICING_SERVICES[0].id);
 
-  // Custom Calculator State: map of categoryId -> { enabled, tierId, qty }
-  const [selections, setSelections] = useState({
-    'ai-ugc-video-ads': { enabled: true, tierId: 'launch', qty: 1 },
-    'ai-content-creation': { enabled: false, tierId: 'essential', qty: 1 },
-    'social-media-management': { enabled: false, tierId: 'essential', qty: 1 },
-    'short-form-video-editing': { enabled: false, tierId: 'creator', qty: 1 },
-    'social-media-marketing-strategy': { enabled: false, tierId: 'blueprint', qty: 1 },
-    'ai-product-photography': { enabled: false, tierId: 'starter', qty: 1 },
-    'logo-brand-identity': { enabled: false, tierId: 'logo', qty: 1 },
-  });
-  const [requestCustomQuote, setRequestCustomQuote] = useState(false);
-  const [customNotes, setCustomNotes] = useState('');
-  const [openFaqIndex, setOpenFaqIndex] = useState(null);
+  const activeService = useMemo(
+    () => PRICING_SERVICES.find((s) => s.id === activeServiceId) || PRICING_SERVICES[0],
+    [activeServiceId]
+  );
 
-  const toggleCategory = (catId) => {
-    setSelections((prev) => ({
-      ...prev,
-      [catId]: { ...prev[catId], enabled: !prev[catId].enabled },
-    }));
+  const [sliderValue, setSliderValue] = useState(PRICING_SERVICES[0].defaultVal);
+  const [toggle1, setToggle1] = useState(true);
+  const [toggle2, setToggle2] = useState(false);
+
+  const handleSelectService = (svc) => {
+    setActiveServiceId(svc.id);
+    setSliderValue(svc.defaultVal);
   };
 
-  const setCategoryTier = (catId, tierId) => {
-    setSelections((prev) => ({
-      ...prev,
-      [catId]: { ...prev[catId], enabled: true, tierId },
-    }));
-  };
+  // Pick the recommended tier based on sliderValue
+  const recommendedTier = useMemo(() => {
+    const tiers = activeService.tiers;
+    if (sliderValue <= tiers[0].units) return tiers[0];
+    if (sliderValue <= tiers[1].units) return tiers[1];
+    return tiers[2];
+  }, [activeService, sliderValue]);
 
-  const adjustQty = (catId, delta) => {
-    setSelections((prev) => {
-      const nextQty = Math.max(1, Math.min(10, (prev[catId]?.qty || 1) + delta));
-      return {
-        ...prev,
-        [catId]: { ...prev[catId], qty: nextQty },
-      };
-    });
-  };
+  const effectivePerUnit = (recommendedTier.price / recommendedTier.units).toFixed(
+    recommendedTier.price % recommendedTier.units === 0 ? 0 : 2
+  );
+  const baseTotal = activeService.baseUnitPrice * recommendedTier.units;
+  const savedPct =
+    baseTotal > recommendedTier.price
+      ? Math.round(((baseTotal - recommendedTier.price) / baseTotal) * 100)
+      : 0;
 
-  // Detect potential deliverable overlap when Social Media Management is combined
-  // with AI Content Creation or Short-Form Video Editing
-  const hasDeliverableOverlap =
-    selections['social-media-management']?.enabled &&
-    (selections['ai-content-creation']?.enabled ||
-      selections['short-form-video-editing']?.enabled);
+  const sliderPercent =
+    ((sliderValue - activeService.min) /
+      Math.max(1, activeService.max - activeService.min)) *
+    100;
 
-  const resolveOverlap = () => {
-    setSelections((prev) => ({
-      ...prev,
-      'ai-content-creation': { ...prev['ai-content-creation'], enabled: false },
-      'short-form-video-editing': { ...prev['short-form-video-editing'], enabled: false },
-    }));
-  };
-
-  // Compute separate One-Time Project Total vs Recurring Monthly Total
-  const summary = useMemo(() => {
-    const lineItems = [];
-    let oneTimeTotal = 0;
-    let monthlyTotal = 0;
-
-    CALCULATOR_CATEGORIES.forEach((cat) => {
-      const sel = selections[cat.id];
-      if (!sel?.enabled) return;
-      const tier = cat.tiers.find((t) => t.id === sel.tierId) || cat.tiers[0];
-      const qty = sel.qty || 1;
-      const subtotal = tier.price * qty;
-
-      if (tier.billing === 'monthly') {
-        monthlyTotal += subtotal;
-      } else {
-        oneTimeTotal += subtotal;
-      }
-
-      lineItems.push({
-        id: cat.id,
-        code: cat.code,
-        categoryName: cat.name,
-        tierName: tier.name,
-        billing: tier.billing,
-        qty,
-        unitPrice: tier.price,
-        subtotal,
-      });
-    });
-
-    return { lineItems, oneTimeTotal, monthlyTotal };
-  }, [selections]);
-
-  const sendQuoteToInquiry = (customServiceName, customBudgetLabel, customNotesText) => {
+  const handleBookOrSelect = (tier) => {
     const params = new URLSearchParams();
-    params.set('service', customServiceName);
-    params.set('budget', customBudgetLabel);
-    if (customNotesText) {
-      params.set('notes', customNotesText);
-    }
+    params.set('service', activeService.tabLabel);
+    params.set('budget', `$${tier.price.toLocaleString()}${tier.unit} (${tier.name})`);
+    params.set(
+      'notes',
+      `Selected ${activeService.tabLabel} — ${tier.name} ($${tier.price.toLocaleString()}${tier.unit}).\nOptions: ${
+        toggle1 ? activeService.toggle1Label : 'Standard scope'
+      }${toggle2 ? `, ${activeService.toggle2Label}` : ''}.`
+    );
     navigate(`/contact?${params.toString()}`);
   };
 
-  const handleGetCustomQuote = () => {
-    const itemsText = summary.lineItems
-      .map(
-        (item) =>
-          `- [${item.code}] ${item.categoryName}: ${item.tierName} x${item.qty} ($${item.subtotal.toLocaleString()}${
-            item.billing === 'monthly' ? '/mo' : ' one-time'
-          })`
-      )
-      .join('\n');
-
-    const totalsText = [
-      summary.oneTimeTotal > 0 ? `One-Time Total: $${summary.oneTimeTotal.toLocaleString()} USD` : null,
-      summary.monthlyTotal > 0 ? `Monthly Total: $${summary.monthlyTotal.toLocaleString()}/mo USD` : null,
-    ]
-      .filter(Boolean)
-      .join(' | ');
-
-    const fullNotes = [
-      'Custom Plan Estimate:',
-      itemsText || '- Custom multi-service inquiry',
-      totalsText ? `\nEstimated Totals: ${totalsText}` : '',
-      requestCustomQuote ? '\n[Custom Quotation Requested for Advanced Scope]' : '',
-      customNotes.trim() ? `\nProject Notes: ${customNotes.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const primaryService =
-      summary.lineItems[0]?.categoryName || 'Custom Creative Plan';
-    const budgetLabel = totalsText || 'Custom Quote';
-
-    sendQuoteToInquiry(primaryService, budgetLabel, fullNotes);
-  };
-
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <div className="pt-24 bg-[#070709] min-h-screen text-gray-100">
-      {/* PAGE HERO */}
-      <section className="py-14 lg:py-20 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C69440]/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-xs font-semibold mb-5">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Transparent USD Pricing · AI-Powered Creative &amp; Marketing</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-            Build Your Plan. <span className="gradient-text">See Your Price.</span>
+    <div className="pt-28 pb-24 bg-[#070709] min-h-screen text-gray-100 relative overflow-hidden">
+      {/* Subtle Golden Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(198, 148, 64, 0.14) 0%, rgba(7, 7, 9, 0) 70%)',
+        }}
+      />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* MAIN HEADING */}
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C69440] font-bold">
+            Transparent USD Pricing
+          </span>
+          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
+            Clear Pricing. <span className="text-[#C69440]">Built to Scale.</span>
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Select your services, adjust your creative needs, and explore an estimated package built around your brand.
+          <p className="mt-4 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
+            Choose a service below, dial in your creative volume, and see the exact plan built for your brand.
           </p>
         </div>
-      </section>
 
-      {/* ================================================================= */}
-      {/* 1. CUSTOM PRICING CALCULATOR                                      */}
-      {/* ================================================================= */}
-      <section id="custom-calculator" className="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Service Selectors (7 Cols) */}
-          <div className="lg:col-span-7 space-y-4">
-            {CALCULATOR_CATEGORIES.map((cat) => {
-              const sel = selections[cat.id];
-              const isSelected = Boolean(sel?.enabled);
-              const activeTier =
-                cat.tiers.find((t) => t.id === sel?.tierId) || cat.tiers[0];
-
+        {/* 1. SERVICE TABS (PILL SWITCHER LIKE REFERENCE IMAGE 1) */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-3xl sm:rounded-full bg-[#111116] border border-white/[0.08] shadow-xl">
+            {PRICING_SERVICES.map((svc) => {
+              const Icon = svc.icon;
+              const isActive = svc.id === activeService.id;
               return (
-                <div
-                  key={cat.id}
-                  className={`rounded-2xl border transition-all duration-200 p-5 ${
-                    isSelected
-                      ? 'bg-[#131218] border-gold-500/55 shadow-glow-gold'
-                      : 'bg-[#111116] border-white/[0.08] hover:border-white/20'
+                <button
+                  key={svc.id}
+                  type="button"
+                  onClick={() => handleSelectService(svc)}
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                    isActive
+                      ? 'bg-[#C69440] text-black shadow-[0_0_20px_rgba(198,148,64,0.35)]'
+                      : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <button
-                      type="button"
-                      onClick={() => toggleCategory(cat.id)}
-                      className="flex items-start gap-3 text-left flex-1"
-                    >
-                      <span
-                        className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                          isSelected
-                            ? 'bg-[#C69440] border-gold-400 text-black'
-                            : 'border-white/25 bg-black/40'
-                        }`}
-                      >
-                        {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                      </span>
-                      <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-gold-400 block">
-                          {cat.categoryGroup}
-                        </span>
-                        <span className="text-base font-display font-bold text-white">
-                          {cat.name}
-                        </span>
-                      </div>
-                    </button>
-
-                    <div className="text-right shrink-0">
-                      <span className="text-sm font-mono font-extrabold text-[#FFF1D2]">
-                        ${(activeTier.price * (sel?.qty || 1)).toLocaleString()}
-                      </span>
-                      <span className="block text-[10px] font-mono text-gray-400">
-                        {activeTier.billing === 'monthly' ? 'per month' : 'one-time'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Tier & Quantity Controls */}
-                  {isSelected && (
-                    <div className="mt-4 pt-4 border-t border-white/[0.08] space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {cat.tiers.map((tier) => {
-                          const active = tier.id === activeTier.id;
-                          return (
-                            <button
-                              key={tier.id}
-                              type="button"
-                              onClick={() => setCategoryTier(cat.id, tier.id)}
-                              className={`text-left px-3 py-2 rounded-xl border text-xs transition-all ${
-                                active
-                                  ? 'bg-gold-500/15 border-gold-400 text-white'
-                                  : 'bg-[#0b0b0f] border-white/[0.08] text-gray-300 hover:border-white/20'
-                              }`}
-                            >
-                              <div className="font-bold text-[#FFF1D2] font-mono">
-                                ${tier.price.toLocaleString()}
-                                {tier.billing === 'monthly' ? '/mo' : ''}
-                              </div>
-                              <div className="text-[11px] text-gray-300 mt-0.5 leading-snug">
-                                {tier.name}
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Quantity stepper for one-time / video / batch items */}
-                      <div className="flex items-center justify-between text-xs text-gray-300 pt-1">
-                        <span>
-                          Quantity ({activeTier.unitLabel}
-                          {sel.qty > 1 ? 's' : ''})
-                        </span>
-                        <div className="inline-flex items-center gap-2 bg-[#0b0b0f] border border-white/10 rounded-full px-2 py-1">
-                          <button
-                            type="button"
-                            onClick={() => adjustQty(cat.id, -1)}
-                            aria-label={`Decrease ${cat.name} quantity`}
-                            className="w-6 h-6 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-300"
-                          >
-                            <Minus className="w-3 h-3" />
-                          </button>
-                          <span className="font-mono font-bold text-white w-5 text-center">
-                            {sel.qty}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => adjustQty(cat.id, 1)}
-                            aria-label={`Increase ${cat.name} quantity`}
-                            className="w-6 h-6 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-300"
-                          >
-                            <Plus className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-[#C69440]'}`} />
+                  <span>{svc.tabLabel}</span>
+                </button>
               );
             })}
+          </div>
+        </div>
 
-            {/* Custom Quotation Request Toggle */}
-            <div className="rounded-2xl bg-[#111116] border border-white/[0.08] p-5">
-              <label className="flex items-start gap-3 cursor-pointer">
+        {/* 2. INTERACTIVE VOLUME SLIDER + WE RECOMMEND CARD (REFERENCE IMAGE 2) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
+          {/* Left Panel: Slider & Toggles */}
+          <div className="lg:col-span-6 rounded-3xl bg-[#0e0e13] border border-white/[0.08] p-7 sm:p-9 flex flex-col justify-between shadow-2xl">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C69440] font-bold">
+                {activeService.volumeLabel}
+              </span>
+
+              <div className="mt-5 flex items-baseline justify-between gap-4">
+                <span className="text-sm sm:text-base font-bold text-white">
+                  {activeService.sliderLabel}
+                </span>
+                <span className="text-3xl sm:text-4xl font-display font-extrabold text-[#C69440]">
+                  {sliderValue}
+                </span>
+              </div>
+
+              {/* Range Slider */}
+              <div className="mt-4">
                 <input
-                  type="checkbox"
-                  checked={requestCustomQuote}
-                  onChange={(e) => setRequestCustomQuote(e.target.checked)}
-                  className="mt-1 rounded border-white/30 bg-black text-gold-400 focus:ring-gold-400"
+                  type="range"
+                  min={activeService.min}
+                  max={activeService.max}
+                  step={activeService.step}
+                  value={sliderValue}
+                  onChange={(e) => setSliderValue(Number(e.target.value))}
+                  aria-label={activeService.sliderLabel}
+                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#C69440]"
+                  style={{
+                    background: `linear-gradient(to right, #C69440 ${sliderPercent}%, rgba(255,255,255,0.12) ${sliderPercent}%)`,
+                  }}
                 />
-                <div className="flex-1">
-                  <div className="text-sm font-bold text-white">
-                    Request Custom Quotation for Advanced Scope
-                  </div>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    Need multi-language AI video ads, extended lengths, custom VFX, or enterprise volume? Add your brief below.
-                  </p>
+                <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-gray-500">
+                  {activeService.ticks.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
                 </div>
-              </label>
+              </div>
 
-              {requestCustomQuote && (
-                <textarea
-                  rows={3}
-                  value={customNotes}
-                  onChange={(e) => setCustomNotes(e.target.value)}
-                  placeholder="Describe your target deliverables, languages, timelines, or custom requirements..."
-                  className="mt-3 w-full rounded-xl bg-[#070709] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-400"
-                />
-              )}
+              {/* Two Clean Toggle Switches */}
+              <div className="mt-7 pt-6 border-t border-white/[0.08] space-y-4">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-xs sm:text-sm font-medium text-gray-200">
+                    {activeService.toggle1Label}
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={toggle1}
+                    onClick={() => setToggle1((v) => !v)}
+                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
+                      toggle1 ? 'bg-[#C69440]' : 'bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                        toggle1 ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 pt-4 border-t border-white/[0.06]">
+                  <span className="text-xs sm:text-sm font-medium text-gray-200">
+                    {activeService.toggle2Label}
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={toggle2}
+                    onClick={() => setToggle2((v) => !v)}
+                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
+                      toggle2 ? 'bg-[#C69440]' : 'bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                        toggle2 ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
             </div>
+
+            <p className="mt-6 pt-4 border-t border-white/[0.06] text-xs text-gray-400 leading-relaxed">
+              {activeService.scopeNote}
+            </p>
           </div>
 
-          {/* Right: Live Summary Panel (5 Cols) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 rounded-3xl bg-[#111116] border border-gold-500/35 p-6 sm:p-8 shadow-2xl space-y-6">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <div className="flex items-center gap-2 text-gold-400 text-xs font-mono uppercase tracking-wider font-bold">
-                <Sliders className="w-4 h-4" />
-                <span>Estimated Package Summary</span>
-              </div>
-              <span className="text-[11px] font-mono text-gray-400">USD</span>
-            </div>
+          {/* Right Panel: WE RECOMMEND */}
+          <div className="lg:col-span-6 rounded-3xl bg-[#111116] border border-[#C69440]/35 p-7 sm:p-9 flex flex-col justify-between shadow-2xl">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C69440] font-bold">
+                WE RECOMMEND
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-display font-extrabold text-white">
+                {recommendedTier.name}
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {recommendedTier.desc}
+              </p>
 
-            {/* Duplicate Deliverable Guard */}
-            {hasDeliverableOverlap && (
-              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-xs text-amber-200 space-y-2">
-                <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Deliverable Overlap Notice:</strong> Social Media Management already includes static posts and video edits. Remove standalone AI Content / Video Editing if you don&apos;t want extra unique assets on top.
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={resolveOverlap}
-                  className="text-[11px] font-bold text-amber-300 hover:underline"
-                >
-                  Remove overlapping standalone items
-                </button>
-              </div>
-            )}
-
-            {/* Selected Line Items */}
-            {summary.lineItems.length === 0 ? (
-              <div className="py-6 text-center text-xs text-gray-400 border border-dashed border-white/10 rounded-xl">
-                Select one or more services on the left to build your estimate.
-              </div>
-            ) : (
-              <ul className="space-y-3 max-h-64 overflow-y-auto pr-1">
-                {summary.lineItems.map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex items-start justify-between gap-3 text-xs pb-2.5 border-b border-white/[0.06]"
-                  >
-                    <div>
-                      <div className="font-semibold text-white">
-                        {item.categoryName}
-                      </div>
-                      <div className="text-[11px] text-gray-400">
-                        {item.tierName} {item.qty > 1 ? `× ${item.qty}` : ''}
-                      </div>
-                    </div>
-                    <div className="text-right font-mono font-bold text-[#F5D791] shrink-0">
-                      ${item.subtotal.toLocaleString()}
-                      <span className="block text-[10px] font-normal text-gray-400">
-                        {item.billing === 'monthly' ? '/month' : 'one-time'}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {/* Separate One-Time vs Monthly Totals */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <div className="p-4 rounded-2xl bg-[#070709] border border-white/[0.08]">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 block">
-                  One-Time Project Total
+              <div className="mt-6 flex items-baseline gap-1.5">
+                <span className="text-5xl sm:text-6xl font-display font-extrabold text-white tracking-tight">
+                  ${recommendedTier.price.toLocaleString()}
                 </span>
-                <div className="mt-1 text-2xl font-display font-extrabold text-white">
-                  ${summary.oneTimeTotal.toLocaleString()}
-                </div>
-                <span className="text-[10px] text-gray-400">USD one-time</span>
+                <span className="text-sm sm:text-base text-gray-400 font-medium">
+                  {recommendedTier.unit}
+                </span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#070709] border border-gold-500/30">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gold-400 block">
-                  Recurring Monthly Total
-                </span>
-                <div className="mt-1 text-2xl font-display font-extrabold text-[#FFF1D2]">
-                  ${summary.monthlyTotal.toLocaleString()}
-                  <span className="text-xs font-normal text-gray-400">/mo</span>
+              {/* 2 Stat Cards */}
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <div className="p-4 rounded-2xl bg-[#070709] border border-white/[0.08]">
+                  <div className="text-xl sm:text-2xl font-display font-extrabold text-white">
+                    ${effectivePerUnit}
+                  </div>
+                  <div className="text-[11px] text-gray-400 mt-1">
+                    Effective cost per {activeService.unitSingular}
+                  </div>
                 </div>
-                <span className="text-[10px] text-gray-400">USD monthly</span>
+
+                <div className="p-4 rounded-2xl bg-[#070709] border border-white/[0.08]">
+                  <div className="text-xl sm:text-2xl font-display font-extrabold text-[#C69440]">
+                    {savedPct > 0 ? `${savedPct}%` : 'Standard'}
+                  </div>
+                  <div className="text-[11px] text-gray-400 mt-1">
+                    {savedPct > 0 ? 'Saved vs base rate' : 'Transparent flat rate'}
+                  </div>
+                </div>
               </div>
             </div>
 
             <button
               type="button"
-              onClick={handleGetCustomQuote}
-              className="w-full py-3.5 px-6 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs sm:text-sm font-extrabold shadow-glow-gold hover:scale-[1.01] transition-all inline-flex items-center justify-center gap-2"
+              onClick={() => handleBookOrSelect(recommendedTier)}
+              className="mt-7 w-full py-3.5 px-6 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs sm:text-sm font-extrabold shadow-[0_0_24px_rgba(198,148,64,0.3)] transition-all inline-flex items-center justify-center gap-2"
             >
-              <span>Get My Custom Quote</span>
+              <span>Book My 15 Minute Call</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-
-            <div className="flex items-start gap-2 text-[11px] text-gray-400 leading-relaxed">
-              <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-              <span>
-                Final scope and pricing are confirmed after reviewing your project brief.
-              </span>
-            </div>
           </div>
         </div>
-      </section>
 
-      {/* ================================================================= */}
-      {/* 2. INDIVIDUAL SERVICE PRICING                                     */}
-      {/* ================================================================= */}
-      <section className="py-20 bg-[#09090d] border-y border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-mono uppercase tracking-widest text-gold-400">
-              Individual Service Pricing
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight">
-              Clear Pricing. Exceptional Creative.
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-gray-300 leading-relaxed">
-              Explore individual services, choose the creative support you need, and get a clear understanding of what&apos;s included.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {INDIVIDUAL_PRICING.map((srv) => (
-              <div
-                key={srv.id}
-                id={srv.id}
-                className="rounded-3xl bg-[#111116] border border-white/[0.08] p-6 sm:p-8 shadow-xl"
-              >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
-                  <div>
-                    <span className="text-[11px] font-mono text-gold-400 uppercase tracking-wider">
-                      Service {srv.number} · {srv.billingLabel}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white mt-1">
-                      {srv.title}
-                    </h3>
-                  </div>
-
-                  {srv.scrollToId ? (
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection(srv.scrollToId)}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shrink-0"
-                    >
-                      <span>{srv.ctaLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        sendQuoteToInquiry(
-                          srv.title,
-                          `${srv.packages[0].priceLabel} (${srv.packages[0].name})`,
-                          `Interested in ${srv.title} — starting with ${srv.packages[0].name} (${srv.packages[0].priceLabel}).`
-                        )
-                      }
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shrink-0"
-                    >
-                      <span>{srv.ctaLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Responsive Package Comparison Cards (easy to compare on mobile & desktop) */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                  {srv.packages.map((pkg) => (
-                    <div
-                      key={pkg.name}
-                      className={`rounded-2xl p-5 border flex flex-col justify-between ${
-                        pkg.highlighted
-                          ? 'bg-[#17151c] border-gold-500/45'
-                          : 'bg-[#0b0b0f] border-white/[0.08]'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-sm font-display font-bold text-white">
-                            {pkg.name}
-                          </span>
-                          <span className="text-lg font-mono font-extrabold text-[#FFF1D2]">
-                            {pkg.priceLabel}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-xs text-gray-300">
-                          {pkg.deliverables}
-                        </p>
-
-                        {pkg.tierItems && (
-                          <ul className="mt-4 pt-3 border-t border-white/[0.08] space-y-1.5">
-                            {pkg.tierItems.map((ti) => (
-                              <li
-                                key={ti}
-                                className="flex items-start gap-2 text-[11px] text-gray-300"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5" />
-                                <span>{ti}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Strategy 30-day bullets if present */}
-                {srv.bullets && (
-                  <div className="mb-4 p-4 rounded-2xl bg-[#0b0b0f] border border-white/[0.06]">
-                    <div className="text-xs font-bold text-gold-400 mb-2">
-                      {srv.bulletsTitle}
-                    </div>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                      {srv.bullets.map((b) => (
-                        <li
-                          key={b}
-                          className="flex items-center gap-2 text-xs text-gray-300"
-                        >
-                          <Check className="w-3.5 h-3.5 text-gold-400 shrink-0" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-300 pt-2">
-                  <div>
-                    <span className="font-bold text-white">Includes: </span>
-                    {srv.includes}
-                  </div>
-                  <div>
-                    <span className="font-bold text-gold-300">Scope &amp; Notes: </span>
-                    {srv.scope}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* 3. MONTHLY GROWTH PACKAGES                                        */}
-      {/* ================================================================= */}
-      <section
-        id="monthly-growth-packages"
-        className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-xs font-mono uppercase tracking-widest text-gold-400">
-            Monthly Growth Packages
-          </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight">
-            Your Brand. Your Goals. Your Growth Plan.
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-gray-300 leading-relaxed">
-            Flexible monthly creative and social media packages designed to keep your brand consistent, professional, and ready for what&apos;s next.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-          {MONTHLY_GROWTH_PACKAGES.map((pkg) => (
+        {/* 3. 3-TIER COMPARISON CARDS (REFERENCE IMAGE 3) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {activeService.tiers.map((tier) => (
             <div
-              key={pkg.id}
-              className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between border relative ${
-                pkg.highlighted
-                  ? 'bg-[#16141b] border-gold-500/60 shadow-glow-gold'
-                  : 'bg-[#111116] border-white/[0.08]'
+              key={tier.name}
+              className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all ${
+                tier.highlighted
+                  ? 'bg-[#141319] border-[#C69440]/70 shadow-[0_0_32px_rgba(198,148,64,0.14)]'
+                  : 'bg-[#0e0e13] border-white/[0.08]'
               }`}
             >
               <div>
-                {pkg.badge && (
-                  <span className="inline-block mb-3 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-[10px] font-mono font-bold text-gold-300">
-                    {pkg.badge}
-                  </span>
-                )}
-                <h3 className="text-lg font-display font-extrabold text-white tracking-wide">
-                  {pkg.name}
-                </h3>
-                <div className="mt-3 flex items-baseline gap-1">
-                  <span className="text-4xl font-display font-extrabold text-[#FFF1D2]">
-                    {pkg.price}
-                  </span>
-                  <span className="text-sm text-gray-400">{pkg.period}</span>
+                <div className="flex items-center justify-between gap-2 min-h-[24px] mb-2">
+                  {tier.badge ? (
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#C69440]">
+                      {tier.badge}
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+                  {tier.fitBadge && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#C69440] text-black text-[10px] font-mono font-extrabold uppercase tracking-wider">
+                      {tier.fitBadge}
+                    </span>
+                  )}
                 </div>
-                <p className="mt-3 text-xs text-gray-300 leading-relaxed">
-                  {pkg.description}
+
+                <h3 className="text-xl font-display font-extrabold text-white">
+                  {tier.name}
+                </h3>
+
+                <div className="mt-4 flex items-baseline gap-1.5">
+                  <span className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
+                    ${tier.price.toLocaleString()}
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-400">
+                    {tier.unit}
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs font-medium text-[#C69440]">
+                  {tier.perUnitText}
                 </p>
 
-                <ul className="mt-6 pt-6 border-t border-white/[0.08] space-y-2.5">
-                  {pkg.features.map((feat) => (
+                <p className="mt-3 text-xs text-gray-300 leading-relaxed">
+                  {tier.desc}
+                </p>
+
+                <ul className="mt-6 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+                  {tier.features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-2.5 text-xs text-gray-200"
+                      className="py-3 flex items-start gap-2.5 text-xs text-gray-200"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                      <span className="w-4 h-4 rounded-full bg-[#C69440]/15 text-[#C69440] flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3 stroke-[2.5]" />
+                      </span>
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -638,122 +818,20 @@ export default function PricingPage() {
 
               <button
                 type="button"
-                onClick={() =>
-                  sendQuoteToInquiry(
-                    `Social Media Management — ${pkg.name}`,
-                    `${pkg.price}${pkg.period}`,
-                    `Selected Monthly Growth Package: ${pkg.name} (${pkg.price}${pkg.period}).`
-                  )
-                }
-                className={`mt-8 w-full py-3.5 px-6 rounded-full text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2 ${
-                  pkg.highlighted
-                    ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black shadow-glow-gold'
-                    : 'bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white'
+                onClick={() => handleBookOrSelect(tier)}
+                className={`mt-7 w-full py-3 px-5 rounded-full text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2 ${
+                  tier.highlighted
+                    ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black shadow-[0_0_20px_rgba(198,148,64,0.3)]'
+                    : 'bg-[#070709] hover:bg-[#191510] text-white hover:text-[#F5D791] border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_20px_rgba(198,148,64,0.3)]'
                 }`}
               >
-                <span>{pkg.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Choose {tier.name}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           ))}
         </div>
-
-        {/* Package Notes */}
-        <div className="mt-8 p-5 rounded-2xl bg-[#111116] border border-white/[0.08] text-xs text-gray-400 space-y-2">
-          <div className="font-bold text-gray-200">Package Notes:</div>
-          {PACKAGE_NOTES.map((note) => (
-            <p key={note} className="leading-relaxed">
-              {note}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* 4. PRICING FAQ                                                    */}
-      {/* ================================================================= */}
-      <section className="py-20 bg-[#09090d] border-y border-white/[0.08]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-gold-400 mb-2">
-              <HelpCircle className="w-4 h-4" />
-              <span>Pricing FAQ</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
-              Common Questions
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {PRICING_FAQS.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl bg-[#111116] border border-white/[0.08] overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left"
-                  >
-                    <span className="text-sm font-bold text-white">{faq.q}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-gold-400 shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-gray-400 shrink-0" />
-                    )}
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-white/[0.06] pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* 5. FINAL CONVERSION CTA                                           */}
-      {/* ================================================================= */}
-      <section className="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#111116] border border-gold-500/35 p-8 sm:p-14 text-center relative overflow-hidden shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#C69440]/10 via-transparent to-[#F5D791]/5 pointer-events-none" />
-          <div className="relative z-10">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
-              Your Next Big Creative Starts Here.
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto italic">
-              &ldquo;Have a product to showcase, a brand to build, or content to create? Let&apos;s turn your ideas into something worth noticing.&rdquo;
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => scrollToSection('booking-calendar')}
-                className="px-7 py-3.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs sm:text-sm font-extrabold shadow-glow-gold inline-flex items-center gap-2"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>Book a Free Creative Call</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('custom-calculator')}
-                className="px-7 py-3.5 rounded-full bg-[#070709] hover:bg-[#191510] hover:text-[#F5D791] border border-white/15 hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.38)] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all"
-              >
-                <span>Build Your Custom Plan</span>
-                <ArrowRight className="w-4 h-4 text-gold-400" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <BookingCalendarWidget />
+      </div>
     </div>
   );
 }

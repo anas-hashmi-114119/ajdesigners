@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 
 /**
  * High-Performance Interactive Liquid Gradient & Wave Shader Canvas
- * Luxury Artisan Gold (#C69341), Warm Bronze & Champagne
+ * Luxury Artisan Gold (#C69440), Warm Bronze & Champagne
  * Optimized with IntersectionObserver and cached transforms for 120 FPS buttery scrolling.
  */
 export default function HeroCanvasShader() {
@@ -64,7 +64,7 @@ export default function HeroCanvasShader() {
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Plasma Orb 1: Artisan Gold (#C69341, reacts to mouse)
+      // Plasma Orb 1: Artisan Gold (#C69440, reacts to mouse)
       const orb1X = mouse.x + Math.sin(time * 0.7) * 90;
       const orb1Y = mouse.y + Math.cos(time * 0.5) * 70;
       const grad1 = ctx.createRadialGradient(orb1X, orb1Y, 10, orb1X, orb1Y, width * 0.55);

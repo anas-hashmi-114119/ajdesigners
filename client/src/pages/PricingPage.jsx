@@ -167,7 +167,7 @@ export default function PricingPage() {
     <div className="pt-24 bg-[#070709] min-h-screen text-gray-100">
       {/* PAGE HERO */}
       <section className="py-14 lg:py-20 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C69341]/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C69440]/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-xs font-semibold mb-5">
             <Sparkles className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ export default function PricingPage() {
                       <span
                         className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
-                            ? 'bg-gradient-to-r from-[#FFF1D2] to-[#C69341] border-gold-400 text-black'
+                            ? 'bg-[#C69440] border-gold-400 text-black'
                             : 'border-white/25 bg-black/40'
                         }`}
                       >
@@ -420,7 +420,7 @@ export default function PricingPage() {
             <button
               type="button"
               onClick={handleGetCustomQuote}
-              className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs sm:text-sm font-extrabold shadow-glow-gold hover:scale-[1.01] transition-all inline-flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-6 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs sm:text-sm font-extrabold shadow-glow-gold hover:scale-[1.01] transition-all inline-flex items-center justify-center gap-2"
             >
               <span>Get My Custom Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -474,7 +474,7 @@ export default function PricingPage() {
                     <button
                       type="button"
                       onClick={() => scrollToSection(srv.scrollToId)}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs font-extrabold shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shrink-0"
                     >
                       <span>{srv.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -489,7 +489,7 @@ export default function PricingPage() {
                           `Interested in ${srv.title} — starting with ${srv.packages[0].name} (${srv.packages[0].priceLabel}).`
                         )
                       }
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs font-extrabold shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shrink-0"
                     >
                       <span>{srv.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -647,7 +647,7 @@ export default function PricingPage() {
                 }
                 className={`mt-8 w-full py-3.5 px-6 rounded-full text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2 ${
                   pkg.highlighted
-                    ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black shadow-glow-gold'
+                    ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black shadow-glow-gold'
                     : 'bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white'
                 }`}
               >
@@ -721,7 +721,7 @@ export default function PricingPage() {
       {/* ================================================================= */}
       <section className="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#111116] border border-gold-500/35 p-8 sm:p-14 text-center relative overflow-hidden shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#C69341]/10 via-transparent to-[#F5D791]/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#C69440]/10 via-transparent to-[#F5D791]/5 pointer-events-none" />
           <div className="relative z-10">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white">
               Your Next Big Creative Starts Here.
@@ -734,7 +734,7 @@ export default function PricingPage() {
               <button
                 type="button"
                 onClick={() => scrollToSection('booking-calendar')}
-                className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs sm:text-sm font-extrabold shadow-glow-gold inline-flex items-center gap-2"
+                className="px-7 py-3.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs sm:text-sm font-extrabold shadow-glow-gold inline-flex items-center gap-2"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book a Free Creative Call</span>

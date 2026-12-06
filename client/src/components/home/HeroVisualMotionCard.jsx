@@ -130,15 +130,15 @@ export default function HeroVisualMotionCard() {
               <defs>
                 {/* Area Gradient Fill */}
                 <linearGradient id="chartAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#C69341" stopOpacity="0.35" />
+                  <stop offset="0%" stopColor="#C69440" stopOpacity="0.35" />
                   <stop offset="50%" stopColor="#9E6F24" stopOpacity="0.15" />
-                  <stop offset="100%" stopColor="#C69341" stopOpacity="0.0" />
+                  <stop offset="100%" stopColor="#C69440" stopOpacity="0.0" />
                 </linearGradient>
 
                 {/* Line Gradient */}
                 <linearGradient id="chartStrokeGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#F5D791" />
-                  <stop offset="50%" stopColor="#C69341" />
+                  <stop offset="50%" stopColor="#C69440" />
                   <stop offset="100%" stopColor="#DDA74F" />
                 </linearGradient>
 
@@ -174,12 +174,12 @@ export default function HeroVisualMotionCard() {
 
               {/* Glowing Interactive Data Nodes */}
               {/* Node 1 */}
-              <circle cx="160" cy="70" r="4.5" fill="#C69341" stroke="#FFFFFF" strokeWidth="2" />
+              <circle cx="160" cy="70" r="4.5" fill="#C69440" stroke="#FFFFFF" strokeWidth="2" />
               {/* Node 2 */}
               <circle cx="270" cy="38" r="4.5" fill="#DDA74F" stroke="#FFFFFF" strokeWidth="2" />
 
               {/* Peak Node with Animated Ripple */}
-              <circle cx="375" cy="12" r="9" fill="#C69341" fillOpacity="0.3" className="animate-ping" />
+              <circle cx="375" cy="12" r="9" fill="#C69440" fillOpacity="0.3" className="animate-ping" />
               <circle cx="375" cy="12" r="5" fill="#F5D791" stroke="#FFFFFF" strokeWidth="2.5" />
             </svg>
 
@@ -206,7 +206,7 @@ export default function HeroVisualMotionCard() {
               
               {/* Centered Play Button */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black flex items-center justify-center shadow-glow-gold group-hover/thumb:scale-110 transition-transform">
+                <div className="w-7 h-7 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black flex items-center justify-center shadow-glow-gold group-hover/thumb:scale-110 transition-transform">
                   <Play className="w-3 h-3 fill-current ml-0.5" />
                 </div>
               </div>
@@ -239,7 +239,7 @@ export default function HeroVisualMotionCard() {
                   <span className="w-1 bg-[#DDA74F] rounded-full animate-equalizer-2" />
                   <span className="w-1 bg-[#F5D791] rounded-full animate-equalizer-3" />
                   <span className="w-1 bg-emerald-400 rounded-full animate-equalizer-4" />
-                  <span className="w-1 bg-[#C69341] rounded-full animate-equalizer-2" />
+                  <span className="w-1 bg-[#C69440] rounded-full animate-equalizer-2" />
                 </div>
               </div>
             </div>
@@ -273,7 +273,7 @@ export default function HeroVisualMotionCard() {
                 <defs>
                   <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#F5D791" />
-                    <stop offset="100%" stopColor="#C69341" />
+                    <stop offset="100%" stopColor="#C69440" />
                   </linearGradient>
                 </defs>
               </svg>

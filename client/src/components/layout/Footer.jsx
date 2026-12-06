@@ -22,16 +22,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-white/[0.08]">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" data-cursor-text="HOME" className="flex items-center gap-1 group">
-              <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+            <Link to="/" data-cursor-text="HOME" className="inline-flex items-center gap-1.5 group">
+              <div className="relative w-11 h-11 -ml-1.5 flex items-center justify-center shrink-0">
                 <img
                   src="/logo.png?v=3"
                   alt="AJ Designers Logo"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <div className="flex flex-col -ml-1">
-                <span className="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
+              <div className="flex flex-col">
+                <span className="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-[#C69440] transition-colors leading-none">
                   Designers
                 </span>
                 <span className="text-[9px] tracking-[0.12em] uppercase text-gray-400 font-semibold mt-1">

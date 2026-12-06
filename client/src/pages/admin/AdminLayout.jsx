@@ -91,7 +91,7 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-bold shadow-sm'
+                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black font-bold shadow-sm'
                         : 'text-gray-400 hover:text-white hover:bg-white/5'
                     }`
                   }
@@ -107,7 +107,7 @@ export default function AdminLayout() {
         {/* User Info & Actions */}
         <div className="p-4 border-t border-white/10 space-y-2">
           <div className="p-3 rounded-xl bg-[#111116] border border-white/[0.08] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#C69341]/20 text-[#F5D791] flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#C69440]/20 text-[#F5D791] flex items-center justify-center font-bold text-xs shrink-0">
               <User className="w-4 h-4" />
             </div>
             <div className="overflow-hidden">
@@ -152,7 +152,7 @@ export default function AdminLayout() {
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:opacity-95 transition-opacity"
             >
               <span>View Public Portal</span>
               <ExternalLink className="w-3.5 h-3.5" />

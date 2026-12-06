@@ -46,7 +46,7 @@ export default function ServicesPage() {
     <div className="pt-24 bg-[#070709] min-h-screen text-gray-100">
       {/* 1. HERO SECTION */}
       <section className="py-16 lg:py-24 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C69341]/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C69440]/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-[#F5D791]/10 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -113,8 +113,9 @@ export default function ServicesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredServices.map((srv) => {
+            {filteredServices.map((srv, idx) => {
               const isCard06 = Boolean(srv.subServices);
+              const serial = String(idx + 1).padStart(2, '0');
 
               return (
                 <div
@@ -134,7 +135,7 @@ export default function ServicesPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/35 to-transparent" />
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                       <span className="px-3 py-1 rounded-full bg-[#070709]/85 border border-gold-500/30 text-[10px] font-mono font-bold text-gold-400">
-                        SERVICE {srv.number}
+                        SERVICE {serial}
                       </span>
                       <span className="px-3 py-1 rounded-full bg-[#070709]/85 border border-white/10 text-[10px] font-mono text-gray-200">
                         {srv.billingNote}
@@ -292,7 +293,7 @@ export default function ServicesPage() {
                                     <div className="flex items-center gap-1.5 my-auto">
                                       <span className="w-4 h-4 rounded-full bg-[#070709] border border-white/30" />
                                       <span className="w-4 h-4 rounded-full bg-[#F5D791]" />
-                                      <span className="w-4 h-4 rounded-full bg-[#C69341]" />
+                                      <span className="w-4 h-4 rounded-full bg-[#C69440]" />
                                       <span className="w-4 h-4 rounded-full bg-[#FDFBF7]" />
                                     </div>
                                     <span className="text-[10px] text-gray-300">
@@ -325,7 +326,7 @@ export default function ServicesPage() {
 
                       <Link
                         to={`/pricing#${srv.slug}`}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:shadow-glow-gold transition-all shrink-0"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold transition-all shrink-0"
                       >
                         <span>{srv.ctaLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -342,7 +343,7 @@ export default function ServicesPage() {
       {/* 3. CUSTOM RETAINER CALLOUT */}
       <section className="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="p-8 sm:p-12 rounded-3xl bg-[#111116] border border-white/[0.08] shadow-2xl relative overflow-hidden text-center">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#C69341]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#C69440]/10 rounded-full blur-3xl pointer-events-none" />
           <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white mb-3">
             Need a Custom Creative Plan?
           </h3>
@@ -352,7 +353,7 @@ export default function ServicesPage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/pricing"
-              className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs font-extrabold shadow-glow-gold transition-all inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shadow-glow-gold transition-all inline-flex items-center gap-2"
             >
               <span>Build Your Custom Plan</span>
               <ArrowRight className="w-4 h-4" />

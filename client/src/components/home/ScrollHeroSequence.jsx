@@ -270,16 +270,10 @@ export default function ScrollHeroSequence({
 
                 <h1 className="font-display">
                   <span className="block text-[clamp(1.9rem,3.4vw,3rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.15]">
-                    Stop the Scroll.
+                    Stop the Scroll
                   </span>
-                  <span
-                    className="block text-[clamp(2.8rem,5.6vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1.5 bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(135deg, #FFF1D2 0%, #F5D791 38%, #DDA74F 72%, #C69341 100%)',
-                    }}
-                  >
-                    Scale Your Brand.
+                  <span className="block text-[clamp(2.8rem,5.6vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1.5 text-[#C69440]">
+                    Scale Your Brand
                   </span>
                 </h1>
               </div>
@@ -301,10 +295,10 @@ export default function ScrollHeroSequence({
                     y2="0%"
                   >
                     <stop offset="0%" stopColor="#9E6F24" />
-                    <stop offset="35%" stopColor="#C69341" />
+                    <stop offset="35%" stopColor="#C69440" />
                     <stop offset="68%" stopColor="#DDA74F" />
                     <stop offset="88%" stopColor="#FFF1D2" />
-                    <stop offset="100%" stopColor="#C69341" />
+                    <stop offset="100%" stopColor="#C69440" />
                   </linearGradient>
                 </defs>
 
@@ -359,9 +353,9 @@ export default function ScrollHeroSequence({
                     onMouseLeave={handleBadgeMouseLeave}
                     className={`group relative inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 sm:py-2.5 rounded-full select-none touch-none transition-all duration-300 ${
                       isHolding
-                        ? 'scale-95 bg-[#181820] text-[#FFF1D2] shadow-[0_0_35px_rgba(245,215,145,0.5)]'
-                        : 'bg-[#111116]/90 backdrop-blur-md text-white hover:scale-105 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
-                    } border border-[#C69341]/55`}
+                        ? 'scale-95 bg-[#C69440] text-black shadow-[0_0_32px_rgba(198,148,64,0.55)]'
+                        : 'bg-[#070709] text-white hover:bg-[#C69440] hover:text-black hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-105 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
+                    } border border-[#C69440]/55 hover:border-[#C69440]`}
                   >
                     {isHolding && (
                       <span className="absolute inset-0 rounded-full border border-[#F5D791]/70 animate-ping pointer-events-none" />
@@ -394,7 +388,7 @@ export default function ScrollHeroSequence({
                         className={`absolute w-2 h-2 rounded-full transition-transform duration-200 ${
                           isHolding
                             ? 'bg-[#FFF1D2] scale-125'
-                            : 'bg-[#C69341] group-hover:scale-110'
+                            : 'bg-[#C69440] group-hover:scale-110'
                         }`}
                       />
                     </span>
@@ -412,9 +406,9 @@ export default function ScrollHeroSequence({
             {/* HERO FOOTER: SHORT SUBTITLE (LEFT) + CTAs (RIGHT) */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
-                {/* Concise, Shortened Supporting Copy */}
+                {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
-                  AI creative production, social media management, and paid campaigns engineered to turn attention into revenue.
+                  We partner with growing brands to craft standout product visuals, scroll-stopping video ads, and social content built by real creatives.
                 </p>
 
                 {/* Primary & Secondary CTA Buttons */}
@@ -423,7 +417,7 @@ export default function ScrollHeroSequence({
                     href="#booking-calendar"
                     onClick={onScrollToCalendar}
                     data-cursor-text="BOOK CALL"
-                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-white/30 shrink-0 shadow-lg"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
                   >
                     <Calendar className="w-4 h-4 shrink-0" />
                     <span>Book a Free Strategy Call</span>
@@ -434,10 +428,10 @@ export default function ScrollHeroSequence({
                     href="#services-section"
                     onClick={onScrollToServices}
                     data-cursor-text="SERVICES"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-gray-200 bg-[#111116] hover:bg-[#181820] hover:text-white border border-white/[0.12] hover:border-gold-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shrink-0 shadow-md"
+                    className="group inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-gray-200 bg-[#070709] hover:bg-[#C69440] hover:text-black border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shrink-0 shadow-md"
                   >
                     <span>Explore Services</span>
-                    <ArrowUpRight className="w-4 h-4 text-gold-400 shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-[#C69440] group-hover:text-black transition-colors shrink-0" />
                   </a>
                 </div>
               </div>
@@ -456,11 +450,11 @@ export default function ScrollHeroSequence({
         >
           <motion.div
             style={{ opacity: waveBarOpacity }}
-            className="w-full h-1.5 bg-gradient-to-r from-[#9E6F24] via-[#FFF1D2] to-[#C69341] shadow-[0_0_28px_rgba(245,215,145,0.9)]"
+            className="w-full h-1.5 bg-gradient-to-r from-[#9E6F24] via-[#FFF1D2] to-[#C69440] shadow-[0_0_28px_rgba(245,215,145,0.9)]"
           />
           <motion.div
             style={{ opacity: waveBarOpacity }}
-            className="w-full h-1.5 bg-gradient-to-r from-[#C69341] via-[#FFF1D2] to-[#9E6F24] shadow-[0_0_28px_rgba(245,215,145,0.9)]"
+            className="w-full h-1.5 bg-gradient-to-r from-[#C69440] via-[#FFF1D2] to-[#9E6F24] shadow-[0_0_28px_rgba(245,215,145,0.9)]"
           />
         </motion.div>
 

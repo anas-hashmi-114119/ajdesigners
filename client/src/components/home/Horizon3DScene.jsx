@@ -59,9 +59,9 @@ function buildGlyphShape(char) {
 
     case 'D': {
       const h = 1.36;
-      const w = 1.04;
+      const w = 1.06;
       const r = h / 2;
-      const sw = 0.21;
+      const sw = 0.23;
 
       shape.moveTo(0, 0);
       shape.lineTo(w - r, 0);
@@ -85,11 +85,11 @@ function buildGlyphShape(char) {
       const cx = 0.49;
       const cy = 0.49;
       const R = 0.49;
-      const sw = 0.20;
-      const r = R - sw; // 0.29
+      const sw = 0.215;
+      const r = R - sw; // 0.275
       const barBot = 0.42;
-      const barTop = 0.58;
-      const gapAngle = -0.38;
+      const barTop = 0.59;
+      const gapAngle = -0.36;
 
       const a0 = Math.asin((barBot - cy) / R);
       const aL = Math.PI - Math.asin((barBot - cy) / r);
@@ -112,7 +112,7 @@ function buildGlyphShape(char) {
 
     case 's': {
       const steps = 40;
-      const halfT = 0.102;
+      const halfT = 0.11;
       const spine = [];
       for (let i = 0; i <= steps; i++) {
         const t = i / steps;
@@ -154,35 +154,30 @@ function buildGlyphShape(char) {
     }
 
     case 'ı': {
-      const sw = 0.21;
+      const sw = 0.22;
       const h = 0.98;
-      const r = 0.04;
-      shape.moveTo(r, 0);
-      shape.lineTo(sw - r, 0);
-      shape.quadraticCurveTo(sw, 0, sw, r);
-      shape.lineTo(sw, h - r);
-      shape.quadraticCurveTo(sw, h, sw - r, h);
-      shape.lineTo(r, h);
-      shape.quadraticCurveTo(0, h, 0, h - r);
-      shape.lineTo(0, r);
-      shape.quadraticCurveTo(0, 0, r, 0);
+      shape.moveTo(0, 0);
+      shape.lineTo(sw, 0);
+      shape.lineTo(sw, h);
+      shape.lineTo(0, h);
+      shape.closePath();
       return { shapes: [shape], width: sw + 0.07, stemCenterX: sw / 2, stemTopY: h };
     }
 
     case 'g': {
-      // Non-self-intersecting geometric 'g' with descender resting cleanly on y = 0
+      // Bold Plus-Jakarta-style geometric 'g' with straight right stem & clean bottom loop
       const cx = 0.48;
       const cy = 0.66;
       const R = 0.34;
-      const sw = 0.18;
-      const r = R - sw; // 0.16
-      const stemInX = 0.64; // cx + r
+      const sw = 0.19;
+      const r = R - sw; // 0.15
+      const stemInX = 0.63; // cx + r
       const stemOutX = 0.82; // cx + R
       const joinA = Math.acos((stemInX - cx) / R);
       const hookCx = 0.56;
       const hookCy = 0.26;
-      const hookR = 0.26; // bottom sits at hookCy - hookR = 0.00
-      const hookr = hookR - sw; // 0.08
+      const hookR = 0.26;
+      const hookr = hookR - sw;
       const hookEndA = -Math.PI * 0.82;
 
       shape.moveTo(stemOutX, 0.98);
@@ -203,41 +198,53 @@ function buildGlyphShape(char) {
     }
 
     case 'n': {
-      const sw = 0.20;
+      // Bold geometric 'n' with crisp top-left stem spur (matching Plus Jakarta Sans)
+      const sw = 0.21;
       const w = 0.92;
-      const archR = w / 2; // 0.46
-      const innerR = archR - sw; // 0.26
-      const archCy = 0.98 - archR; // 0.52
+      const h = 0.98;
+      const cx = 0.46;
+      const cy = 0.52;
+      const outerR = 0.46;
+      const innerR = outerR - sw; // 0.25 -> meets x = 0.21
+      const outerMeetA = Math.acos((sw - cx) / outerR); // ~2.145 rad
 
       shape.moveTo(0, 0);
       shape.lineTo(sw, 0);
-      shape.lineTo(sw, archCy);
-      shape.absarc(archR, archCy, innerR, Math.PI, 0, true);
+      shape.lineTo(sw, cy);
+      shape.absarc(cx, cy, innerR, Math.PI, 0, true);
       shape.lineTo(w - sw, 0);
       shape.lineTo(w, 0);
-      shape.lineTo(w, archCy);
-      shape.absarc(archR, archCy, archR, 0, Math.PI, false);
+      shape.lineTo(w, cy);
+      shape.absarc(cx, cy, outerR, 0, outerMeetA, false);
+      shape.lineTo(sw, h);
+      shape.lineTo(0, h);
       shape.closePath();
 
       return { shapes: [shape], width: w + 0.06 };
     }
 
     case 'r': {
-      const sw = 0.20;
-      const outerR = 0.40;
-      const innerR = outerR - sw; // 0.20
-      const archCy = 0.98 - outerR; // 0.58
-      const endA = Math.PI * 0.22;
+      // Bold geometric 'r' with crisp top-left stem spur (matching Plus Jakarta Sans)
+      const sw = 0.21;
+      const h = 0.98;
+      const cx = 0.42;
+      const cy = 0.56;
+      const outerR = 0.42;
+      const innerR = outerR - sw; // 0.21
+      const endA = Math.PI * 0.24;
+      const outerMeetA = (2 * Math.PI) / 3; // cos(2pi/3) = -0.5 -> x = 0.21
 
       shape.moveTo(0, 0);
       shape.lineTo(sw, 0);
-      shape.lineTo(sw, archCy);
-      shape.absarc(outerR, archCy, innerR, Math.PI, endA, true);
-      shape.lineTo(outerR + outerR * Math.cos(endA), archCy + outerR * Math.sin(endA));
-      shape.absarc(outerR, archCy, outerR, endA, Math.PI, false);
+      shape.lineTo(sw, cy);
+      shape.absarc(cx, cy, innerR, Math.PI, endA, true);
+      shape.lineTo(cx + outerR * Math.cos(endA), cy + outerR * Math.sin(endA));
+      shape.absarc(cx, cy, outerR, endA, outerMeetA, false);
+      shape.lineTo(sw, h);
+      shape.lineTo(0, h);
       shape.closePath();
 
-      return { shapes: [shape], width: 0.62 };
+      return { shapes: [shape], width: 0.64 };
     }
 
     default:
@@ -332,7 +339,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     leftGoldRim.position.set(-5.8, 2.5, -2.5);
     scene.add(leftGoldRim);
 
-    const rightGoldRim = new THREE.DirectionalLight(0xc69341, 1.45);
+    const rightGoldRim = new THREE.DirectionalLight(0xc69440, 1.45);
     rightGoldRim.position.set(5.8, 1.8, -2.5);
     scene.add(rightGoldRim);
 
@@ -371,12 +378,12 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     });
 
     const extrudeSettings = {
-      depth: 0.42,
+      depth: 0.40,
       bevelEnabled: true,
       bevelSegments: 4,
       steps: 1,
-      bevelSize: 0.032,
-      bevelThickness: 0.048,
+      bevelSize: 0.018,
+      bevelThickness: 0.026,
       curveSegments: 18,
     };
 

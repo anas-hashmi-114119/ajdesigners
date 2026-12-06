@@ -167,7 +167,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="navbar-active-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] shadow-glow-gold -z-10"
+                      className="absolute inset-0 rounded-full bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold -z-10"
                     />
                   )}
                   <span className="relative z-10">{link.name}</span>
@@ -218,7 +218,7 @@ export default function Navbar() {
               href="#booking-calendar"
               onClick={handleScheduleClick}
               data-cursor-text="BOOK CALL"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-white/30 shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-white/30 shadow-md"
             >
               <Calendar className="w-3.5 h-3.5 text-black" />
               <span>Schedule a Call</span>
@@ -254,7 +254,7 @@ export default function Navbar() {
                     }}
                     className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                       active
-                        ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-extrabold shadow-glow-gold'
+                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black font-extrabold shadow-glow-gold'
                         : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
                     }`}
                   >
@@ -271,7 +271,7 @@ export default function Navbar() {
                   className={() =>
                     `px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                       active
-                        ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-extrabold shadow-glow-gold'
+                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black font-extrabold shadow-glow-gold'
                         : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
                     }`
                   }
@@ -296,7 +296,7 @@ export default function Navbar() {
                 setMobileMenuOpen(false);
                 handleScheduleClick(e);
               }}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] shadow-glow-gold"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold"
             >
               <Calendar className="w-4 h-4" />
               <span>Schedule a Strategy Call</span>

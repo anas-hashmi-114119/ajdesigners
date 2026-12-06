@@ -4,12 +4,10 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import ScrollHeroSequence from '../components/home/ScrollHeroSequence';
-import TargetClientSolutions from '../components/home/TargetClientSolutions';
 import HorizontalServicesStage from '../components/home/HorizontalServicesStage';
 
 const TunnelShowcase3D = lazy(() => import('../components/home/TunnelShowcase3D'));
 const InteractiveWorkflowPipeline = lazy(() => import('../components/home/InteractiveWorkflowPipeline'));
-const MeetTheTeam = lazy(() => import('../components/home/MeetTheTeam'));
 const ClientReviewsShowcase = lazy(() => import('../components/home/ClientReviewsShowcase'));
 const BookingCalendarWidget = lazy(() => import('../components/common/BookingCalendarWidget'));
 
@@ -63,25 +61,87 @@ export default function HomePage() {
       />
 
       {/* ========================================================= */}
-      {/* 2. BOLD KINETIC SERVICE MARQUEE (SEAMLESS #FDFBF7 EXIT)   */}
+      {/* 2. STUDIO & PROCESS REVEAL (SEAMLESS #FDFBF7 PORTAL EXIT) */}
       {/* ========================================================= */}
-      <section className="relative z-40 -mt-[8vh] bg-[#FDFBF7] overflow-hidden">
-        <div className="py-5 border-y border-[#C69341]/25 bg-[#FDFBF7]">
+      <section className="relative z-40 -mt-[8vh] bg-[#FDFBF7] text-[#070709] overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-14 pb-16 sm:pt-20 sm:pb-24">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+            <div className="md:col-span-3 pt-1">
+              <span className="text-xs font-medium tracking-wide text-[#070709]/60">
+                The studio
+              </span>
+            </div>
+            <div className="md:col-span-9">
+              <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-[#070709]">
+                One creative studio for brand, visuals, and growth.
+              </h2>
+              <p className="mt-4 text-base sm:text-xl text-[#070709]/65 font-normal max-w-2xl leading-relaxed">
+                Real designers and strategists, from your first call to long after launch.
+              </p>
+
+              {/* Thin Signature Golden Divider (#C69440) */}
+              <div className="mt-10 mb-6 h-[1.5px] w-full bg-[#C69440]" />
+
+              <div className="text-xs font-medium text-[#070709]/55 mb-7">
+                How a project runs
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {[
+                  {
+                    num: '1',
+                    title: 'Talk',
+                    desc: 'A focused call about your brand and goals, followed by a clear scope and quote.',
+                  },
+                  {
+                    num: '2',
+                    title: 'Design',
+                    desc: 'Visual direction, product scenes, and ad concepts shaped around your real brand.',
+                  },
+                  {
+                    num: '3',
+                    title: 'Produce',
+                    desc: 'Refined 3D visuals, video edits, and social assets delivered ready to publish.',
+                  },
+                  {
+                    num: '4',
+                    title: 'Launch & grow',
+                    desc: 'Live across your channels, with our team on hand to test and refine.',
+                  },
+                ].map((step) => (
+                  <div key={step.num} className="space-y-2">
+                    <span className="text-xs font-mono font-bold text-[#C69440] block">
+                      {step.num}
+                    </span>
+                    <h3 className="text-base font-display font-bold text-[#070709]">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#070709]/65 leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="py-5 border-y border-[#C69440]/25 bg-[#FDFBF7]">
           <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#070709]">
-                <span className="hover:text-[#C69341] transition-colors">AI UGC Ads</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69440] transition-colors">AI UGC Ads</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
                 <span className="hover:text-[#9E6F24] transition-colors">Social Media Management</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#C69341] transition-colors">Content Creation</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69440] transition-colors">Content Creation</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
                 <span className="hover:text-[#9E6F24] transition-colors">Paid Campaigns</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#C69341] transition-colors">Graphic Design & Branding</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69341] shadow-glow-gold shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69440] transition-colors">Graphic Design & Branding</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
                 <span className="hover:text-[#9E6F24] transition-colors">Web & Landing Pages</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DDA74F] shadow-glow-gold shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
               </div>
             ))}
           </div>
@@ -90,12 +150,7 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================= */}
-      {/* 3. TARGET CLIENT SOLUTIONS (SPLIT-CARD SCROLL ENGINE)    */}
-      {/* ========================================================= */}
-      <TargetClientSolutions onScrollToCalendar={handleScrollToCalendar} />
-
-      {/* ========================================================= */}
-      {/* 4. PINNED BIDIRECTIONAL HORIZONTAL SCROLL SERVICES STAGE  */}
+      {/* 3. PINNED BIDIRECTIONAL HORIZONTAL SCROLL SERVICES STAGE  */}
       {/* ========================================================= */}
       <HorizontalServicesStage />
 
@@ -114,14 +169,7 @@ export default function HomePage() {
       </Suspense>
 
       {/* ========================================================= */}
-      {/* 6. INTERACTIVE "MEET THE TEAM" SECTION                    */}
-      {/* ========================================================= */}
-      <Suspense fallback={<div className="min-h-[420px] bg-[#070709]" />}>
-        <MeetTheTeam />
-      </Suspense>
-
-      {/* ========================================================= */}
-      {/* 7. VERIFIED CLIENT REVIEWS & WALL OF PROOF                */}
+      {/* 6. VERIFIED CLIENT REVIEWS & WALL OF PROOF                */}
       {/* ========================================================= */}
       <Suspense fallback={<div className="min-h-[220px] bg-[#070709]" />}>
         <ClientReviewsShowcase />

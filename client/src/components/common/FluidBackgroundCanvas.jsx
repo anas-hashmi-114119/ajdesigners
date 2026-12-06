@@ -55,7 +55,7 @@ export default function FluidBackgroundCanvas() {
 
     // Color palette: Luxury Artisan Gold, Champagne, Warm Amber, Antique Bronze
     const palette = [
-      new THREE.Color(0xc69341), // Artisan Gold (#C69341)
+      new THREE.Color(0xc69341), // Artisan Gold (#C69440)
       new THREE.Color(0xf5d791), // Luminous Champagne (#F5D791)
       new THREE.Color(0xdda74f), // Warm Amber Gold (#DDA74F)
       new THREE.Color(0x8a5d20), // Antique Bronze (#8A5D20)

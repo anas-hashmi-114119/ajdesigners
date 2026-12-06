@@ -29,7 +29,7 @@ export default {
           200: '#F2E4C4',
           300: '#EAD08C',  // Pale Champagne Gold
           400: '#DDA74F',  // Luminous Amber Gold
-          500: '#C69341',  // ★ Core Signature Artisan Gold
+          500: '#C69440',  // ★ Core Signature Artisan Gold (rgb(198, 148, 64))
           600: '#A9782E',  // Deep Burnished Gold
           700: '#8A5D20',  // Antique Bronze
           800: '#644114',  // Dark Amber Cognac
@@ -40,7 +40,7 @@ export default {
         bronze: '#9E6F24',
         // Semantic mappings so existing electric & purple classes gracefully harmonize with the gold theme
         electric: {
-          500: '#C69341',
+          500: '#C69440',
           600: '#A9782E',
           400: '#DDA74F',
           300: '#EAD08C',
@@ -48,7 +48,7 @@ export default {
         },
         purple: {
           brand: '#9E6F24',
-          glow: '#C69341',
+          glow: '#C69440',
           soft: '#EAD08C',
         },
         charcoal: {

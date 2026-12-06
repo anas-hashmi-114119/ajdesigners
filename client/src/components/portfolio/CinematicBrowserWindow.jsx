@@ -195,7 +195,7 @@ export default function CinematicBrowserWindow({
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
                       isCurrent
-                        ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] w-full shadow-[0_0_8px_rgba(245,215,145,0.8)]'
+                        ? 'bg-[#C69440] hover:bg-[#d19f4b] w-full shadow-[0_0_8px_rgba(245,215,145,0.8)]'
                         : isPassed
                         ? 'bg-gold-400/80 w-full'
                         : 'w-0'

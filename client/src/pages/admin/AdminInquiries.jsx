@@ -162,7 +162,7 @@ export default function AdminInquiries() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-colors whitespace-nowrap ${
                 statusFilter === st
-                  ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black'
+                  ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black'
                   : 'bg-[#0b0b0f] text-gray-200 hover:bg-white/[0.08]'
               }`}
             >
@@ -179,7 +179,7 @@ export default function AdminInquiries() {
             placeholder="Search name, company, email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs focus:outline-none focus:border-[#C69341]"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs focus:outline-none focus:border-[#C69440]"
           />
         </div>
       </div>
@@ -401,7 +401,7 @@ export default function AdminInquiries() {
                   placeholder="Add internal note or consultation update..."
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs focus:outline-none focus:border-[#C69341]"
+                  className="flex-1 px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs focus:outline-none focus:border-[#C69440]"
                 />
                 <button
                   type="submit"

@@ -66,7 +66,7 @@ export default function AdminOverview() {
 
         <Link
           to="/admin/inquiries"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] shadow-sm hover:opacity-95 transition-opacity"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-sm hover:opacity-95 transition-opacity"
         >
           <Inbox className="w-4 h-4" />
           <span>Manage Inquiries</span>
@@ -102,7 +102,7 @@ export default function AdminOverview() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Link
           to="/admin/portfolio"
-          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69440] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#9E6F24] flex items-center justify-center">
@@ -118,7 +118,7 @@ export default function AdminOverview() {
 
         <Link
           to="/admin/reviews"
-          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69440] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-purple-soft text-purple-brand flex items-center justify-center">
@@ -136,7 +136,7 @@ export default function AdminOverview() {
 
         <Link
           to="/admin/settings"
-          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69440] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
@@ -155,7 +155,7 @@ export default function AdminOverview() {
       <div className="bg-[#111116] rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-sm space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#C69341]" />
+            <Sparkles className="w-4 h-4 text-[#C69440]" />
             <h2 className="text-base font-display font-bold text-white">
               Active Frontend Catalog ({PRIMARY_SERVICES.length} Services · {MONTHLY_GROWTH_PACKAGES.length} Monthly Plans)
             </h2>

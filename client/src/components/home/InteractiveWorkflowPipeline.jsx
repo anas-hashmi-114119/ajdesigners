@@ -119,7 +119,7 @@ export default function InteractiveWorkflowPipeline() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.25 }}
-            className="hidden md:block absolute top-[44px] left-[8%] right-[8%] h-[2px] bg-gradient-to-r from-[#8A5D20] via-[#C69341] to-[#F5D791] shadow-glow-gold z-0"
+            className="hidden md:block absolute top-[44px] left-[8%] right-[8%] h-[2px] bg-gradient-to-r from-[#8A5D20] via-[#C69440] to-[#F5D791] shadow-glow-gold z-0"
           />
 
           {/* 5-Column Grid */}

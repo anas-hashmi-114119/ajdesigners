@@ -548,10 +548,10 @@ export default function HorizontalServicesStage() {
                       <span>{service.typeBadge}</span>
                     </div>
 
-                    {/* Top Right: Number Badge */}
+                    {/* Top Right: Number Badge (sequential 01..06) */}
                     <div className="absolute top-3.5 right-3.5 z-10">
                       <span className="px-2.5 py-1 rounded-full bg-[#070709]/88 border border-gold-500/30 text-[11px] font-mono font-bold text-gold-400 shadow-md">
-                        {service.number}
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
 
@@ -573,7 +573,7 @@ export default function HorizontalServicesStage() {
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-[#111116] border-t border-white/[0.06]">
                     <div>
                       <span className="text-[10px] font-semibold text-gold-400 tracking-wider uppercase block font-mono">
-                        {service.categoryLabel}
+                        SERVICE {String(idx + 1).padStart(2, '0')} • {service.typeBadge.toUpperCase()}
                       </span>
                       <h3 className="mt-1 text-lg sm:text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug line-clamp-2">
                         {service.title}
@@ -629,7 +629,7 @@ export default function HorizontalServicesStage() {
           <div className="flex items-center gap-3 w-full sm:w-72">
             <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden relative">
               <div
-                className="h-full bg-gradient-to-r from-[#8A5D20] via-[#C69341] to-[#F5D791] rounded-full transition-all duration-200"
+                className="h-full bg-gradient-to-r from-[#8A5D20] via-[#C69440] to-[#F5D791] rounded-full transition-all duration-200"
                 style={{
                   width: `${((activeCardIndex + 1) / SERVICES_DATA.length) * 100}%`,
                 }}
@@ -856,7 +856,7 @@ export default function HorizontalServicesStage() {
               <button
                 type="button"
                 onClick={scrollToBooking}
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
+                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
               >
                 <span>Book a Free 30-Minute Creative Call</span>
                 <ArrowRight className="w-4 h-4" />

@@ -385,7 +385,7 @@ export default function AdminPortfolio() {
                     className="flex-1 px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                     required
                   />
-                  <label className="px-3 py-2 rounded-xl bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black cursor-pointer hover:bg-electric-600 transition-colors flex items-center gap-1 shrink-0">
+                  <label className="px-3 py-2 rounded-xl bg-[#C69440] hover:bg-[#d19f4b] text-black cursor-pointer hover:bg-electric-600 transition-colors flex items-center gap-1 shrink-0">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{uploading ? 'Uploading...' : 'Upload'}</span>
                     <input type="file" onChange={handleFileUpload} className="hidden" accept="image/*" />

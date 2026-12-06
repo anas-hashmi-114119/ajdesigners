@@ -271,7 +271,7 @@ function BlueprintCard({ guide, onSelect }) {
               {/* Mini Color Swatches Graphic */}
               <div className="flex items-center gap-2 pt-1">
                 <span className="w-4 h-4 rounded-full bg-[#070709] border border-white/30 shadow-sm" />
-                <span className="w-4 h-4 rounded-full bg-[#C69341] shadow-sm" />
+                <span className="w-4 h-4 rounded-full bg-[#C69440] shadow-sm" />
                 <span className="w-4 h-4 rounded-full bg-[#DDA74F] shadow-sm" />
                 <span className="w-4 h-4 rounded-full bg-[#F5D791] shadow-sm" />
                 <span className="text-[9px] font-mono text-champagne ml-auto">Figma Sync</span>
@@ -516,7 +516,7 @@ export default function AuthorityGuides() {
                   <a
                     href="#booking-calendar"
                     onClick={() => setActiveGuide(null)}
-                    className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black text-xs font-extrabold shadow-glow-gold hover:scale-[1.02] transition-transform"
+                    className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shadow-glow-gold hover:scale-[1.02] transition-transform"
                   >
                     <span>Book Strategy Sprint</span>
                     <ArrowRight className="w-3.5 h-3.5" />

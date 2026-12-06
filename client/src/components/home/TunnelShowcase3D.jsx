@@ -996,7 +996,7 @@ export default function TunnelShowcase3D() {
                 <Link
                   to="/portfolio"
                   onClick={() => setSelectedProject(null)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:shadow-glow-gold transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold transition-all"
                 >
                   <span>Explore Full Portfolio</span>
                   <ArrowUpRight className="w-4 h-4" />

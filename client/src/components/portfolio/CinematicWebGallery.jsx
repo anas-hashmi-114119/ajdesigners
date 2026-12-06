@@ -137,7 +137,7 @@ export default function CinematicWebGallery() {
                 <div className="pt-3">
                   <button
                     onClick={() => handleBookProject(project.title)}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-extrabold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all shadow-lg border border-white/30"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all shadow-lg border border-white/30"
                   >
                     <Calendar className="w-4 h-4 text-black" />
                     <span>Get a Website Like This</span>
@@ -156,7 +156,7 @@ export default function CinematicWebGallery() {
                 <div
                   className="absolute inset-0 rounded-3xl blur-3xl opacity-20 pointer-events-none -z-10"
                   style={{
-                    backgroundColor: project.accentColor || '#C69341',
+                    backgroundColor: project.accentColor || '#C69440',
                   }}
                 />
 

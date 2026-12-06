@@ -3,55 +3,11 @@ import {
   Sparkles,
   Target,
   Eye,
-  HeartHandshake,
-  CheckCircle2,
-  Users2,
-  Lightbulb,
-  ShieldCheck,
-  TrendingUp,
 } from 'lucide-react';
 import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
 import MeetTheTeam from '../components/home/MeetTheTeam';
 
 export default function AboutPage() {
-  const coreValues = [
-    {
-      title: 'Creativity & Innovation',
-      desc: 'We constantly push visual and technological boundaries, embracing modern AI workflows while preserving human emotional resonance.',
-      icon: Lightbulb,
-    },
-    {
-      title: 'Client Satisfaction',
-      desc: 'Our work is judged by client success. We listen intently, adapt rapidly, and treat your business goals with the dedication of true partners.',
-      icon: HeartHandshake,
-    },
-    {
-      title: 'Transparency & Integrity',
-      desc: 'No vanity metrics, hidden markups, or false claims. We provide clear deliverables, honest communication, and measurable deliverables.',
-      icon: ShieldCheck,
-    },
-    {
-      title: 'Quality & Consistency',
-      desc: 'Sustainable digital presence relies on reliable publishing rhythm and uncompromising visual precision on every asset.',
-      icon: CheckCircle2,
-    },
-    {
-      title: 'Strategic Thinking',
-      desc: 'Design without purpose is merely decoration. Every post, ad, and video is crafted to support defined commercial objectives.',
-      icon: Target,
-    },
-    {
-      title: 'Continuous Improvement',
-      desc: 'Digital algorithms and consumer tastes change continuously. We test, learn, and iterate to keep your brand ahead of market shifts.',
-      icon: TrendingUp,
-    },
-    {
-      title: 'Long-Term Partnerships',
-      desc: 'We build durable client relationships where compounding brand equity delivers increasing value month after month.',
-      icon: Users2,
-    },
-  ];
-
   return (
     <div className="pt-24 bg-[#070709] min-h-screen text-gray-100">
       {/* 1. HERO SECTION */}
@@ -128,39 +84,7 @@ export default function AboutPage() {
       {/* 3. FOUNDERS & EXECUTIVE TEAM SPOTLIGHT */}
       <MeetTheTeam />
 
-      {/* 4. CORE VALUES */}
-      <section className="py-24 bg-[#09090d] border-t border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
-              The Principles That Guide Every Sprint
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-gray-400">
-              Our 7 agency pillars ensure consistent standards across all client engagements.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {coreValues.map((val, idx) => {
-              const Icon = val.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-[#111116] border border-white/[0.08] hover:border-white/20 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-electric-500/10 border border-electric-500/20 text-electric-400 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">{val.title}</h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">{val.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. BOOKING WIDGET */}
+      {/* 4. BOOKING WIDGET */}
       <BookingCalendarWidget />
     </div>
   );

@@ -165,20 +165,20 @@ function buildGlyphShape(char) {
     }
 
     case 'g': {
-      // Bold Plus-Jakarta-style geometric 'g' with full descender below baseline
-      const cx = 0.46;
-      const cy = 0.51;
-      const R = 0.46;
-      const sw = 0.20;
-      const r = R - sw; // 0.26
-      const stemInX = 0.72; // cx + r
-      const stemOutX = 0.92; // cx + R
+      // Bold Plus-Jakarta-style geometric 'g' resting cleanly on y = 0 (no reflection collision)
+      const cx = 0.48;
+      const cy = 0.66;
+      const R = 0.34;
+      const sw = 0.19;
+      const r = R - sw; // 0.15
+      const stemInX = 0.63; // cx + r
+      const stemOutX = 0.82; // cx + R
       const joinA = Math.acos((stemInX - cx) / R);
-      const hookCx = 0.64;
-      const hookCy = -0.02;
-      const hookR = 0.28; // stemOutX = 0.92
-      const hookr = hookR - sw; // 0.08 -> 0.72 = stemInX
-      const hookEndA = -Math.PI * 0.80;
+      const hookCx = 0.56;
+      const hookCy = 0.26;
+      const hookR = 0.26; // bottom sits cleanly at y = 0.00
+      const hookr = hookR - sw;
+      const hookEndA = -Math.PI * 0.82;
 
       shape.moveTo(stemOutX, 0.98);
       shape.lineTo(stemInX, 0.98);
@@ -194,7 +194,7 @@ function buildGlyphShape(char) {
       bowlHole.absarc(cx, cy, r, 0, Math.PI * 2, false);
       shape.holes.push(bowlHole);
 
-      return { shapes: [shape], width: 0.98 };
+      return { shapes: [shape], width: 0.90 };
     }
 
     case 'n': {
@@ -585,7 +585,6 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     const floorPlane = new THREE.Mesh(floorGeo, floorMat);
     floorPlane.rotation.x = -Math.PI / 2;
     floorPlane.position.set(0, -0.005, 3.0);
-    floorPlane.renderOrder = -1;
     scene.add(floorPlane);
 
     const refMaskGeo = new THREE.PlaneGeometry(28, 3.4);
@@ -613,7 +612,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       `,
     });
     const refMaskPlane = new THREE.Mesh(refMaskGeo, refMaskMat);
-    refMaskPlane.position.set(0, -1.96, 0.35);
+    refMaskPlane.position.set(0, -1.72, 0.35);
     scene.add(refMaskPlane);
 
     // Razor-Sharp + High-Glow Golden Horizon Line with subtle left ripple

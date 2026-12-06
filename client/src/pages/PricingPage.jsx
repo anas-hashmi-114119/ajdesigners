@@ -549,8 +549,7 @@ export default function PricingPage() {
     params.set('budget', `$${tier.price.toLocaleString()}${tier.unit} (${tier.name})`);
     params.set(
       'notes',
-      `Selected ${activeService.tabLabel} — ${tier.name} ($${tier.price.toLocaleString()}${tier.unit}).\nOptions: ${
-        toggle1 ? activeService.toggle1Label : 'Standard scope'
+      `Selected ${activeService.tabLabel} — ${tier.name} ($${tier.price.toLocaleString()}${tier.unit}).\nOptions: ${toggle1 ? activeService.toggle1Label : 'Standard scope'
       }${toggle2 ? `, ${activeService.toggle2Label}` : ''}.`
     );
     navigate(`/contact?${params.toString()}`);
@@ -575,7 +574,7 @@ export default function PricingPage() {
             Transparent USD Pricing
           </span>
           <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
-            Clear Pricing. <span className="text-[#C69440]">Built to Scale.</span>
+            Build Your Plan. <span className="text-[#C69440]">See The Price Live.</span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
             Choose a service below, dial in your creative volume, and see the exact plan built for your brand.
@@ -584,7 +583,7 @@ export default function PricingPage() {
 
         {/* 1. SERVICE TABS (PILL SWITCHER LIKE REFERENCE IMAGE 1) */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-3xl sm:rounded-full bg-[#111116] border border-white/[0.08] shadow-xl">
+          <div className="inline-flex flex-wrap lg:flex-nowrap items-center justify-center gap-1 p-1.5 rounded-3xl lg:rounded-full bg-[#111116] border border-white/[0.08] shadow-xl max-w-full">
             {PRICING_SERVICES.map((svc) => {
               const Icon = svc.icon;
               const isActive = svc.id === activeService.id;
@@ -593,13 +592,12 @@ export default function PricingPage() {
                   key={svc.id}
                   type="button"
                   onClick={() => handleSelectService(svc)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                    isActive
-                      ? 'bg-[#C69440] text-black shadow-[0_0_20px_rgba(198,148,64,0.35)]'
-                      : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-full text-[11px] xl:text-xs font-bold whitespace-nowrap transition-all duration-200 ${isActive
+                    ? 'bg-[#C69440] text-black shadow-[0_0_20px_rgba(198,148,64,0.35)]'
+                    : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'
+                    }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-[#C69440]'}`} />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-black' : 'text-[#C69440]'}`} />
                   <span>{svc.tabLabel}</span>
                 </button>
               );
@@ -658,14 +656,12 @@ export default function PricingPage() {
                     role="switch"
                     aria-checked={toggle1}
                     onClick={() => setToggle1((v) => !v)}
-                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
-                      toggle1 ? 'bg-[#C69440]' : 'bg-white/15'
-                    }`}
+                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${toggle1 ? 'bg-[#C69440]' : 'bg-white/15'
+                      }`}
                   >
                     <span
-                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                        toggle1 ? 'translate-x-5' : 'translate-x-0'
-                      }`}
+                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${toggle1 ? 'translate-x-5' : 'translate-x-0'
+                        }`}
                     />
                   </button>
                 </div>
@@ -679,14 +675,12 @@ export default function PricingPage() {
                     role="switch"
                     aria-checked={toggle2}
                     onClick={() => setToggle2((v) => !v)}
-                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
-                      toggle2 ? 'bg-[#C69440]' : 'bg-white/15'
-                    }`}
+                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${toggle2 ? 'bg-[#C69440]' : 'bg-white/15'
+                      }`}
                   >
                     <span
-                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                        toggle2 ? 'translate-x-5' : 'translate-x-0'
-                      }`}
+                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${toggle2 ? 'translate-x-5' : 'translate-x-0'
+                        }`}
                     />
                   </button>
                 </div>
@@ -758,11 +752,10 @@ export default function PricingPage() {
           {activeService.tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all ${
-                tier.highlighted
-                  ? 'bg-[#141319] border-[#C69440]/70 shadow-[0_0_32px_rgba(198,148,64,0.14)]'
-                  : 'bg-[#0e0e13] border-white/[0.08]'
-              }`}
+              className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all ${tier.highlighted
+                ? 'bg-[#141319] border-[#C69440]/70 shadow-[0_0_32px_rgba(198,148,64,0.14)]'
+                : 'bg-[#0e0e13] border-white/[0.08]'
+                }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 min-h-[24px] mb-2">
@@ -819,11 +812,10 @@ export default function PricingPage() {
               <button
                 type="button"
                 onClick={() => handleBookOrSelect(tier)}
-                className={`mt-7 w-full py-3 px-5 rounded-full text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2 ${
-                  tier.highlighted
-                    ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black shadow-[0_0_20px_rgba(198,148,64,0.3)]'
-                    : 'bg-[#070709] hover:bg-[#191510] text-white hover:text-[#F5D791] border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_20px_rgba(198,148,64,0.3)]'
-                }`}
+                className={`mt-7 w-full py-3 px-5 rounded-full text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2 ${tier.highlighted
+                  ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black shadow-[0_0_20px_rgba(198,148,64,0.3)]'
+                  : 'bg-[#070709] hover:bg-[#191510] text-white hover:text-[#F5D791] border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_20px_rgba(198,148,64,0.3)]'
+                  }`}
               >
                 <span>Choose {tier.name}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

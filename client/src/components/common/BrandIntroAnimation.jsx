@@ -20,13 +20,11 @@ export default function BrandIntroAnimation() {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
-    const alreadySeen = sessionStorage.getItem('aj_intro_seen') === '1';
-    if (prefersReduced || alreadySeen) {
+    if (prefersReduced) {
       if (navLogo) navLogo.style.opacity = '1';
       setPhase('done');
       return;
     }
-    sessionStorage.setItem('aj_intro_seen', '1');
 
     // Hide navbar logo while intro is active so it never duplicates during flight
     if (navLogo) {
@@ -78,18 +76,18 @@ export default function BrandIntroAnimation() {
       raf2 = requestAnimationFrame(() => {
         enterTimer = setTimeout(() => {
           setPhase('enter');
-        }, 60);
+        }, 120);
 
         flyTimer = setTimeout(() => {
           computeExactLanding();
           setPhase('fly');
-        }, 1150);
+        }, 1650);
 
         doneTimer = setTimeout(() => {
           const currentNavLogo = document.querySelector('[data-navbar-logo="true"]');
           if (currentNavLogo) currentNavLogo.style.opacity = '1';
           setPhase('done');
-        }, 1950);
+        }, 3150);
       });
     });
 

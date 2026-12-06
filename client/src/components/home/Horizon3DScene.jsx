@@ -686,7 +686,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     // 7. ANIMATION LOOP DRIVEN BY SCROLL PROGRESS
     // -----------------------------------------------------------------------
     let rafId = 0;
-    let lastRenderedProgress = -1;
+    let wasActive = true;
     const startTime = performance.now();
     const targetLookAt = new THREE.Vector3();
     const currentCamPos = new THREE.Vector3();
@@ -696,11 +696,12 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       if (document.visibilityState !== 'visible') return;
 
       const p = progressRef.current;
-      // Pause WebGL rendering completely when Stage 3/4 is hidden or scrolled past
-      if ((p < 0.34 || p >= 0.998) && lastRenderedProgress !== -1) {
+      const isActive = p >= 0.34 && p < 0.998;
+      // Render one final boundary frame when leaving the active range so fast scrolls never freeze mid-frame
+      if (!isActive && !wasActive) {
         return;
       }
-      lastRenderedProgress = p;
+      wasActive = isActive;
 
       const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
 

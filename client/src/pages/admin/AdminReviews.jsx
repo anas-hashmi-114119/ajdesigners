@@ -79,15 +79,15 @@ export default function AdminReviews() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-extrabold text-navy-900">
+          <h1 className="text-2xl font-display font-extrabold text-white">
             Client Reviews Moderation
           </h1>
-          <p className="text-xs text-charcoal-500 mt-1">
+          <p className="text-xs text-gray-400 mt-1">
             Approve or remove client reviews submitted from the homepage reviews showcase.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-white border border-charcoal-200 rounded-xl p-1">
+        <div className="flex items-center gap-2 bg-[#111116] border border-white/[0.08] rounded-xl p-1">
           {[
             { id: 'all', label: `All (${reviews.length})` },
             { id: 'pending', label: `Pending (${pendingCount})` },
@@ -100,7 +100,7 @@ export default function AdminReviews() {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 filter === tab.id
                   ? 'bg-[#070709] text-[#F5D791]'
-                  : 'text-charcoal-600 hover:bg-charcoal-100'
+                  : 'text-gray-300 hover:bg-white/[0.06]'
               }`}
             >
               {tab.label}
@@ -111,14 +111,14 @@ export default function AdminReviews() {
 
       {/* Reviews List */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-charcoal-200 p-12 text-center text-xs text-charcoal-500">
+        <div className="bg-[#111116] rounded-2xl border border-white/[0.08] p-12 text-center text-xs text-gray-400">
           Loading client reviews...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-charcoal-200 p-12 text-center">
-          <MessageSquareQuote className="w-8 h-8 text-charcoal-400 mx-auto mb-2" />
-          <p className="text-sm font-semibold text-navy-900">No reviews in this view</p>
-          <p className="text-xs text-charcoal-500 mt-1">
+        <div className="bg-[#111116] rounded-2xl border border-white/[0.08] p-12 text-center">
+          <MessageSquareQuote className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+          <p className="text-sm font-semibold text-white">No reviews in this view</p>
+          <p className="text-xs text-gray-400 mt-1">
             Submissions from the homepage client review form will appear here for approval.
           </p>
         </div>
@@ -127,13 +127,13 @@ export default function AdminReviews() {
           {filtered.map((rev) => (
             <div
               key={rev._id}
-              className="bg-white rounded-2xl border border-charcoal-200 p-6 shadow-xs flex flex-col justify-between gap-4"
+              className="bg-[#111116] rounded-2xl border border-white/[0.08] p-6 shadow-xs flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-navy-900">
+                      <span className="text-sm font-bold text-white">
                         {rev.clientName}
                       </span>
                       <span
@@ -156,7 +156,7 @@ export default function AdminReviews() {
                         )}
                       </span>
                     </div>
-                    <p className="text-xs text-charcoal-500">
+                    <p className="text-xs text-gray-400">
                       {rev.role} · {rev.company}
                     </p>
                   </div>
@@ -168,16 +168,16 @@ export default function AdminReviews() {
                   </div>
                 </div>
 
-                <h3 className="mt-3 text-sm font-bold text-navy-900">
+                <h3 className="mt-3 text-sm font-bold text-white">
                   {rev.headline}
                 </h3>
-                <p className="mt-1.5 text-xs text-charcoal-600 leading-relaxed">
+                <p className="mt-1.5 text-xs text-gray-300 leading-relaxed">
                   {rev.content}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-charcoal-100 flex items-center justify-between gap-3">
-                <span className="text-[11px] font-mono text-charcoal-400">
+              <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                <span className="text-[11px] font-mono text-gray-400">
                   {rev.category || 'general'} ·{' '}
                   {new Date(rev.createdAt).toLocaleDateString()}
                 </span>

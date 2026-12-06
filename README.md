@@ -1,7 +1,7 @@
 # AJDesigners — Official Website & Administrative Platform
 ### "Creative Minds. Digital Growth."
 
-Welcome to the official full-stack web application repository for **AJDesigners**, an international digital marketing and creative agency co-founded by **Yashwa** and **Aroosa**.
+Welcome to the official full-stack web application repository for **AJDesigners**, an international digital marketing and creative agency founded by **Joshua**.
 
 ---
 
@@ -9,7 +9,7 @@ Welcome to the official full-stack web application repository for **AJDesigners*
 
 AJDesigners is a digital marketing and creative agency dedicated to helping businesses establish, strengthen, and grow their online presence worldwide. We combine strategic marketing, creative content production, artificial intelligence workflows, and digital expertise to deliver practical solutions across North America, the UK, Europe, Australia, and the UAE.
 
-- **Founders:** Yashwa & Aroosa (Co-Founders)
+- **Founders:** Joshua (Founder)
 - **Business Model:** International B2B & B2C Services
 - **Target Markets:** United States, United Kingdom, Canada, Australia, UAE, Europe, and global international hubs.
 - **Tagline:** "Creative Minds. Digital Growth."

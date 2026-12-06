@@ -128,19 +128,19 @@ export default function AdminInquiries() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">
+          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Client Inquiries Management
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-400 mt-1">
             Review, qualify, add team notes, and manage the lead conversion lifecycle.
           </p>
         </div>
 
         <button
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-navy-900 bg-white border border-charcoal-200 hover:bg-surface-light shadow-xs transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#111116] border border-white/[0.08] hover:bg-[#0b0b0f] shadow-xs transition-colors self-start sm:self-auto"
         >
-          <Download className="w-4 h-4 text-electric-600" />
+          <Download className="w-4 h-4 text-[#F5D791]" />
           <span>Export Inquiries to CSV</span>
         </button>
       </div>
@@ -153,7 +153,7 @@ export default function AdminInquiries() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl p-4 border border-charcoal-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-[#111116] rounded-2xl p-4 border border-white/[0.08] shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Status Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto scrollbar-none pb-1 md:pb-0">
           {statuses.map((st) => (
@@ -162,8 +162,8 @@ export default function AdminInquiries() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-colors whitespace-nowrap ${
                 statusFilter === st
-                  ? 'bg-navy-900 text-white'
-                  : 'bg-surface-light text-charcoal-700 hover:bg-charcoal-200'
+                  ? 'bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black'
+                  : 'bg-[#0b0b0f] text-gray-200 hover:bg-white/[0.08]'
               }`}
             >
               {st}
@@ -173,32 +173,32 @@ export default function AdminInquiries() {
 
         {/* Search */}
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-charcoal-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search name, company, email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-light border border-charcoal-200 text-xs focus:outline-none focus:border-electric-500"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs focus:outline-none focus:border-[#C69341]"
           />
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-3xl border border-charcoal-200/80 shadow-sm overflow-hidden">
+      <div className="bg-[#111116] rounded-3xl border border-white/[0.08] shadow-sm overflow-hidden">
         {loading ? (
-          <div className="text-center py-20 text-xs text-charcoal-500 animate-pulse">
+          <div className="text-center py-20 text-xs text-gray-400 animate-pulse">
             Loading inquiries...
           </div>
         ) : inquiries.length === 0 ? (
-          <div className="text-center py-20 text-xs text-charcoal-500">
+          <div className="text-center py-20 text-xs text-gray-400">
             No inquiries match the active filters.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-surface-light border-b border-charcoal-200/80 text-charcoal-500 font-bold uppercase tracking-wider">
+                <tr className="bg-[#0b0b0f] border-b border-white/[0.08] text-gray-400 font-bold uppercase tracking-wider">
                   <th className="py-3.5 px-4">Date</th>
                   <th className="py-3.5 px-4">Client</th>
                   <th className="py-3.5 px-4">Business</th>
@@ -209,31 +209,31 @@ export default function AdminInquiries() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-charcoal-100">
+              <tbody className="divide-y divide-white/[0.06]">
                 {inquiries.map((inq) => (
                   <tr
                     key={inq._id}
                     onClick={() => setSelectedInquiry(inq)}
-                    className={`hover:bg-surface-light/80 transition-colors cursor-pointer ${
+                    className={`hover:bg-[#0b0b0f]/80 transition-colors cursor-pointer ${
                       selectedInquiry?._id === inq._id ? 'bg-electric-50/50' : ''
                     }`}
                   >
-                    <td className="py-3.5 px-4 text-charcoal-500 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-gray-400 whitespace-nowrap">
                       {new Date(inq.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-navy-900 whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-bold text-white whitespace-nowrap">
                       {inq.fullName}
                     </td>
-                    <td className="py-3.5 px-4 text-charcoal-700 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-gray-200 whitespace-nowrap">
                       {inq.businessName}
                     </td>
-                    <td className="py-3.5 px-4 text-charcoal-500 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-gray-400 whitespace-nowrap">
                       {inq.country}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-electric-600 whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-semibold text-[#F5D791] whitespace-nowrap">
                       {inq.serviceRequired}
                     </td>
-                    <td className="py-3.5 px-4 text-charcoal-600 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-gray-300 whitespace-nowrap">
                       {inq.estimatedBudget}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -250,7 +250,7 @@ export default function AdminInquiries() {
                             ? 'bg-purple-soft text-purple-brand border-purple-200'
                             : inq.status === 'Proposal Sent'
                             ? 'bg-amber-50 text-amber-700 border-amber-200'
-                            : 'bg-charcoal-100 text-charcoal-700 border-charcoal-200'
+                            : 'bg-charcoal-100 text-gray-200 border-white/[0.08]'
                         }`}
                       >
                         {statuses.filter((s) => s !== 'all').map((st) => (
@@ -262,13 +262,13 @@ export default function AdminInquiries() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => setSelectedInquiry(inq)}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-bold text-electric-600 hover:bg-electric-50 transition-colors"
+                          className="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#F5D791] hover:bg-electric-50 transition-colors"
                         >
                           View
                         </button>
                         <button
                           onClick={() => handleDelete(inq._id)}
-                          className="p-1 rounded-md text-charcoal-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                          className="p-1 rounded-md text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
                           title="Delete inquiry"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -286,10 +286,10 @@ export default function AdminInquiries() {
       {/* Inquiry Detail Modal */}
       {selectedInquiry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/80 backdrop-blur-md animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl space-y-6">
+          <div className="bg-[#111116] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl space-y-6">
             <button
               onClick={() => setSelectedInquiry(null)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-charcoal-100 text-charcoal-600 hover:bg-charcoal-200 flex items-center justify-center text-sm font-bold"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-charcoal-100 text-gray-300 hover:bg-white/[0.08] flex items-center justify-center text-sm font-bold"
             >
               <X className="w-4 h-4" />
             </button>
@@ -297,73 +297,73 @@ export default function AdminInquiries() {
             {/* Header */}
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-mono text-charcoal-400">ID: {selectedInquiry._id}</span>
+                <span className="text-xs font-mono text-gray-400">ID: {selectedInquiry._id}</span>
                 <span>•</span>
-                <span className="text-xs text-charcoal-400">
+                <span className="text-xs text-gray-400">
                   {new Date(selectedInquiry.createdAt).toLocaleString()}
                 </span>
               </div>
-              <h2 className="text-2xl font-display font-extrabold text-navy-900">
+              <h2 className="text-2xl font-display font-extrabold text-white">
                 {selectedInquiry.fullName}
               </h2>
-              <div className="text-sm font-semibold text-charcoal-700">
+              <div className="text-sm font-semibold text-gray-200">
                 {selectedInquiry.businessName} ({selectedInquiry.businessType})
               </div>
             </div>
 
             {/* Quick Details Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-surface-light border border-charcoal-200 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#0b0b0f] border border-white/[0.08] text-xs">
               <div>
-                <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Work Email</span>
-                <a href={`mailto:${selectedInquiry.workEmail}`} className="font-semibold text-electric-600 hover:underline break-all">
+                <span className="text-[10px] uppercase font-bold text-gray-400 block">Work Email</span>
+                <a href={`mailto:${selectedInquiry.workEmail}`} className="font-semibold text-[#F5D791] hover:underline break-all">
                   {selectedInquiry.workEmail}
                 </a>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Country</span>
-                <span className="font-semibold text-navy-900">{selectedInquiry.country}</span>
+                <span className="text-[10px] uppercase font-bold text-gray-400 block">Country</span>
+                <span className="font-semibold text-white">{selectedInquiry.country}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Contact Method</span>
-                <span className="font-semibold text-navy-900">{selectedInquiry.preferredContactMethod}</span>
+                <span className="text-[10px] uppercase font-bold text-gray-400 block">Contact Method</span>
+                <span className="font-semibold text-white">{selectedInquiry.preferredContactMethod}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Service Required</span>
-                <span className="font-semibold text-electric-600">{selectedInquiry.serviceRequired}</span>
+                <span className="text-[10px] uppercase font-bold text-gray-400 block">Service Required</span>
+                <span className="font-semibold text-[#F5D791]">{selectedInquiry.serviceRequired}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Estimated Budget</span>
-                <span className="font-semibold text-navy-900">{selectedInquiry.estimatedBudget}</span>
+                <span className="text-[10px] uppercase font-bold text-gray-400 block">Estimated Budget</span>
+                <span className="font-semibold text-white">{selectedInquiry.estimatedBudget}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Website</span>
+                <span className="text-[10px] uppercase font-bold text-gray-400 block">Website</span>
                 {selectedInquiry.websiteUrl ? (
-                  <a href={selectedInquiry.websiteUrl} target="_blank" rel="noreferrer" className="text-electric-600 hover:underline truncate block">
+                  <a href={selectedInquiry.websiteUrl} target="_blank" rel="noreferrer" className="text-[#F5D791] hover:underline truncate block">
                     {selectedInquiry.websiteUrl}
                   </a>
                 ) : (
-                  <span className="text-charcoal-400">Not provided</span>
+                  <span className="text-gray-400">Not provided</span>
                 )}
               </div>
             </div>
 
             {/* Project Description */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal-500 mb-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
                 Project Description & Goals:
               </h3>
-              <div className="p-4 rounded-2xl bg-surface-light border border-charcoal-200 text-xs sm:text-sm text-charcoal-800 leading-relaxed whitespace-pre-wrap">
+              <div className="p-4 rounded-2xl bg-[#0b0b0f] border border-white/[0.08] text-xs sm:text-sm text-charcoal-800 leading-relaxed whitespace-pre-wrap">
                 {selectedInquiry.projectDescription}
               </div>
             </div>
 
             {/* Status Selector */}
-            <div className="flex items-center justify-between p-4 rounded-2xl bg-charcoal-50 border border-charcoal-200">
-              <span className="text-xs font-bold text-navy-900">Current Lead Status:</span>
+            <div className="flex items-center justify-between p-4 rounded-2xl bg-charcoal-50 border border-white/[0.08]">
+              <span className="text-xs font-bold text-white">Current Lead Status:</span>
               <select
                 value={selectedInquiry.status}
                 onChange={(e) => handleStatusChange(selectedInquiry._id, e.target.value)}
-                className="text-xs font-bold px-3 py-1.5 rounded-xl border border-charcoal-200 bg-white focus:outline-none"
+                className="text-xs font-bold px-3 py-1.5 rounded-xl border border-white/[0.08] bg-[#111116] focus:outline-none"
               >
                 {statuses.filter((s) => s !== 'all').map((st) => (
                   <option key={st} value={st}>{st}</option>
@@ -373,7 +373,7 @@ export default function AdminInquiries() {
 
             {/* Internal Team Notes */}
             <div className="space-y-3 pt-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal-500 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Internal Team Notes & Timeline</span>
               </h3>
@@ -381,16 +381,16 @@ export default function AdminInquiries() {
               <div className="space-y-2 max-h-40 overflow-y-auto">
                 {selectedInquiry.internalNotes && selectedInquiry.internalNotes.length > 0 ? (
                   selectedInquiry.internalNotes.map((note) => (
-                    <div key={note._id} className="p-3 rounded-xl bg-surface-light border border-charcoal-200 text-xs">
-                      <div className="flex items-center justify-between text-[10px] text-charcoal-400 mb-1">
-                        <span className="font-bold text-navy-900">{note.author || 'Admin'}</span>
+                    <div key={note._id} className="p-3 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs">
+                      <div className="flex items-center justify-between text-[10px] text-gray-400 mb-1">
+                        <span className="font-bold text-white">{note.author || 'Admin'}</span>
                         <span>{new Date(note.createdAt).toLocaleString()}</span>
                       </div>
-                      <p className="text-charcoal-700 leading-relaxed">{note.note}</p>
+                      <p className="text-gray-200 leading-relaxed">{note.note}</p>
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-charcoal-400 italic">No internal notes added yet.</p>
+                  <p className="text-xs text-gray-400 italic">No internal notes added yet.</p>
                 )}
               </div>
 
@@ -401,7 +401,7 @@ export default function AdminInquiries() {
                   placeholder="Add internal note or consultation update..."
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 text-xs focus:outline-none focus:border-electric-500"
+                  className="flex-1 px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] text-xs focus:outline-none focus:border-[#C69341]"
                 />
                 <button
                   type="submit"
@@ -415,7 +415,7 @@ export default function AdminInquiries() {
             </div>
 
             {/* Delete button */}
-            <div className="pt-4 border-t border-charcoal-200 flex items-center justify-between">
+            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
               <button
                 onClick={() => handleDelete(selectedInquiry._id)}
                 className="text-xs font-bold text-red-500 hover:text-red-700 flex items-center gap-1"
@@ -426,7 +426,7 @@ export default function AdminInquiries() {
 
               <button
                 onClick={() => setSelectedInquiry(null)}
-                className="px-5 py-2 rounded-xl text-xs font-bold text-charcoal-700 bg-charcoal-100 hover:bg-charcoal-200"
+                className="px-5 py-2 rounded-xl text-xs font-bold text-gray-200 bg-charcoal-100 hover:bg-white/[0.08]"
               >
                 Close
               </button>

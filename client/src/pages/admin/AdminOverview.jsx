@@ -45,7 +45,7 @@ export default function AdminOverview() {
   }, []);
 
   const statCards = [
-    { title: 'Total Inquiries', value: stats.total, color: 'text-navy-900', bg: 'bg-white', icon: Inbox },
+    { title: 'Total Inquiries', value: stats.total, color: 'text-white', bg: 'bg-[#111116]', icon: Inbox },
     { title: 'New (Unread)', value: stats.new, color: 'text-amber-600', bg: 'bg-amber-50/70', icon: Clock },
     { title: 'In Discussion', value: stats.contacted + stats.qualified, color: 'text-purple-brand', bg: 'bg-purple-soft/50', icon: TrendingUp },
     { title: 'Converted Clients', value: stats.converted, color: 'text-green-600', bg: 'bg-green-50', icon: CheckCircle2 },
@@ -56,10 +56,10 @@ export default function AdminOverview() {
       {/* Top Welcome */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">
+          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Agency Management Console
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-400 mt-1">
             Manage client inquiries, strategy calls, portfolio projects, client reviews, and studio settings.
           </p>
         </div>
@@ -80,17 +80,17 @@ export default function AdminOverview() {
           return (
             <div
               key={c.title}
-              className={`p-6 rounded-2xl border border-charcoal-200/80 shadow-sm flex items-center justify-between ${c.bg}`}
+              className={`p-6 rounded-2xl border border-white/[0.08] shadow-sm flex items-center justify-between ${c.bg}`}
             >
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-charcoal-500 block mb-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-1">
                   {c.title}
                 </span>
                 <span className={`text-3xl font-display font-black tracking-tight ${c.color}`}>
                   {loading ? '—' : c.value}
                 </span>
               </div>
-              <div className="w-12 h-12 rounded-xl bg-white border border-charcoal-200/60 shadow-xs flex items-center justify-center text-charcoal-700">
+              <div className="w-12 h-12 rounded-xl bg-[#111116] border border-white/[0.08] shadow-xs flex items-center justify-center text-gray-200">
                 <Icon className="w-5 h-5" />
               </div>
             </div>
@@ -102,61 +102,61 @@ export default function AdminOverview() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Link
           to="/admin/portfolio"
-          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#9E6F24] flex items-center justify-center">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-navy-900">Portfolio Projects</div>
-              <div className="text-xs text-charcoal-500">{counts.portfolio} live samples</div>
+              <div className="text-xs font-bold text-white">Portfolio Projects</div>
+              <div className="text-xs text-gray-400">{counts.portfolio} live samples</div>
             </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-gray-400 group-hover:translate-x-1 transition-transform" />
         </Link>
 
         <Link
           to="/admin/reviews"
-          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-purple-soft text-purple-brand flex items-center justify-center">
               <MessageSquareQuote className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-navy-900">Client Reviews</div>
-              <div className="text-xs text-charcoal-500">
+              <div className="text-xs font-bold text-white">Client Reviews</div>
+              <div className="text-xs text-gray-400">
                 {counts.reviewsPending} pending · {counts.reviewsTotal} total
               </div>
             </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-gray-400 group-hover:translate-x-1 transition-transform" />
         </Link>
 
         <Link
           to="/admin/settings"
-          className="p-5 rounded-2xl bg-white border border-charcoal-200/80 shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
+          className="p-5 rounded-2xl bg-[#111116] border border-white/[0.08] shadow-sm hover:border-[#C69341] transition-all flex items-center justify-between group"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
               <Settings className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-navy-900">Studio Settings</div>
-              <div className="text-xs text-charcoal-500">WhatsApp, email &amp; password</div>
+              <div className="text-xs font-bold text-white">Studio Settings</div>
+              <div className="text-xs text-gray-400">WhatsApp, email &amp; password</div>
             </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-gray-400 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
 
       {/* Live Frontend Pricing & Services Reference */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal-200/80 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-charcoal-100">
+      <div className="bg-[#111116] rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#C69341]" />
-            <h2 className="text-base font-display font-bold text-navy-900">
+            <h2 className="text-base font-display font-bold text-white">
               Active Frontend Catalog ({PRIMARY_SERVICES.length} Services · {MONTHLY_GROWTH_PACKAGES.length} Monthly Plans)
             </h2>
           </div>
@@ -173,26 +173,26 @@ export default function AdminOverview() {
           {PRIMARY_SERVICES.map((srv) => (
             <div
               key={srv.id}
-              className="p-3.5 rounded-xl bg-surface-light border border-charcoal-200/70 flex flex-col justify-between gap-1"
+              className="p-3.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] flex flex-col justify-between gap-1"
             >
               <span className="text-[10px] font-mono font-bold text-[#9E6F24]">
                 SERVICE {srv.number}
               </span>
-              <span className="text-xs font-bold text-navy-900">{srv.title}</span>
-              <span className="text-[11px] font-mono text-charcoal-600">{srv.startingPrice}</span>
+              <span className="text-xs font-bold text-white">{srv.title}</span>
+              <span className="text-[11px] font-mono text-gray-300">{srv.startingPrice}</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* Recent Inquiries Table */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal-200/80 shadow-sm space-y-4">
-        <div className="flex items-center justify-between pb-4 border-b border-charcoal-200/80">
+      <div className="bg-[#111116] rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-sm space-y-4">
+        <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
           <div>
-            <h2 className="text-lg font-display font-bold text-navy-900">
+            <h2 className="text-lg font-display font-bold text-white">
               Recent Client Inquiries
             </h2>
-            <p className="text-xs text-charcoal-500">
+            <p className="text-xs text-gray-400">
               Latest incoming project requests, custom quotes, and strategy call bookings.
             </p>
           </div>
@@ -206,14 +206,14 @@ export default function AdminOverview() {
         </div>
 
         {recentInquiries.length === 0 ? (
-          <div className="text-center py-12 text-xs text-charcoal-500">
+          <div className="text-center py-12 text-xs text-gray-400">
             No inquiries recorded yet. Form submissions will appear here automatically.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-charcoal-100 text-charcoal-400 font-bold uppercase tracking-wider">
+                <tr className="border-b border-white/[0.06] text-gray-400 font-bold uppercase tracking-wider">
                   <th className="py-3 px-3">Date</th>
                   <th className="py-3 px-3">Client</th>
                   <th className="py-3 px-3">Business</th>
@@ -222,16 +222,16 @@ export default function AdminOverview() {
                   <th className="py-3 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-charcoal-100">
+              <tbody className="divide-y divide-white/[0.06]">
                 {recentInquiries.map((inq) => (
-                  <tr key={inq._id} className="hover:bg-surface-light transition-colors">
-                    <td className="py-3 px-3 text-charcoal-500 whitespace-nowrap">
+                  <tr key={inq._id} className="hover:bg-[#0b0b0f] transition-colors">
+                    <td className="py-3 px-3 text-gray-400 whitespace-nowrap">
                       {new Date(inq.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="py-3 px-3 font-bold text-navy-900 whitespace-nowrap">
+                    <td className="py-3 px-3 font-bold text-white whitespace-nowrap">
                       {inq.fullName}
                     </td>
-                    <td className="py-3 px-3 text-charcoal-700 whitespace-nowrap">
+                    <td className="py-3 px-3 text-gray-200 whitespace-nowrap">
                       {inq.businessName}
                     </td>
                     <td className="py-3 px-3 font-semibold text-[#9E6F24] whitespace-nowrap">
@@ -246,7 +246,7 @@ export default function AdminOverview() {
                             ? 'bg-green-100 text-green-700'
                             : inq.status === 'Qualified'
                             ? 'bg-purple-soft text-purple-brand'
-                            : 'bg-charcoal-100 text-charcoal-700'
+                            : 'bg-charcoal-100 text-gray-200'
                         }`}
                       >
                         {inq.status}
@@ -255,7 +255,7 @@ export default function AdminOverview() {
                     <td className="py-3 px-3 text-right whitespace-nowrap">
                       <Link
                         to={`/admin/inquiries?id=${inq._id}`}
-                        className="text-xs font-bold text-navy-900 hover:text-[#9E6F24]"
+                        className="text-xs font-bold text-white hover:text-[#9E6F24]"
                       >
                         Inspect →
                       </Link>

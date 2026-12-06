@@ -8,7 +8,6 @@ import {
   Settings,
   LogOut,
   ExternalLink,
-  Shield,
   Menu,
   X,
   User,
@@ -46,7 +45,7 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen bg-surface-light flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#0a0a0e] text-gray-100 flex flex-col lg:flex-row">
       {/* Mobile Top Bar */}
       <div className="lg:hidden bg-[#070709] text-white px-4 py-3 flex items-center justify-between border-b border-white/10 z-30">
         <div className="flex items-center gap-2.5">
@@ -107,26 +106,30 @@ export default function AdminLayout() {
 
         {/* User Info & Actions */}
         <div className="p-4 border-t border-white/10 space-y-2">
-          <div className="p-3 rounded-xl bg-navy-800 border border-white/5 flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-electric-500/20 text-electric-400 flex items-center justify-center font-bold text-xs shrink-0">
+          <div className="p-3 rounded-xl bg-[#111116] border border-white/[0.08] flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-[#C69341]/20 text-[#F5D791] flex items-center justify-center font-bold text-xs shrink-0">
               <User className="w-4 h-4" />
             </div>
             <div className="overflow-hidden">
-              <div className="text-xs font-bold text-white truncate">{adminUser?.name || 'Administrator'}</div>
-              <div className="text-[10px] text-charcoal-400 truncate">{adminUser?.email}</div>
+              <div className="text-xs font-bold text-white truncate">
+                {adminUser?.name && !adminUser.name.includes('Yashwa')
+                  ? adminUser.name
+                  : 'Joshua (Founder)'}
+              </div>
+              <div className="text-[10px] text-gray-400 truncate">{adminUser?.email}</div>
             </div>
           </div>
 
           <Link
             to="/"
             target="_blank"
-            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs text-charcoal-300 hover:text-white hover:bg-white/5 transition-colors"
+            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
           >
             <span className="flex items-center gap-2">
               <ExternalLink className="w-3.5 h-3.5" />
               <span>View Public Website</span>
             </span>
-            <span className="text-[10px] font-mono text-charcoal-500">live</span>
+            <span className="text-[10px] font-mono text-[#F5D791]">live</span>
           </Link>
 
           <button
@@ -140,16 +143,16 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main Content Pane */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <header className="hidden lg:flex items-center justify-between bg-white border-b border-charcoal-200/80 px-8 py-4">
-          <div className="text-xs text-charcoal-500">
-            AJDesigners Administrative Gateway • Connected to Local Database
+      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#0a0a0e]">
+        <header className="hidden lg:flex items-center justify-between bg-[#070709] border-b border-white/[0.08] px-8 py-4">
+          <div className="text-xs text-gray-400">
+            AJDesigners Staff Console • <span className="text-[#F5D791]">Live Studio Sync</span>
           </div>
           <div className="flex items-center gap-3">
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-charcoal-700 bg-surface-light border border-charcoal-200 hover:text-navy-900 hover:bg-charcoal-100 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold text-black bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] hover:opacity-95 transition-opacity"
             >
               <span>View Public Portal</span>
               <ExternalLink className="w-3.5 h-3.5" />

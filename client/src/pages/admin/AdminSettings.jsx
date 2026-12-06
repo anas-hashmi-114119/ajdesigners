@@ -124,16 +124,16 @@ export default function AdminSettings() {
   };
 
   if (loading) {
-    return <div className="p-8 text-center text-xs text-charcoal-500">Loading settings...</div>;
+    return <div className="p-8 text-center text-xs text-gray-400">Loading settings...</div>;
   }
 
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">
+        <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
           Global Agency Settings
         </h1>
-        <p className="text-xs sm:text-sm text-charcoal-500 mt-1">
+        <p className="text-xs sm:text-sm text-gray-400 mt-1">
           Configure business contact details, social profile handles, and default SEO values.
         </p>
       </div>
@@ -147,119 +147,119 @@ export default function AdminSettings() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Contact Information */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal-200/80 shadow-sm space-y-4">
-          <h2 className="text-base font-display font-bold text-navy-900 pb-3 border-b border-charcoal-100 flex items-center gap-2">
-            <Mail className="w-4 h-4 text-electric-600" />
+        <div className="bg-[#111116] rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-sm space-y-4">
+          <h2 className="text-base font-display font-bold text-white pb-3 border-b border-white/[0.06] flex items-center gap-2">
+            <Mail className="w-4 h-4 text-[#F5D791]" />
             <span>Contact Information</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">Official Business Email</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">Official Business Email</label>
               <input
                 type="email"
                 name="officialEmail"
                 value={settings.officialEmail || ''}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">Support Email</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">Support Email</label>
               <input
                 type="email"
                 name="supportEmail"
                 value={settings.supportEmail || ''}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">WhatsApp Contact Number</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">WhatsApp Contact Number</label>
               <input
                 type="text"
                 name="whatsappNumber"
                 value={settings.whatsappNumber || ''}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">Phone Number</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">Phone Number</label>
               <input
                 type="text"
                 name="phone"
                 value={settings.phone || ''}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="text-xs">
-            <label className="block font-bold uppercase text-charcoal-700 mb-1">Operations / Studio Note</label>
+            <label className="block font-bold uppercase text-gray-200 mb-1">Operations / Studio Note</label>
             <input
               type="text"
               name="address"
               value={settings.address || ''}
               onChange={handleChange}
-              className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+              className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Social Media Links */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal-200/80 shadow-sm space-y-4">
-          <h2 className="text-base font-display font-bold text-navy-900 pb-3 border-b border-charcoal-100 flex items-center gap-2">
+        <div className="bg-[#111116] rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-sm space-y-4">
+          <h2 className="text-base font-display font-bold text-white pb-3 border-b border-white/[0.06] flex items-center gap-2">
             <Globe className="w-4 h-4 text-purple-brand" />
             <span>Social Profile URLs</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">Instagram URL</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">Instagram URL</label>
               <input
                 type="text"
                 name="instagram"
                 value={settings.socialLinks?.instagram || ''}
                 onChange={handleSocialChange}
-                className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">LinkedIn Company URL</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">LinkedIn Company URL</label>
               <input
                 type="text"
                 name="linkedin"
                 value={settings.socialLinks?.linkedin || ''}
                 onChange={handleSocialChange}
-                className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">Facebook Page URL</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">Facebook Page URL</label>
               <input
                 type="text"
                 name="facebook"
                 value={settings.socialLinks?.facebook || ''}
                 onChange={handleSocialChange}
-                className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1">TikTok URL</label>
+              <label className="block font-bold uppercase text-gray-200 mb-1">TikTok URL</label>
               <input
                 type="text"
                 name="tiktok"
                 value={settings.socialLinks?.tiktok || ''}
                 onChange={handleSocialChange}
-                className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
               />
             </div>
           </div>
@@ -278,13 +278,13 @@ export default function AdminSettings() {
       </form>
 
       {/* Security & Password Management Section */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-charcoal-200/80 shadow-sm space-y-6">
+      <div className="bg-[#111116] rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-sm space-y-6">
         <div>
-          <h2 className="text-base font-display font-bold text-navy-900 pb-3 border-b border-charcoal-100 flex items-center gap-2">
+          <h2 className="text-base font-display font-bold text-white pb-3 border-b border-white/[0.06] flex items-center gap-2">
             <Key className="w-4 h-4 text-purple-brand" />
             <span>Security & Admin Password Management</span>
           </h2>
-          <p className="text-xs text-charcoal-500 mt-2">
+          <p className="text-xs text-gray-400 mt-2">
             Update your administrative login credentials to maintain maximum portal security.
           </p>
         </div>
@@ -306,7 +306,7 @@ export default function AdminSettings() {
         <form onSubmit={handlePasswordSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1.5">
+              <label className="block font-bold uppercase text-gray-200 mb-1.5">
                 Current Password <span className="text-red-500">*</span>
               </label>
               <input
@@ -315,13 +315,13 @@ export default function AdminSettings() {
                 value={passwordForm.currentPassword}
                 onChange={handlePasswordChange}
                 placeholder="••••••••••••"
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none focus:border-purple-brand text-xs font-mono"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none focus:border-purple-brand text-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1.5">
+              <label className="block font-bold uppercase text-gray-200 mb-1.5">
                 New Password (Min. 8 chars) <span className="text-red-500">*</span>
               </label>
               <input
@@ -330,14 +330,14 @@ export default function AdminSettings() {
                 value={passwordForm.newPassword}
                 onChange={handlePasswordChange}
                 placeholder="••••••••••••"
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none focus:border-purple-brand text-xs font-mono"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none focus:border-purple-brand text-xs font-mono"
                 required
                 minLength={8}
               />
             </div>
 
             <div>
-              <label className="block font-bold uppercase text-charcoal-700 mb-1.5">
+              <label className="block font-bold uppercase text-gray-200 mb-1.5">
                 Confirm New Password <span className="text-red-500">*</span>
               </label>
               <input
@@ -346,7 +346,7 @@ export default function AdminSettings() {
                 value={passwordForm.confirmPassword}
                 onChange={handlePasswordChange}
                 placeholder="••••••••••••"
-                className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none focus:border-purple-brand text-xs font-mono"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none focus:border-purple-brand text-xs font-mono"
                 required
                 minLength={8}
               />
@@ -354,7 +354,7 @@ export default function AdminSettings() {
           </div>
 
           <div className="flex items-center justify-between pt-2">
-            <span className="text-[11px] text-charcoal-400">
+            <span className="text-[11px] text-gray-400">
               Session token will remain active after password update.
             </span>
             <button

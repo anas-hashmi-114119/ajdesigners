@@ -174,10 +174,10 @@ export default function AdminPortfolio() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">
+          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
             Portfolio Management
           </h1>
-          <p className="text-xs sm:text-sm text-charcoal-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-400 mt-1">
             Create, curate, edit, and organize concept projects and client showcases.
           </p>
         </div>
@@ -199,13 +199,13 @@ export default function AdminPortfolio() {
       )}
 
       {/* Projects Grid */}
-      <div className="bg-white rounded-3xl p-6 border border-charcoal-200/80 shadow-sm">
+      <div className="bg-[#111116] rounded-3xl p-6 border border-white/[0.08] shadow-sm">
         {loading ? (
-          <div className="text-center py-20 text-xs text-charcoal-500 animate-pulse">
+          <div className="text-center py-20 text-xs text-gray-400 animate-pulse">
             Loading portfolio catalog...
           </div>
         ) : projects.length === 0 ? (
-          <div className="text-center py-16 text-xs text-charcoal-500">
+          <div className="text-center py-16 text-xs text-gray-400">
             No projects in the database. Click 'Add New Project' to publish work.
           </div>
         ) : (
@@ -213,7 +213,7 @@ export default function AdminPortfolio() {
             {projects.map((proj) => (
               <div
                 key={proj._id}
-                className="bg-surface-light rounded-2xl overflow-hidden border border-charcoal-200 flex flex-col justify-between"
+                className="bg-[#0b0b0f] rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[16/9] bg-navy-900">
@@ -238,23 +238,23 @@ export default function AdminPortfolio() {
                   </div>
 
                   <div className="p-4">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-electric-600 mb-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#F5D791] mb-1">
                       {proj.category}
                     </div>
-                    <h3 className="text-sm font-display font-bold text-navy-900 line-clamp-1 mb-1">
+                    <h3 className="text-sm font-display font-bold text-white line-clamp-1 mb-1">
                       {proj.title}
                     </h3>
-                    <p className="text-xs text-charcoal-600 line-clamp-2">
+                    <p className="text-xs text-gray-300 line-clamp-2">
                       {proj.summary}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 pt-2 border-t border-charcoal-200/60 flex items-center justify-between">
+                <div className="p-4 pt-2 border-t border-white/[0.08] flex items-center justify-between">
                   <button
                     onClick={() => handleTogglePublished(proj)}
                     className={`flex items-center gap-1 text-[11px] font-semibold ${
-                      proj.published ? 'text-green-600' : 'text-charcoal-400'
+                      proj.published ? 'text-green-600' : 'text-gray-400'
                     }`}
                   >
                     {proj.published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -264,14 +264,14 @@ export default function AdminPortfolio() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleOpenEdit(proj)}
-                      className="p-1.5 rounded-lg text-charcoal-600 hover:text-navy-900 hover:bg-white"
+                      className="p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-[#111116]"
                       title="Edit project"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => handleDelete(proj._id)}
-                      className="p-1.5 rounded-lg text-charcoal-400 hover:text-red-600 hover:bg-red-50"
+                      className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50"
                       title="Delete project"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -287,38 +287,38 @@ export default function AdminPortfolio() {
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/80 backdrop-blur-md animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+          <div className="bg-[#111116] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
             <button
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-charcoal-100 text-charcoal-600 hover:bg-charcoal-200 flex items-center justify-center text-sm font-bold"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-charcoal-100 text-gray-300 hover:bg-white/[0.08] flex items-center justify-center text-sm font-bold"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <h2 className="text-xl font-display font-extrabold text-navy-900 mb-6">
+            <h2 className="text-xl font-display font-extrabold text-white mb-6">
               {editingProject ? 'Edit Portfolio Project' : 'Add New Portfolio Project'}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold uppercase text-charcoal-700 mb-1">Project Title</label>
+                <label className="block font-bold uppercase text-gray-200 mb-1">Project Title</label>
                 <input
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. LuxeAura Botanical Skincare"
-                  className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold uppercase text-charcoal-700 mb-1">Category</label>
+                  <label className="block font-bold uppercase text-gray-200 mb-1">Category</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -327,65 +327,65 @@ export default function AdminPortfolio() {
                 </div>
 
                 <div>
-                  <label className="block font-bold uppercase text-charcoal-700 mb-1">Industry</label>
+                  <label className="block font-bold uppercase text-gray-200 mb-1">Industry</label>
                   <input
                     type="text"
                     value={formData.industry}
                     onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
                     placeholder="e.g. Beauty & Skincare"
-                    className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold uppercase text-charcoal-700 mb-1">Services Provided (comma-separated)</label>
+                <label className="block font-bold uppercase text-gray-200 mb-1">Services Provided (comma-separated)</label>
                 <input
                   type="text"
                   value={formData.servicesProvided}
                   onChange={(e) => setFormData({ ...formData, servicesProvided: e.target.value })}
                   placeholder="AI Product Staging, Social Media Designs"
-                  className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-bold uppercase text-charcoal-700 mb-1">Summary (Short)</label>
+                <label className="block font-bold uppercase text-gray-200 mb-1">Summary (Short)</label>
                 <textarea
                   rows={2}
                   value={formData.summary}
                   onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                   placeholder="Concise 1-2 sentence overview for cards..."
-                  className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="block font-bold uppercase text-charcoal-700 mb-1">Full Project Narrative</label>
+                <label className="block font-bold uppercase text-gray-200 mb-1">Full Project Narrative</label>
                 <textarea
                   rows={4}
                   value={formData.fullDescription}
                   onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })}
                   placeholder="Detailed breakdown of the strategy, deliverables, and outcome..."
-                  className="w-full px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                 />
               </div>
 
               {/* Cover Image Input + File Upload */}
               <div>
-                <label className="block font-bold uppercase text-charcoal-700 mb-1">Cover Image URL</label>
+                <label className="block font-bold uppercase text-gray-200 mb-1">Cover Image URL</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={formData.coverImage}
                     onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
                     placeholder="https://... or upload local file below"
-                    className="flex-1 px-3 py-2 rounded-xl bg-surface-light border border-charcoal-200 focus:outline-none"
+                    className="flex-1 px-3 py-2 rounded-xl bg-[#0b0b0f] border border-white/[0.08] focus:outline-none"
                     required
                   />
-                  <label className="px-3 py-2 rounded-xl bg-navy-900 text-white cursor-pointer hover:bg-electric-600 transition-colors flex items-center gap-1 shrink-0">
+                  <label className="px-3 py-2 rounded-xl bg-gradient-to-r from-[#FFF1D2] via-[#F5D791] to-[#C69341] text-black cursor-pointer hover:bg-electric-600 transition-colors flex items-center gap-1 shrink-0">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{uploading ? 'Uploading...' : 'Upload'}</span>
                     <input type="file" onChange={handleFileUpload} className="hidden" accept="image/*" />
@@ -402,7 +402,7 @@ export default function AdminPortfolio() {
                     onChange={(e) => setFormData({ ...formData, isConcept: e.target.checked })}
                     className="text-purple-brand focus:ring-purple-brand"
                   />
-                  <span className="font-semibold text-charcoal-700">Clearly Label as Concept Exploration</span>
+                  <span className="font-semibold text-gray-200">Clearly Label as Concept Exploration</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -412,7 +412,7 @@ export default function AdminPortfolio() {
                     onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
                     className="text-electric-500 focus:ring-electric-500"
                   />
-                  <span className="font-semibold text-charcoal-700">Feature on Homepage</span>
+                  <span className="font-semibold text-gray-200">Feature on Homepage</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -422,15 +422,15 @@ export default function AdminPortfolio() {
                     onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
                     className="text-electric-500 focus:ring-electric-500"
                   />
-                  <span className="font-semibold text-charcoal-700">Visible (Published)</span>
+                  <span className="font-semibold text-gray-200">Visible (Published)</span>
                 </label>
               </div>
 
-              <div className="pt-4 border-t border-charcoal-200 flex justify-end gap-3">
+              <div className="pt-4 border-t border-white/[0.08] flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-charcoal-600 hover:bg-charcoal-100"
+                  className="px-4 py-2 rounded-xl text-gray-300 hover:bg-white/[0.06]"
                 >
                   Cancel
                 </button>

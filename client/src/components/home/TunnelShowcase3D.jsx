@@ -41,112 +41,40 @@ const TUNNEL_PROJECTS = [
       'Distinctive AI-generated editorial scenes and campaign visuals tailored to Kineta Studio’s minimalist palette.',
   },
   {
-    id: 'solis-product-staging',
+    id: 'solis-social-management',
     index: '04',
     title: 'Solis Trail Gear Studio',
-    category: 'AI Product Photography & Brand Identity',
+    category: 'Social Media Management',
     z: -30,
     side: 'right',
     image: '/showcase/solis/slide-2-product.jpg',
-    metric: 'Studio Product Staging',
+    metric: 'Monthly Social Calendar',
     summary:
-      'High-contrast outdoor product staging and packaging identity systems engineered for ecommerce launches.',
+      'Full-stack social content planning, branded grid visuals, scheduling, and monthly performance reporting.',
   },
   {
-    id: 'lumen-ugc-reel',
+    id: 'lumen-short-form-editing',
     index: '05',
     title: 'Lumen AW23 UGC Reel',
-    category: 'AI UGC-Style Video Ads',
+    category: 'Short-Form Video Editing',
     z: -36,
     side: 'left',
     image: '/showcase/lumen/slide-2-collection.jpg',
-    metric: '9:16 Vertical Ad Creatives',
+    metric: '9:16 Vertical Edits',
     summary:
-      'Vertical AI UGC-style video creatives structured for Meta and TikTok paid social testing.',
+      'High-retention Reels, TikToks, and YouTube Shorts with dynamic cuts, animated captions, and sound design.',
   },
   {
-    id: 'verdant-ai-campaign',
+    id: 'verdant-marketing-strategy',
     index: '06',
     title: 'Verdant Ritual Series',
-    category: 'AI Content Creation',
+    category: 'Social Media Marketing & Strategy',
     z: -42,
     side: 'right',
     image: '/showcase/verdant/slide-3-product.jpg',
-    metric: 'Monthly Visual Pack',
+    metric: 'Growth & Hook Strategy',
     summary:
-      'Art-directed AI imagery and carousel assets crafted for consistent multi-platform social storytelling.',
-  },
-  {
-    id: 'kineta-brand-kit',
-    index: '07',
-    title: 'Kineta Architectural Kit',
-    category: 'AI Product Photography & Brand Identity',
-    z: -48,
-    side: 'left',
-    image: '/showcase/kineta/slide-3-atelier.jpg',
-    metric: 'Brand Identity System',
-    summary:
-      'Refined typography, art-directed product stills, and cohesive brand guidelines for modern design studios.',
-  },
-  {
-    id: 'solis-ugc-launch',
-    index: '08',
-    title: 'Solis Field Ad Sprint',
-    category: 'AI UGC-Style Video Ads',
-    z: -54,
-    side: 'right',
-    image: '/showcase/solis/slide-1-hero.jpg',
-    metric: 'Hook & Script Sprints',
-    summary:
-      'AI presenter video ads pairing rugged product storytelling with crisp, readable on-screen captions.',
-  },
-  {
-    id: 'lumen-ai-editorial',
-    index: '09',
-    title: 'Lumen Editorial Drops',
-    category: 'AI Content Creation',
-    z: -60,
-    side: 'left',
-    image: '/showcase/lumen/slide-3-search-journal.jpg',
-    metric: 'Campaign Art Direction',
-    summary:
-      'Human-retouched generative AI lookbook scenes maintaining strict garment and color fidelity.',
-  },
-  {
-    id: 'verdant-product-photo',
-    index: '10',
-    title: 'Verdant Roast & Pack',
-    category: 'AI Product Photography & Brand Identity',
-    z: -66,
-    side: 'right',
-    image: '/showcase/verdant/slide-2-subscription.jpg',
-    metric: 'Ecommerce Packshots',
-    summary:
-      'Clean, studio-grade AI product photography and subscription packaging visuals ready for storefronts.',
-  },
-  {
-    id: 'kineta-ugc-spotlight',
-    index: '11',
-    title: 'Kineta Studio Spotlight',
-    category: 'AI UGC-Style Video Ads',
-    z: -72,
-    side: 'left',
-    image: '/showcase/kineta/slide-2-projects.jpg',
-    metric: 'Ad-Ready Exports',
-    summary:
-      'Structured presenter-led video ads highlighting key product benefits and clear calls to action.',
-  },
-  {
-    id: 'solis-ai-expeditions',
-    index: '12',
-    title: 'Solis Expedition Visuals',
-    category: 'AI Content Creation',
-    z: -78,
-    side: 'right',
-    image: '/showcase/solis/slide-3-expeditions.jpg',
-    metric: 'Visual Content Engine',
-    summary:
-      'Bespoke AI-assisted campaign imagery and social feed visuals built for high-growth outdoor brands.',
+      'Audience research, campaign concepts, and creative testing roadmaps engineered for measurable brand growth.',
   },
 ];
 
@@ -337,14 +265,14 @@ export default function TunnelShowcase3D() {
     scene.add(dirLight);
 
     // Warm overhead gallery bay lights spaced down the corridor (4 lights for fast Mac Retina shading)
-    for (let z = -14; z >= -86; z -= 24) {
+    for (let z = -14; z >= -54; z -= 20) {
       const bayLight = new THREE.PointLight(0xf5d791, 7.5, 28, 1.3);
       bayLight.position.set(0, 3.1, z);
       scene.add(bayLight);
     }
 
     const portalLight = new THREE.PointLight(0xfff1d2, 10, 48, 1.3);
-    portalLight.position.set(0, 0, -94);
+    portalLight.position.set(0, 0, -58);
     scene.add(portalLight);
 
     // =========================================================================
@@ -352,7 +280,7 @@ export default function TunnelShowcase3D() {
     // =========================================================================
     const tunnelWidth = 12.4;
     const tunnelHeight = 7.4;
-    const tunnelLength = 122;
+    const tunnelLength = 84;
 
     const floorTex = createArchitecturalTexture({
       baseColor: '#16161c',
@@ -361,7 +289,7 @@ export default function TunnelShowcase3D() {
       tilesX: 4,
       tilesY: 4,
       repeatX: 3,
-      repeatY: 28,
+      repeatY: 18,
     });
     const wallTex = createArchitecturalTexture({
       baseColor: '#1a1a22',
@@ -369,7 +297,7 @@ export default function TunnelShowcase3D() {
       seamColor: 'rgba(255, 255, 255, 0.06)',
       tilesX: 2,
       tilesY: 2,
-      repeatX: 24,
+      repeatX: 16,
       repeatY: 2,
     });
     const ceilingTex = createArchitecturalTexture({
@@ -379,7 +307,7 @@ export default function TunnelShowcase3D() {
       tilesX: 2,
       tilesY: 2,
       repeatX: 2,
-      repeatY: 24,
+      repeatY: 16,
     });
 
     const floorMat = new THREE.MeshStandardMaterial({
@@ -460,7 +388,7 @@ export default function TunnelShowcase3D() {
     const beamGeo = new THREE.BoxGeometry(tunnelWidth - 0.5, 0.38, 0.6);
     const beamLedGeo = new THREE.BoxGeometry(tunnelWidth - 2.4, 0.05, 0.12);
 
-    for (let z = -8; z >= -92; z -= 12) {
+    for (let z = -8; z >= -56; z -= 12) {
       const lCol = new THREE.Mesh(colGeo, columnMat);
       lCol.position.set(-tunnelWidth / 2 + 0.27, 0, z);
       scene.add(lCol);
@@ -574,7 +502,7 @@ export default function TunnelShowcase3D() {
     // END-OF-TUNNEL SOFT BLURRED VOLUMETRIC LIGHT (NO HARD SHAPES)
     // =========================================================================
     const portalGroup = new THREE.Group();
-    portalGroup.position.set(0, 0, -98);
+    portalGroup.position.set(0, 0, -62);
 
     const outerGlowTex = createGlowTexture(
       'rgba(255, 241, 210, 0.55)',
@@ -710,8 +638,8 @@ export default function TunnelShowcase3D() {
 
       const targetZ =
         rawProgress < 0.82
-          ? -(rawProgress / 0.82) * 86
-          : -(86 + ((rawProgress - 0.82) / 0.18) * 16);
+          ? -(rawProgress / 0.82) * 50
+          : -(50 + ((rawProgress - 0.82) / 0.18) * 14);
 
       const zLerp = 0.35;
       currentZ += (targetZ - currentZ) * zLerp;
@@ -880,7 +808,7 @@ export default function TunnelShowcase3D() {
       id="showcase-tunnel"
       ref={trackRef}
       aria-label="3D Showcase Tunnel"
-      className="relative w-full h-[340vh] sm:h-[460vh] bg-[#070709]"
+      className="relative w-full h-[230vh] sm:h-[280vh] bg-[#070709]"
     >
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#070709]">
         <div

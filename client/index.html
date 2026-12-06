@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
@@ -25,10 +25,13 @@
     <meta property="twitter:title" content="AJDesigners | Stop the Scroll. Scale Your Brand." />
     <meta property="twitter:description" content="End-to-end digital & creative growth. AI UGC Ads, Social Media Management, and Performance Marketing." />
 
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & Manrope -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Manrope (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
   </head>
   <body class="bg-[#070709] text-gray-100 font-sans antialiased selection:bg-[#C69341] selection:text-black">
     <div id="root"></div>

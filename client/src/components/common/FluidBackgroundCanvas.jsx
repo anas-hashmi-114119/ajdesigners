@@ -39,8 +39,8 @@ export default function FluidBackgroundCanvas() {
     );
     camera.position.z = 80;
 
-    // Strict DPR clamp to preserve GPU bandwidth & guarantee 120 FPS
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.2);
+    // Strict DPR clamp to 1.0 for soft ambient particles to preserve Mac GPU bandwidth
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     container.appendChild(renderer.domElement);
@@ -191,7 +191,7 @@ export default function FluidBackgroundCanvas() {
     const animate = (now) => {
       animationFrameId = requestAnimationFrame(animate);
       if (!isTabActive) return;
-      if (now - lastRender < 32) return;
+      if (now - lastRender < 48) return;
       lastRender = now;
 
       const elapsedTime = clock.getElapsedTime();

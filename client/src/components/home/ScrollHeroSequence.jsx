@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, Suspense, lazy } from 'react';
 import {
   motion,
   useScroll,
@@ -6,7 +6,8 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Calendar } from 'lucide-react';
-import Horizon3DScene from './Horizon3DScene';
+
+const Horizon3DScene = lazy(() => import('./Horizon3DScene'));
 
 /**
  * Generates a high-resolution edge-to-edge SVG wave path:
@@ -70,6 +71,7 @@ export default function ScrollHeroSequence({
   // INTERACTIVE "CLICK AND HOLD" + MAGNETIC BADGE
   // =========================================================================
   const [isHolding, setIsHolding] = useState(false);
+  const [shouldMount3D, setShouldMount3D] = useState(false);
 
   const phaseRef = useRef(0);
   const ampRef = useRef(46);
@@ -93,6 +95,21 @@ export default function ScrollHeroSequence({
   useEffect(() => {
     isHoldingRef.current = isHolding;
   }, [isHolding]);
+
+  useEffect(() => {
+    const unsubMount = scrollYProgress.on('change', (v) => {
+      if (v >= 0.08) {
+        setShouldMount3D(true);
+      }
+    });
+    const idleTimer = setTimeout(() => {
+      setShouldMount3D(true);
+    }, 1500);
+    return () => {
+      unsubMount();
+      clearTimeout(idleTimer);
+    };
+  }, [scrollYProgress]);
 
   useEffect(() => {
     return waveScaleFactor.on('change', (latest) => {
@@ -220,7 +237,7 @@ export default function ScrollHeroSequence({
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={handleHeroMouseLeave}
       aria-label="AJ Designers Hero Experience"
-      className="relative w-full h-[240vh] sm:h-[310vh] bg-[#070709]"
+      className="relative w-full h-[200vh] sm:h-[240vh] bg-[#070709]"
     >
       {/* PINNED STICKY VIEWPORT */}
       <div ref={stickyRef} className="sticky top-0 h-[100dvh] w-full overflow-hidden">
@@ -456,10 +473,14 @@ export default function ScrollHeroSequence({
           }}
           className="absolute inset-0 bg-[#070502] z-30 pointer-events-none"
         >
-          <Horizon3DScene
-            scrollYProgress={scrollYProgress}
-            prefersReducedMotion={prefersReducedMotion}
-          />
+          {shouldMount3D && (
+            <Suspense fallback={<div className="w-full h-full bg-[#070502]" />}>
+              <Horizon3DScene
+                scrollYProgress={scrollYProgress}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+            </Suspense>
+          )}
         </motion.div>
 
       </div>

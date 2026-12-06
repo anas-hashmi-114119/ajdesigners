@@ -65,8 +65,8 @@ export default function HomePage() {
       {/* ========================================================= */}
       {/* 2. BOLD KINETIC SERVICE MARQUEE (SEAMLESS #FDFBF7 EXIT)   */}
       {/* ========================================================= */}
-      <section className="bg-[#FDFBF7] overflow-hidden">
-        <div className="py-6 border-y border-[#C69341]/25 bg-[#FDFBF7]">
+      <section className="relative z-40 -mt-[8vh] bg-[#FDFBF7] overflow-hidden">
+        <div className="py-5 border-y border-[#C69341]/25 bg-[#FDFBF7]">
           <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#070709]">
@@ -86,7 +86,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="h-14 bg-gradient-to-b from-[#FDFBF7] to-[#070709]" />
+        <div className="h-5 bg-gradient-to-b from-[#FDFBF7] to-[#070709]" />
       </section>
 
       {/* ========================================================= */}

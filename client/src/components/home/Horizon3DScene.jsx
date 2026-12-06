@@ -298,7 +298,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       alpha: false,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -348,28 +348,24 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     // -----------------------------------------------------------------------
     // 3. SHARED MATTE-SATIN IVORY-GOLD 3D MATERIAL & EXTRUDE SETTINGS
     // -----------------------------------------------------------------------
-    const letterMaterial = new THREE.MeshPhysicalMaterial({
+    const letterMaterial = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#faf6ed'),
       roughness: 0.34,
-      metalness: 0.06,
-      clearcoat: 0.26,
-      clearcoatRoughness: 0.32,
+      metalness: 0.08,
     });
 
-    const reflectionMaterial = new THREE.MeshPhysicalMaterial({
+    const reflectionMaterial = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#e6cfa0'),
-      roughness: 0.42,
+      roughness: 0.44,
       metalness: 0.06,
       transparent: true,
       opacity: 0.34,
     });
 
-    const sphereMaterial = new THREE.MeshPhysicalMaterial({
+    const sphereMaterial = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#fbf7ee'),
       roughness: 0.30,
-      metalness: 0.04,
-      clearcoat: 0.28,
-      clearcoatRoughness: 0.28,
+      metalness: 0.05,
       emissive: new THREE.Color('#fdfbf7'),
       emissiveIntensity: 0.05,
     });
@@ -377,11 +373,11 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     const extrudeSettings = {
       depth: 0.42,
       bevelEnabled: true,
-      bevelSegments: 6,
+      bevelSegments: 4,
       steps: 1,
       bevelSize: 0.032,
       bevelThickness: 0.048,
-      curveSegments: 32,
+      curveSegments: 18,
     };
 
     // -----------------------------------------------------------------------
@@ -480,7 +476,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
 
     // Separate 3D Sphere for the "i" dot
     const sphereRadius = 0.145;
-    const sphereGeo = new THREE.SphereGeometry(sphereRadius, 48, 48);
+    const sphereGeo = new THREE.SphereGeometry(sphereRadius, 32, 32);
     disposableGeometries.push(sphereGeo);
 
     const iDotSphere = new THREE.Mesh(sphereGeo, sphereMaterial);
@@ -690,13 +686,22 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     // 7. ANIMATION LOOP DRIVEN BY SCROLL PROGRESS
     // -----------------------------------------------------------------------
     let rafId = 0;
+    let lastRenderedProgress = -1;
     const startTime = performance.now();
     const targetLookAt = new THREE.Vector3();
     const currentCamPos = new THREE.Vector3();
 
     const renderFrame = (now) => {
       rafId = requestAnimationFrame(renderFrame);
+      if (document.visibilityState !== 'visible') return;
+
       const p = progressRef.current;
+      // Pause WebGL rendering completely when Stage 3/4 is hidden or scrolled past
+      if ((p < 0.34 || p >= 0.998) && lastRenderedProgress !== -1) {
+        return;
+      }
+      lastRenderedProgress = p;
+
       const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
 
       mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.06;
@@ -705,13 +710,13 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       // Stage A (0.38->0.42): Horizon appears first over empty stage
       // Stage B (0.40->0.56): Staggered 3D letter tumble-in + reflection sync
       // Stage C (0.46->0.60): Whole-word collective 3D tilt & settle onto y = 0
-      // Stage D (0.60->0.98): Resting view -> camera dolly to 'i' sphere -> #FDFBF7 portal
+      // Stage D (0.60->0.995): Resting view -> camera dolly to 'i' sphere -> #FDFBF7 portal
       const horizonAppearT = prefersReducedMotion ? 1 : smoothstep(0.38, 0.42, p);
-      const dollyT = prefersReducedMotion ? 0 : smoothstep(0.72, 0.89, p);
-      const sphereZoomT = prefersReducedMotion ? 0 : smoothstep(0.86, 0.965, p);
+      const dollyT = prefersReducedMotion ? 0 : smoothstep(0.72, 0.90, p);
+      const sphereZoomT = prefersReducedMotion ? 0 : smoothstep(0.89, 0.985, p);
       const portalFillT = prefersReducedMotion
-        ? smoothstep(0.88, 0.96, p)
-        : smoothstep(0.925, 0.975, p);
+        ? smoothstep(0.90, 0.98, p)
+        : smoothstep(0.945, 0.995, p);
 
       const updateTumbleMesh = (m, refM, idx) => {
         const start = 0.40 + idx * 0.0055;

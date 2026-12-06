@@ -352,8 +352,8 @@ export default function ScrollHeroSequence({
                     onMouseMove={handleBadgeMouseMove}
                     onMouseLeave={handleBadgeMouseLeave}
                     className={`group relative inline-flex items-center gap-2.5 sm:gap-3 px-4 py-2 sm:py-2.5 rounded-full select-none touch-none transition-all duration-300 ${isHolding
-                        ? 'scale-95 bg-[#1b160e] text-[#FFF1D2] shadow-[0_0_32px_rgba(198,148,64,0.55)]'
-                        : 'bg-[#070709] text-white hover:bg-[#191510] hover:text-[#F5D791] hover:shadow-[0_0_24px_rgba(198,148,64,0.4)] hover:scale-105 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
+                      ? 'scale-95 bg-[#1b160e] text-[#FFF1D2] shadow-[0_0_32px_rgba(198,148,64,0.55)]'
+                      : 'bg-[#070709] text-white hover:bg-[#191510] hover:text-[#F5D791] hover:shadow-[0_0_24px_rgba(198,148,64,0.4)] hover:scale-105 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
                       } border border-[#C69440]/55 hover:border-[#C69440]`}
                   >
                     {isHolding && (
@@ -385,8 +385,8 @@ export default function ScrollHeroSequence({
                       </svg>
                       <span
                         className={`absolute w-2 h-2 rounded-full transition-transform duration-200 ${isHolding
-                            ? 'bg-[#FFF1D2] scale-125'
-                            : 'bg-[#C69440] group-hover:scale-110'
+                          ? 'bg-[#FFF1D2] scale-125'
+                          : 'bg-[#C69440] group-hover:scale-110'
                           }`}
                       />
                     </span>
@@ -406,7 +406,7 @@ export default function ScrollHeroSequence({
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
-                  We partner with growing brands to craft standout product visuals, scroll-stopping video ads, and social content built by real creatives.
+                  Your brand deserves better than generic content. Our team of real creatives works with growing businesses to make product visuals, video ads, and social posts that actually grab attention.
                 </p>
 
                 {/* Primary & Secondary CTA Buttons */}

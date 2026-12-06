@@ -583,7 +583,7 @@ export default function PricingPage() {
 
         {/* 1. SERVICE TABS (PILL SWITCHER LIKE REFERENCE IMAGE 1) */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex flex-wrap lg:flex-nowrap items-center justify-center gap-1 p-1.5 rounded-3xl lg:rounded-full bg-[#111116] border border-white/[0.08] shadow-xl max-w-full">
+          <div className="inline-flex flex-wrap lg:flex-nowrap items-center justify-center gap-0.5 xl:gap-1 p-1.5 rounded-3xl lg:rounded-full bg-[#111116] border border-white/[0.08] shadow-xl">
             {PRICING_SERVICES.map((svc) => {
               const Icon = svc.icon;
               const isActive = svc.id === activeService.id;
@@ -592,12 +592,12 @@ export default function PricingPage() {
                   key={svc.id}
                   type="button"
                   onClick={() => handleSelectService(svc)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-full text-[11px] xl:text-xs font-bold whitespace-nowrap transition-all duration-200 ${isActive
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-2.5 py-2 rounded-full text-[10.5px] xl:text-[11px] font-bold whitespace-nowrap transition-all duration-200 ${isActive
                     ? 'bg-[#C69440] text-black shadow-[0_0_20px_rgba(198,148,64,0.35)]'
                     : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'
                     }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-black' : 'text-[#C69440]'}`} />
+                  <Icon className={`w-3 h-3 xl:w-3.5 xl:h-3.5 shrink-0 ${isActive ? 'text-black' : 'text-[#C69440]'}`} />
                   <span>{svc.tabLabel}</span>
                 </button>
               );

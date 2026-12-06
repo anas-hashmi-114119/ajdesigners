@@ -3,7 +3,6 @@ import {
   motion,
   useScroll,
   useTransform,
-  useSpring,
   useMotionValueEvent,
   useReducedMotion,
 } from 'framer-motion';
@@ -371,18 +370,11 @@ export default function HorizontalServicesStage() {
     offset: ['start start', 'end end'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 320,
-    damping: 36,
-    mass: 0.5,
-    restDelta: 0.001,
-  });
-
-  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const clampedProgress = Math.min(1, Math.max(0, latest));
     const rawIndex = Math.round(clampedProgress * (SERVICES_DATA.length - 1));
     const safeIndex = Math.min(SERVICES_DATA.length - 1, Math.max(0, rawIndex));
-    setActiveCardIndex(safeIndex);
+    setActiveCardIndex((prev) => (prev === safeIndex ? prev : safeIndex));
   });
 
   const cardWidth = windowWidth < 640 ? 300 : windowWidth < 1024 ? 350 : 388;
@@ -390,7 +382,7 @@ export default function HorizontalServicesStage() {
   const cardPitch = cardWidth + cardGap;
   const totalTrackTravel = (SERVICES_DATA.length - 1) * cardPitch;
 
-  const trackX = useTransform(smoothProgress, [0, 1], [0, -totalTrackTravel]);
+  const trackX = useTransform(scrollYProgress, [0, 1], [0, -totalTrackTravel]);
 
   const jumpToCard = (index) => {
     const maxIdx = SERVICES_DATA.length - 1;
@@ -465,7 +457,7 @@ export default function HorizontalServicesStage() {
       tabIndex={0}
       onKeyDown={handleTrackKeyDown}
       aria-label="Our Services Carousel"
-      className="relative h-[360vh] bg-[#070709] border-y border-white/[0.08] focus:outline-none"
+      className="relative h-[230vh] sm:h-[260vh] bg-[#070709] border-y border-white/[0.08] focus:outline-none"
     >
       {/* Sticky Viewport Stage (Locked in view while scrolling through 01 to 06) */}
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between py-4 sm:py-8 px-4 sm:px-8 select-none">
@@ -534,8 +526,9 @@ export default function HorizontalServicesStage() {
                     width: `${cardWidth}px`,
                     marginRight: `${cardGap}px`,
                     transformOrigin: 'bottom center',
+                    contain: 'layout style paint',
                   }}
-                  className={`shrink-0 h-[430px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-all duration-500 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
+                  className={`shrink-0 h-[430px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-[transform,opacity] duration-300 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
                   data-cursor-text="EXPLORE"
                 >
                   {/* TOP VISUAL SHOWCASE CANVAS */}
@@ -543,8 +536,9 @@ export default function HorizontalServicesStage() {
                     <img
                       src={service.image}
                       alt={service.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 opacity-80 group-hover:opacity-95"
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 opacity-80 group-hover:opacity-95"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/25 to-transparent" />
 

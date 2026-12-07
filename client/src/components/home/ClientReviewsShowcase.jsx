@@ -242,9 +242,9 @@ export default function ClientReviewsShowcase() {
                 <button
                   onClick={() => setIsModalOpen(true)}
                   data-cursor-text="ADD REVIEW"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 border border-white/30 shadow-md"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 border border-white/30 shadow-md"
                 >
-                  <PlusCircle className="w-4 h-4 text-black" />
+                  <PlusCircle className="w-4 h-4 text-white" />
                   <span>Leave a Review</span>
                 </button>
 
@@ -405,9 +405,9 @@ export default function ClientReviewsShowcase() {
             <button
               onClick={() => setIsModalOpen(true)}
               data-cursor-text="ADD REVIEW"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 border border-white/30 shadow-md self-start sm:self-center shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 border border-white/30 shadow-md self-start sm:self-center shrink-0"
             >
-              <PlusCircle className="w-4 h-4 text-black" />
+              <PlusCircle className="w-4 h-4 text-white" />
               <span>Leave a Review</span>
             </button>
           </div>
@@ -592,7 +592,7 @@ export default function ClientReviewsShowcase() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>
@@ -601,7 +601,7 @@ export default function ClientReviewsShowcase() {
                         </>
                       ) : (
                         <>
-                          <CheckCircle2 className="w-4 h-4 text-black" />
+                          <CheckCircle2 className="w-4 h-4 text-white" />
                           <span>Submit for Review</span>
                         </>
                       )}

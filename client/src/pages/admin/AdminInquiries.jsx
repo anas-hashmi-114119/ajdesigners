@@ -162,7 +162,7 @@ export default function AdminInquiries() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-colors whitespace-nowrap ${
                 statusFilter === st
-                  ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black'
+                  ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white'
                   : 'bg-[#0b0b0f] text-gray-200 hover:bg-white/[0.08]'
               }`}
             >

@@ -458,7 +458,7 @@ export default function ContactPage() {
                     type="submit"
                     disabled={loading}
                     data-cursor-text="SEND"
-                    className="w-full py-4 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-4 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <span>Submitting Your Inquiry...</span>

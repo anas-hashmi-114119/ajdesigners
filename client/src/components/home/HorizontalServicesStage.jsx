@@ -856,7 +856,7 @@ export default function HorizontalServicesStage() {
               <button
                 type="button"
                 onClick={scrollToBooking}
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
+                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
               >
                 <span>Book a Free 30-Minute Creative Call</span>
                 <ArrowRight className="w-4 h-4" />

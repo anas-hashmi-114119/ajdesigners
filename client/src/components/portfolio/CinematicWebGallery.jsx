@@ -137,11 +137,11 @@ export default function CinematicWebGallery() {
                 <div className="pt-3">
                   <button
                     onClick={() => handleBookProject(project.title)}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all shadow-lg border border-white/30"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all shadow-lg border border-white/30"
                   >
-                    <Calendar className="w-4 h-4 text-black" />
+                    <Calendar className="w-4 h-4 text-white" />
                     <span>Get a Website Like This</span>
-                    <ArrowUpRight className="w-4 h-4 text-black" />
+                    <ArrowUpRight className="w-4 h-4 text-white" />
                   </button>
                 </div>
               </div>

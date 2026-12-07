@@ -66,7 +66,7 @@ export default function AdminOverview() {
 
         <Link
           to="/admin/inquiries"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-sm hover:opacity-95 transition-opacity"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] shadow-sm hover:opacity-95 transition-opacity"
         >
           <Inbox className="w-4 h-4" />
           <span>Manage Inquiries</span>

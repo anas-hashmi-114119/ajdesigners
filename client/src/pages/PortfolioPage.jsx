@@ -156,7 +156,7 @@ export default function PortfolioPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-[#C69440] text-black font-extrabold shadow-[0_0_20px_rgba(198,148,64,0.3)] border border-[#C69440]'
+                    ? 'bg-[#C69440] text-white font-extrabold shadow-[0_0_20px_rgba(198,148,64,0.3)] border border-[#C69440]'
                     : 'bg-[#111116] text-gray-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]'
                 }`}
               >
@@ -240,10 +240,10 @@ export default function PortfolioPage() {
               <a
                 href="#booking-calendar"
                 onClick={() => setSelectedProject(null)}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold hover:scale-[1.02] transition-all"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold hover:scale-[1.02] transition-all"
               >
                 <span>Inquire About Similar Project</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-black" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-white" />
               </a>
             </div>
           </div>

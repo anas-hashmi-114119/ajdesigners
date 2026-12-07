@@ -206,7 +206,7 @@ export default function HeroVisualMotionCard() {
               
               {/* Centered Play Button */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-7 h-7 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black flex items-center justify-center shadow-glow-gold group-hover/thumb:scale-110 transition-transform">
+                <div className="w-7 h-7 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-white flex items-center justify-center shadow-glow-gold group-hover/thumb:scale-110 transition-transform">
                   <Play className="w-3 h-3 fill-current ml-0.5" />
                 </div>
               </div>

@@ -91,7 +91,7 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-black font-bold shadow-sm'
+                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-bold shadow-sm'
                         : 'text-gray-400 hover:text-white hover:bg-white/5'
                     }`
                   }
@@ -152,7 +152,7 @@ export default function AdminLayout() {
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:opacity-95 transition-opacity"
             >
               <span>View Public Portal</span>
               <ExternalLink className="w-3.5 h-3.5" />

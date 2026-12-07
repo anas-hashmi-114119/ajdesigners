@@ -326,7 +326,7 @@ export default function ServicesPage() {
 
                       <Link
                         to={`/pricing#${srv.slug}`}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold transition-all shrink-0"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold transition-all shrink-0"
                       >
                         <span>{srv.ctaLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export default function ServicesPage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/pricing"
-              className="px-7 py-3.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black text-xs font-extrabold shadow-glow-gold transition-all inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-white text-xs font-extrabold shadow-glow-gold transition-all inline-flex items-center gap-2"
             >
               <span>Build Your Custom Plan</span>
               <ArrowRight className="w-4 h-4" />

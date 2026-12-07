@@ -193,7 +193,7 @@ export default function MeetTheTeam() {
                           {member.name}
                         </div>
                       </div>
-                      <span className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white/80 group-hover:bg-[#C69440] group-hover:text-black group-hover:border-[#C69440] transition-colors">
+                      <span className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white/80 group-hover:bg-[#C69440] group-hover:text-white group-hover:border-[#C69440] transition-colors">
                         <ArrowUpRight className="w-4 h-4" />
                       </span>
                     </div>

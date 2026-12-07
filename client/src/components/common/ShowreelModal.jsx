@@ -88,7 +88,7 @@ export default function ShowreelModal({ isOpen, onClose }) {
             <Link
               to="/contact"
               onClick={onClose}
-              className="px-6 py-2.5 rounded-full text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold flex items-center gap-2"
+              className="px-6 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold flex items-center gap-2"
             >
               <span>Book Strategy Session</span>
               <ArrowRight className="w-4 h-4" />

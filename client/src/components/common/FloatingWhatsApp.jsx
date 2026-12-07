@@ -11,7 +11,7 @@ export default function FloatingWhatsApp() {
         <div className="mb-3 w-80 bg-[#111116] rounded-3xl p-5 shadow-2xl border border-white/[0.08] backdrop-blur-xl animate-in fade-in duration-200 text-gray-200">
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#C69440] hover:bg-[#d19f4b] text-black flex items-center justify-center font-extrabold text-xs shadow-glow-gold">
+              <div className="w-8 h-8 rounded-xl bg-[#C69440] hover:bg-[#d19f4b] text-white flex items-center justify-center font-extrabold text-xs shadow-glow-gold">
                 AJ
               </div>
               <div>
@@ -38,10 +38,10 @@ export default function FloatingWhatsApp() {
             <a
               href="#booking-calendar"
               onClick={() => setIsOpen(false)}
-              className="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
+              className="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] shadow-glow-gold flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-transform"
             >
               <span>Schedule a Strategy Session</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-black" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-white" />
             </a>
 
             <a
@@ -60,10 +60,10 @@ export default function FloatingWhatsApp() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         data-cursor-text="CHAT"
-        className="w-14 h-14 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-black shadow-glow-gold hover:scale-110 active:scale-95 transition-all flex items-center justify-center border border-white/30"
+        className="w-14 h-14 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-white shadow-glow-gold hover:scale-110 active:scale-95 transition-all flex items-center justify-center border border-white/30"
         aria-label="Direct WhatsApp Consultation"
       >
-        {isOpen ? <X className="w-6 h-6 text-black" /> : <MessageCircle className="w-6 h-6 text-black" />}
+        {isOpen ? <X className="w-6 h-6 text-white" /> : <MessageCircle className="w-6 h-6 text-white" />}
       </button>
     </div>
   );

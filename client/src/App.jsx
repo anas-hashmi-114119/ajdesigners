@@ -6,7 +6,6 @@ import FloatingWhatsApp from './components/common/FloatingWhatsApp';
 import SmoothScrollProvider from './components/common/SmoothScrollProvider';
 import BrandIntroAnimation from './components/common/BrandIntroAnimation';
 import CustomCursor from './components/common/CustomCursor';
-import GrainOverlay from './components/common/GrainOverlay';
 import FluidBackgroundCanvas from './components/common/FluidBackgroundCanvas';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import Navbar from './components/layout/Navbar';
@@ -44,7 +43,6 @@ function PublicLayout() {
       <SmoothScrollProvider>
         <BrandIntroAnimation />
         <FluidBackgroundCanvas />
-        <GrainOverlay />
         <CustomCursor />
         <div className="flex flex-col min-h-screen bg-[#070709] text-gray-100 selection:bg-electric-500 selection:text-white relative">
           <Navbar />

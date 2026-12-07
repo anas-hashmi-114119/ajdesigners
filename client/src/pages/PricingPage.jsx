@@ -570,11 +570,11 @@ export default function PricingPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* MAIN HEADING */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C69440] font-bold">
-            Transparent USD Pricing
-          </span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold">Transparent USD Pricing</div>
+
+
           <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
-            Build Your Plan. <span className="text-[#C69440]">See The Price Live.</span>
+            Build Your Plan. <span className="text-[#C69440] gradient-text">See The Price Live.</span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
             Choose a service below, dial in your creative volume, and see the exact plan built for your brand.

@@ -61,6 +61,23 @@
   box-shadow: 0 0 35px -5px rgba(198, 147, 65, 0.28);
 }
 
+/* Signature Obsidian + Gold Hover Glow for Eyebrow Pills & Badges */
+.eyebrow-glow {
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eyebrow-glow:hover {
+  background-color: #191510 !important;
+  border-color: rgba(198, 148, 64, 0.65) !important;
+  color: #F5D791 !important;
+  box-shadow: 0 0 22px rgba(198, 148, 64, 0.35);
+  transform: translateY(-1px);
+}
+
 /* Hardware accelerated layer */
 .gpu-layer {
   transform: translateZ(0);

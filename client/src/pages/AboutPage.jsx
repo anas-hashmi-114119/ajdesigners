@@ -17,13 +17,13 @@ export default function AboutPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-electric-400 text-xs font-semibold mb-6">
+            <div className="eyebrow-glow inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-electric-400 text-xs font-semibold mb-6">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Agency Story & Leadership</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-              Creativity Meets <span className="gradient-text">Digital Strategy.</span>
+              Creativity Meets <br /><span className="gradient-text">Digital Strategy.</span>
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
@@ -38,7 +38,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold">
+              <div className="eyebrow-glow inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold">
                 <span>Founding Vision</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">

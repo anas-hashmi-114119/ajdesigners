@@ -263,7 +263,7 @@ export default function ScrollHeroSequence({
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-4xl space-y-4 sm:space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
+                <div className="eyebrow-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                   <span>END-TO-END DIGITAL &amp; CREATIVE GROWTH</span>
                 </div>

@@ -829,7 +829,7 @@ export default function TunnelShowcase3D() {
 
         {/* Minimal Editorial HUD Overlay */}
         <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/85 backdrop-blur-md border border-gold-500/30 text-gold-300 text-[11px] font-mono uppercase tracking-widest">
+          <div className="eyebrow-glow pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/85 backdrop-blur-md border border-gold-500/30 text-gold-300 text-[11px] font-mono uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
             <span>3D Architectural Gallery</span>
           </div>

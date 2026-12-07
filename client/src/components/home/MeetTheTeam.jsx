@@ -45,9 +45,9 @@ export default function MeetTheTeam() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-left max-w-2xl space-y-2.5 mb-10">
-          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C69440] font-bold">
-            Executive Leadership
-          </span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold">Executive Leadership</div>
+
+
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white leading-tight">
             Meet <span className="text-[#C69440]">The Founder.</span>
           </h2>

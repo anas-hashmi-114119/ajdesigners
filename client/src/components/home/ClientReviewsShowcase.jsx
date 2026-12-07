@@ -227,7 +227,7 @@ export default function ClientReviewsShowcase() {
             {/* ========================================================= */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider">
+                <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5 text-gold-400" />
                   <span>Client Proof &amp; Feedback</span>
                 </div>
@@ -390,7 +390,7 @@ export default function ClientReviewsShowcase() {
           /* Compact unpublished state: no unverified testimonials or fake metrics displayed */
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl bg-[#111116] border border-white/[0.08]">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider">
+              <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 text-gold-400" />
                 <span>Client Proof &amp; Feedback</span>
               </div>

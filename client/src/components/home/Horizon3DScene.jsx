@@ -695,11 +695,11 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       // Stage C (0.46->0.60): Whole-word collective 3D tilt & settle onto y = 0
       // Stage D (0.60->0.995): Resting view -> camera dolly to 'i' sphere -> #FDFBF7 portal
       const horizonAppearT = prefersReducedMotion ? 1 : smoothstep(0.38, 0.42, p);
-      const dollyT = prefersReducedMotion ? 0 : smoothstep(0.72, 0.90, p);
-      const sphereZoomT = prefersReducedMotion ? 0 : smoothstep(0.89, 0.985, p);
+      const dollyT = prefersReducedMotion ? 0 : smoothstep(0.70, 0.88, p);
+      const sphereZoomT = prefersReducedMotion ? 0 : smoothstep(0.84, 0.94, p);
       const portalFillT = prefersReducedMotion
-        ? smoothstep(0.90, 0.98, p)
-        : smoothstep(0.945, 0.995, p);
+        ? smoothstep(0.86, 0.94, p)
+        : smoothstep(0.89, 0.955, p);
 
       const updateTumbleMesh = (m, refM, idx) => {
         const start = 0.40 + idx * 0.0055;
@@ -806,7 +806,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
         targetLookAt.copy(midLook);
       }
 
-      sphereMaterial.emissiveIntensity = lerp(0.05, 0.95, sphereZoomT);
+      sphereMaterial.emissiveIntensity = lerp(0.45, 2.8, sphereZoomT);
 
       camera.position.copy(currentCamPos);
       camera.lookAt(targetLookAt);

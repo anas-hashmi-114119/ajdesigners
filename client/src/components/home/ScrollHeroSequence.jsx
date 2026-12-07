@@ -272,7 +272,7 @@ export default function ScrollHeroSequence({
                   <span className="block text-[clamp(1.9rem,3.4vw,3rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.15]">
                     Stop the Scroll
                   </span>
-                  <span className="block text-[clamp(2.8rem,5.6vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1.5 text-[#C69440]">
+                  <span className="block text-[clamp(2.8rem,5.6vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1.5 bg-gradient-to-r from-[#F5D791] via-[#C69440] to-[#9E6F24] bg-clip-text text-transparent">
                     Scale Your Brand.
                   </span>
                 </h1>
@@ -415,7 +415,7 @@ export default function ScrollHeroSequence({
                     href="#booking-calendar"
                     onClick={onScrollToCalendar}
                     data-cursor-text="BOOK CALL"
-                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-black bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
                   >
                     <Calendar className="w-4 h-4 shrink-0" />
                     <span>Book a Free Strategy Call</span>

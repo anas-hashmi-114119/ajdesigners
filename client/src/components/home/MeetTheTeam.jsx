@@ -41,9 +41,9 @@ export default function MeetTheTeam() {
         }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-2.5 mb-12">
+        <div className="text-left max-w-2xl space-y-2.5 mb-10">
           <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#C69440] font-bold">
             Executive Leadership
           </span>
@@ -55,7 +55,7 @@ export default function MeetTheTeam() {
         {/* Interactive Founder Spotlight */}
         <div
           ref={containerRef}
-          className="flex items-center justify-center max-w-4xl mx-auto"
+          className="flex items-center justify-start"
         >
           {TEAM_MEMBERS.map((member) => {
             const isExpanded = expandedId === member.id;

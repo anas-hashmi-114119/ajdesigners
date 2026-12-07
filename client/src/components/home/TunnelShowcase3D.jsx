@@ -138,13 +138,13 @@ function createArchitecturalTexture({
 /**
  * Creates a crisp high-DPI CanvasTexture plaque for below each 3D wall frame.
  */
-function createPlaqueTexture(project) {
+function createPlaqueTexture(project, maxAnisotropy = 8) {
   const canvas = document.createElement('canvas');
-  canvas.width = 768;
-  canvas.height = 170;
+  canvas.width = 1600;
+  canvas.height = 400;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = 'rgba(14, 14, 19, 0.94)';
+  ctx.fillStyle = 'rgba(14, 14, 19, 0.96)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
@@ -152,28 +152,34 @@ function createPlaqueTexture(project) {
   grad.addColorStop(0.5, '#F5D791');
   grad.addColorStop(1, '#9E6F24');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, canvas.width, 4);
+  ctx.fillRect(0, 0, canvas.width, 8);
 
-  ctx.font = '600 19px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillStyle = '#DDA74F';
+  ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
+
+  ctx.font = '700 40px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillStyle = '#DDA74F';
   ctx.fillText(
     `${project.index}  //  ${project.category.toUpperCase()}`,
-    28,
-    46,
-    canvas.width - 56
+    56,
+    108,
+    canvas.width - 112
   );
 
-  ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '800 72px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#FDFBF7';
-  ctx.fillText(project.title, 28, 94, canvas.width - 56);
+  ctx.fillText(project.title, 56, 224, canvas.width - 112);
 
-  ctx.font = '600 20px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '600 42px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#F5D791';
-  ctx.fillText(project.metric, 28, 136, canvas.width - 56);
+  ctx.fillText(project.metric, 56, 320, canvas.width - 112);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = maxAnisotropy;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.generateMipmaps = true;
   texture.needsUpdate = true;
   return texture;
 }
@@ -470,8 +476,10 @@ export default function TunnelShowcase3D() {
       group.add(rimMesh);
 
       // Project Image Plane
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       const imgTex = textureLoader.load(proj.image);
       imgTex.colorSpace = THREE.SRGBColorSpace;
+      imgTex.anisotropy = maxAniso;
       const imgMat = new THREE.MeshBasicMaterial({
         map: imgTex,
       });
@@ -481,7 +489,7 @@ export default function TunnelShowcase3D() {
       group.add(imgMesh);
 
       // Typography Plaque Below Frame
-      const plaqueTex = createPlaqueTexture(proj);
+      const plaqueTex = createPlaqueTexture(proj, maxAniso);
       const plaqueMat = new THREE.MeshBasicMaterial({
         map: plaqueTex,
         transparent: true,

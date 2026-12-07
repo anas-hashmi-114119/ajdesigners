@@ -98,7 +98,7 @@ export default function InteractiveWorkflowPipeline() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
+          <div className="eyebrow-glow inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
             <span>5-Step Process</span>
           </div>

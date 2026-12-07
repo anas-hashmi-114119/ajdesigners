@@ -570,7 +570,7 @@ export default function PricingPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* MAIN HEADING */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold">Transparent USD Pricing</div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold eyebrow-glow">Transparent USD Pricing</div>
 
 
           <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
@@ -608,7 +608,7 @@ export default function PricingPage() {
         {/* 2. INTERACTIVE VOLUME SLIDER + WE RECOMMEND CARD (REFERENCE IMAGE 2) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
           {/* Left Panel: Slider & Toggles */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#0e0e13] border border-white/[0.08] p-7 sm:p-9 flex flex-col justify-between shadow-2xl">
+          <div className="eyebrow-glow lg:col-span-6 rounded-3xl bg-[#0e0e13] border border-white/[0.08] p-7 sm:p-9 flex flex-col justify-between shadow-2xl">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C69440] font-bold">
                 {activeService.volumeLabel}
@@ -693,7 +693,7 @@ export default function PricingPage() {
           </div>
 
           {/* Right Panel: WE RECOMMEND */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#111116] border border-[#C69440]/35 p-7 sm:p-9 flex flex-col justify-between shadow-2xl">
+          <div className="eyebrow-glow lg:col-span-6 rounded-3xl bg-[#111116] border border-[#C69440]/35 p-7 sm:p-9 flex flex-col justify-between shadow-2xl">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C69440] font-bold">
                 WE RECOMMEND
@@ -752,7 +752,7 @@ export default function PricingPage() {
           {activeService.tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all ${tier.highlighted
+              className={`eyebrow-glow rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all ${tier.highlighted
                 ? 'bg-[#141319] border-[#C69440]/70 shadow-[0_0_32px_rgba(198,148,64,0.14)]'
                 : 'bg-[#0e0e13] border-white/[0.08]'
                 }`}

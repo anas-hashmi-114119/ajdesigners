@@ -345,11 +345,11 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
     });
 
     const sphereMaterial = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#fbf7ee'),
-      roughness: 0.30,
-      metalness: 0.05,
-      emissive: new THREE.Color('#fdfbf7'),
-      emissiveIntensity: 0.05,
+      color: new THREE.Color('#ffffff'),
+      roughness: 0.25,
+      metalness: 0.02,
+      emissive: new THREE.Color('#ffffff'),
+      emissiveIntensity: 0.08,
     });
 
     const extrudeSettings = {
@@ -881,15 +881,11 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
         </div>
       </div>
 
-      {/* Seamless Dark Obsidian Portal Fill Overlay (matches Studio section in HomePage.jsx) */}
+      {/* Seamless White Portal Fill Overlay (matches white Studio section in HomePage.jsx) */}
       <div
         ref={portalFadeRef}
-        style={{
-          opacity: 0,
-          backgroundImage:
-            'radial-gradient(ellipse 65% 50% at 50% 45%, rgba(198, 148, 64, 0.12) 0%, rgba(7, 7, 9, 0) 75%)',
-        }}
-        className="absolute inset-0 z-20 bg-[#070709] pointer-events-none"
+        style={{ opacity: 0 }}
+        className="absolute inset-0 z-20 bg-white pointer-events-none"
       />
     </div>
   );

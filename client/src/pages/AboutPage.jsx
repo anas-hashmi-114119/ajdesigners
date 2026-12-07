@@ -53,10 +53,10 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className=" grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Mission Card */}
-                <div className="p-8 rounded-3xl bg-[#111116] border border-white/[0.08] shadow-2xl">
-                  <div className="w-12 h-12 rounded-2xl bg-electric-500/20 border border-electric-400/30 text-electric-400 flex items-center justify-center mb-5 shadow-glow-blue">
+                <div className=" p-8 rounded-3xl bg-[#111116] border border-white/[0.08] shadow-2xl">
+                  <div className=" w-12 h-12 rounded-2xl bg-electric-500/20 border border-electric-400/30 text-electric-400 flex items-center justify-center mb-5 shadow-glow-blue">
                     <Target className="w-6 h-6" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-white mb-2">Our Mission</h3>

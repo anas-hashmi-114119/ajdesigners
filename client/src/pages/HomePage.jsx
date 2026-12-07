@@ -61,34 +61,28 @@ export default function HomePage() {
       />
 
       {/* ========================================================= */}
-      {/* 2. STUDIO & PROCESS REVEAL (DARK OBSIDIAN & #C69440 GOLD) */}
+      {/* 2. STUDIO & PROCESS REVEAL (CLEAN WHITE + #C69440 GOLD)   */}
       {/* ========================================================= */}
-      <section
-        className="relative z-40 -mt-[8vh] bg-[#070709] text-gray-100 overflow-hidden border-t border-white/[0.06]"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 65% 45% at 50% 15%, rgba(198, 148, 64, 0.1) 0%, rgba(7, 7, 9, 0) 70%)',
-        }}
-      >
+      <section className="relative z-40 -mt-[50vh] sm:-mt-[55vh] bg-white text-gray-900 overflow-hidden border-t border-gray-200/80 shadow-[0_-24px_60px_rgba(0,0,0,0.35)]">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-14 pb-16 sm:pt-20 sm:pb-24">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
             <div className="md:col-span-3 pt-1">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#C69440]">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#C69440] font-bold">
                 The studio
               </span>
             </div>
             <div className="md:col-span-9">
-              <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-white">
+              <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-gray-950">
                 One creative studio for brand, visuals, and growth.
               </h2>
-              <p className="mt-4 text-base sm:text-xl text-gray-300 font-normal max-w-2xl leading-relaxed">
+              <p className="mt-4 text-base sm:text-xl text-gray-600 font-normal max-w-2xl leading-relaxed">
                 Real designers and strategists, from your first call to long after launch.
               </p>
 
               {/* Thin Signature Golden Divider (#C69440) */}
               <div className="mt-10 mb-6 h-[1.5px] w-full bg-[#C69440]/80" />
 
-              <div className="text-xs font-medium text-gray-400 mb-7">
+              <div className="text-xs font-semibold text-gray-500 mb-7">
                 How a project runs
               </div>
 
@@ -119,10 +113,10 @@ export default function HomePage() {
                     <span className="text-xs font-mono font-bold text-[#C69440] block">
                       {step.num}
                     </span>
-                    <h3 className="text-base font-display font-bold text-white">
+                    <h3 className="text-base font-display font-bold text-gray-950">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
                       {step.desc}
                     </p>
                   </div>

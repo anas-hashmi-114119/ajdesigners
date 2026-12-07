@@ -10,7 +10,8 @@ const TEAM_MEMBERS = [
     designation: 'Founder & Managing Director',
     designationBadge: 'FOUNDER & CEO',
     image: '/joshua-founder.jpg',
-    bio: 'Joshua directs the strategic vision, enterprise accounts, and market expansion at AJDesigners. With over a decade in brand architecture and venture scaling, he helps high-growth companies build compounding digital market presence.',
+    bio:
+      'Joshua directs the strategic vision, enterprise accounts, and global market expansion at AJDesigners. With over a decade of hands-on experience in brand architecture, performance creative, and venture scaling, he founded the studio to bridge senior human art direction with modern AI production workflows.\n\nUnder his leadership, AJDesigners partners with ambitious e-commerce, SaaS, and consumer brands across North America, Europe, the Middle East, and Asia-Pacific—transforming fragmented marketing into cohesive brand identities, studio-grade AI product visuals, high-converting UGC video ads, and retention-driven social systems.\n\nEvery engagement is guided by a simple standard: design must do more than look impressive—it has to command attention in crowded feeds, communicate brand authority in seconds, and compound measurable commercial growth month after month.',
     socials: {
       linkedin: 'https://www.linkedin.com/company/ajdesigners',
       twitter: 'https://x.com/ajdesigners',
@@ -76,7 +77,7 @@ export default function MeetTheTeam() {
                 onMouseLeave={() => setHoveredId(null)}
                 data-cursor-text={isExpanded ? '' : 'VIEW'}
                 className={`relative rounded-2xl overflow-hidden transition-all duration-300 transform-gpu shrink-0 ${isExpanded
-                  ? 'w-full md:w-[680px] lg:w-[740px] h-auto md:h-[340px] bg-[#111116] border border-[#C69440]/40 shadow-[0_0_40px_rgba(198,148,64,0.18)] z-30 cursor-default'
+                  ? 'w-full min-h-[380px] lg:min-h-[420px] bg-[#111116] border border-[#C69440]/40 shadow-[0_0_40px_rgba(198,148,64,0.18)] z-30 cursor-default'
                   : 'w-full max-w-[280px] sm:w-[270px] h-[340px] border border-white/[0.1] hover:border-[#C69440]/50 shadow-2xl cursor-pointer z-10 hover:-translate-y-1'
                   }`}
                 style={{
@@ -89,7 +90,7 @@ export default function MeetTheTeam() {
                 {isExpanded ? (
                   <div className="flex flex-col md:flex-row h-full w-full">
                     {/* Left: Member Portrait Frame */}
-                    <div className="w-full md:w-[250px] lg:w-[270px] h-[240px] md:h-full shrink-0 relative bg-black overflow-hidden">
+                    <div className="w-full md:w-[320px] lg:w-[370px] h-[300px] md:h-auto shrink-0 relative bg-black overflow-hidden">
                       <img
                         src={member.image}
                         alt={`${member.name} - ${member.designation}`}
@@ -99,7 +100,7 @@ export default function MeetTheTeam() {
                     </div>
 
                     {/* Right: Designation, Name, Bio, and Platform Links */}
-                    <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between relative bg-[#111116]">
+                    <div className="flex-1 p-7 sm:p-9 lg:p-10 flex flex-col justify-between relative bg-[#111116]">
                       {/* Close Button */}
                       <button
                         onClick={(e) => {
@@ -107,25 +108,25 @@ export default function MeetTheTeam() {
                           setExpandedId(null);
                         }}
                         aria-label="Close details"
-                        className="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/[0.08] hover:bg-[#C69440]/20 text-gray-400 hover:text-white border border-white/10 hover:border-[#C69440]/40 flex items-center justify-center transition-colors focus:outline-none"
+                        className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/[0.08] hover:bg-[#C69440]/20 text-gray-400 hover:text-white border border-white/10 hover:border-[#C69440]/40 flex items-center justify-center transition-colors focus:outline-none"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X className="w-4 h-4" />
                       </button>
 
                       {/* Header: Designation & Name */}
-                      <div className="pr-8">
-                        <div className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#C69440]">
+                      <div className="pr-10">
+                        <div className="text-xs font-mono font-bold tracking-wider uppercase text-[#C69440]">
                           {member.designation}
                         </div>
-                        <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight mt-1">
+                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight mt-1">
                           {member.name}
                         </h3>
                       </div>
 
                       {/* Bio Paragraph */}
-                      <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal my-4">
+                      <div className="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal my-5 space-y-3 whitespace-pre-line">
                         {member.bio}
-                      </p>
+                      </div>
 
                       {/* Platforms Links */}
                       <div className="pt-3 border-t border-white/[0.08] flex items-center gap-2.5">

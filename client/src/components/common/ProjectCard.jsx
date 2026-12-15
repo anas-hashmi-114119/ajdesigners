@@ -27,7 +27,7 @@ export default function ProjectCard({ project, onSelect }) {
 
             {project.isConcept && (
               <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-brand/90 text-white backdrop-blur-md">
-                Concept Work
+                Concept Project
               </span>
             )}
           </div>

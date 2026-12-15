@@ -206,13 +206,13 @@ export default function BookingCalendarWidget({ className = '' }) {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="eyebrow-glow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Interactive Booking Engine</span>
+            <span>Your Free Creative Consultation</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
-            Let's Plan Your <span className="gradient-text">Growth Engine.</span>
+            Let&apos;s Create Something <span className="gradient-text">Great Together.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Book a dedicated 30-minute 1-on-1 strategy session with founder Joshua. We'll audit your creative funnel and design an actionable scale roadmap.
+            Tell us about your brand, your goals, and what you want to create. We&apos;ll explore the right creative approach for your project.
           </p>
         </div>
 
@@ -421,7 +421,7 @@ export default function BookingCalendarWidget({ className = '' }) {
                     disabled={submitting}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold text-sm shadow-glow-gold hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
                   >
-                    <span>{submitting ? 'Reserving Your Slot...' : 'Confirm Strategy Session'}</span>
+                    <span>{submitting ? 'Reserving Your Slot...' : 'Book a Free 30-Minute Creative Call'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

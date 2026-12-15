@@ -574,10 +574,10 @@ export default function PricingPage() {
 
 
           <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
-            Build Your Plan. <span className="text-[#C69440] gradient-text">See The Price Live.</span>
+            Clear Pricing. <span className="text-[#C69440] gradient-text">Exceptional Creative.</span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Choose a service below, dial in your creative volume, and see the exact plan built for your brand.
+            Explore individual services, choose the creative support you need, and get a clear understanding of what&apos;s included.
           </p>
         </div>
 

@@ -295,11 +295,11 @@ export default function IndustriesPage() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-            Specialized Digital Strategies for <span className="gradient-text">Your Industry.</span>
+            Creative Built for Brands That Want to <span className="gradient-text">Stand Out.</span>
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Every market sector possesses distinct buying journeys, customer objections, and algorithmic dynamics. Explore how AJ Designers configures marketing and creative solutions for 12 key global industries.
+            From emerging product brands to established businesses, we create compelling visuals and social content tailored to your audience.
           </p>
         </div>
       </section>

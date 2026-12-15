@@ -129,11 +129,11 @@ export default function PortfolioPage() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-            Our Work &amp; <span className="text-[#C69440]">Service Creatives.</span>
+            Creative Work That <span className="text-[#C69440]">Speaks for Itself.</span>
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto font-light">
-            Explore six signature creatives—one crafted for each of our core services, from AI UGC video ads and generative content to social management, short-form editing, strategy, and product branding.
+            Explore distinctive brand identities, premium product visuals, video ads, and digital content crafted with creative purpose.
           </p>
 
           <div className="mt-4 text-xs text-gray-400 max-w-xl mx-auto italic font-normal">

@@ -41,7 +41,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-400 max-w-sm leading-relaxed">
-              Creative Minds. Digital Growth. Founded by Joshua. We partner with ambitious international brands to engineer high-converting AI creative assets, social media management, and performance marketing engines.
+              AJ Designers is an AI-powered creative and marketing agency specializing in product photography, brand identity, video ads, short-form content, and social media solutions for ambitious businesses.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -91,7 +91,16 @@ export default function Footer() {
                 <Link to="/" className="hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link to="/pricing" className="hover:text-white transition-colors">Pricing & Calculator</Link>
+                <Link to="/services" className="hover:text-white transition-colors">Services</Link>
+              </li>
+              <li>
+                <Link to="/portfolio" className="hover:text-white transition-colors">Work</Link>
+              </li>
+              <li>
+                <Link to="/industries" className="hover:text-white transition-colors">Industries</Link>
+              </li>
+              <li>
+                <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">About</Link>

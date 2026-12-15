@@ -23,11 +23,14 @@ export default function AboutPage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-              Creativity Meets <br /><span className="gradient-text">Digital Strategy.</span>
+              Creative Thinking. Modern Technology. <span className="gradient-text">Human Expertise.</span>
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
-              AJ Designers was established by Joshua with a clear mandate: to help high-growth businesses scale their digital presence through high-converting creative production, AI workflows, and data-driven marketing.
+              AJ Designers is an AI-powered creative and marketing agency built for ambitious brands. We combine human creativity, modern AI technology, and strategic thinking to create distinctive visual experiences across digital platforms.
+            </p>
+            <p className="mt-4 text-sm sm:text-base text-gray-400 leading-relaxed">
+              From product photography and brand identity to video ads and social media content, our focus is on delivering thoughtful, professional creative work tailored to each brand.
             </p>
           </div>
         </div>
@@ -42,13 +45,13 @@ export default function AboutPage() {
                 <span>Founding Vision</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">
-                Beyond Attractive Visuals: Marketing With Strategic Purpose
+                Creativity With Purpose. Strategy With Direction.
               </h2>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                We believe modern digital marketing requires more than static graphic templates. It requires hyper-focused audience psychology, rapid creative iteration, and platform-native distribution that commands attention in crowded feeds.
+                Great creative starts with a clear understanding of your brand and audience. We combine thoughtful strategy with modern creative production to help your business communicate more effectively.
               </p>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                By uniting senior human art direction with state-of-the-art AI synthesis, we provide ambitious brands worldwide across all continents and international time zones with Fortune 500-grade creative velocity.
+                Every visual, ad, and content system we craft is tailored to your brand identity and designed to stand out across modern social and digital channels.
               </p>
             </div>
 
@@ -72,7 +75,7 @@ export default function AboutPage() {
                   </div>
                   <h3 className="text-xl font-display font-bold text-white mb-2">Our Vision</h3>
                   <p className="text-xs text-gray-400 leading-relaxed">
-                    To become a globally recognized creative and performance agency celebrated for innovation, uncompromised artistic integrity, and predictable client ROI.
+                    To be a trusted creative and marketing partner known for thoughtful craftsmanship, modern AI-assisted production, and distinctive brand presentation.
                   </p>
                 </div>
               </div>

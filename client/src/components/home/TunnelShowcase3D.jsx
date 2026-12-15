@@ -44,7 +44,7 @@ const TUNNEL_PROJECTS = [
     id: 'elora-ai-content',
     index: '04',
     title: 'Élora AI Content System',
-    category: 'AI Content Creation',
+    category: 'AI-Powered Content Creation',
     z: -30,
     side: 'right',
     image: '/showcase/tunnel/01.jpg',
@@ -768,10 +768,10 @@ export default function TunnelShowcase3D() {
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-mono uppercase tracking-widest font-bold">
               <Sparkles className="w-3.5 h-3.5" />
-              AI Showcase Gallery
+              The Creative Showcase
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
-              Recent AI Websites, Ads &amp; <span className="gradient-text">Digital Flagships.</span>
+              The Creative <span className="gradient-text">Showcase.</span>
             </h2>
           </div>
 
@@ -831,7 +831,7 @@ export default function TunnelShowcase3D() {
         <div className="pointer-events-none absolute inset-x-0 top-20 sm:top-24 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="eyebrow-glow pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/85 backdrop-blur-md border border-gold-500/30 text-gold-300 text-[11px] font-mono uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>3D Architectural Gallery</span>
+            <span>The Creative Showcase</span>
           </div>
 
           <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111116]/85 backdrop-blur-md border border-white/10 text-gray-300 text-[11px] font-mono">

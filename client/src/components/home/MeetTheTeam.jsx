@@ -7,11 +7,11 @@ const TEAM_MEMBERS = [
   {
     id: 'joshua',
     name: 'JOSHUA',
-    designation: 'Founder & Managing Director',
-    designationBadge: 'FOUNDER & CEO',
+    designation: 'Founder & Creative Director',
+    designationBadge: 'FOUNDER & CREATIVE DIRECTOR',
     image: '/joshua-founder.jpg',
     bio:
-      'Joshua directs the strategic vision, enterprise accounts, and global market expansion at AJ Designers. With over a decade of hands-on experience in brand architecture, performance creative, and venture scaling, he founded the studio to bridge senior human art direction with modern AI production workflows.\n\nUnder his leadership, AJ Designers partners with ambitious e-commerce, SaaS, and consumer brands across North America, Europe, the Middle East, and Asia-Pacific—transforming fragmented marketing into cohesive brand identities, studio-grade AI product visuals, high-converting UGC video ads, and retention-driven social systems.\n\nEvery engagement is guided by a simple standard: design must do more than look impressive—it has to command attention in crowded feeds, communicate brand authority in seconds, and compound measurable commercial growth month after month.',
+      'Joshua founded AJ Designers to bring together human creative direction, modern AI production workflows, and thoughtful brand strategy.\n\nWith hands-on experience across brand identity, visual storytelling, and digital marketing, he leads every engagement with a focus on clarity, craftsmanship, and distinctive presentation—helping ambitious brands stand out with product photography, video ads, and social content tailored to their audience.\n\nFrom initial discovery to final delivery, Joshua works closely with clients to ensure every asset reflects their real brand and communicates with purpose across modern digital platforms.',
     socials: {
       linkedin: 'https://www.linkedin.com/in/joshua-haroon-b51488379/',
       facebook: 'https://www.facebook.com/joshuaharoon.08/',
@@ -49,7 +49,7 @@ export default function MeetTheTeam() {
 
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white leading-tight">
-            Meet <span className="text-[#C69440]">The Founder.</span>
+            Meet <span className="text-[#C69440]">the Founder.</span>
           </h2>
         </div>
 

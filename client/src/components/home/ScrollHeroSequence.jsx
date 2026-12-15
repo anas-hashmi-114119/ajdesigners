@@ -443,7 +443,7 @@ export default function ScrollHeroSequence({
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
-                  From AI-powered product photography and brand identity to video ads and social media content, we create distinctive visual experiences for ambitious brands
+                  From AI-powered product photography and brand identity to video ads and social media content, we create distinctive visual experiences for ambitious brands.
                 </p>
 
                 {/* Primary & Secondary CTA Buttons */}
@@ -460,12 +460,17 @@ export default function ScrollHeroSequence({
                   </a>
 
                   <a
-                    href="#services-section"
-                    onClick={onScrollToServices}
-                    data-cursor-text="SERVICES"
+                    href="#showcase-tunnel"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const el = document.getElementById('showcase-tunnel');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      else if (onScrollToServices) onScrollToServices(e);
+                    }}
+                    data-cursor-text="WORK"
                     className="group inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-gray-200 bg-[#070709] hover:bg-[#191510] hover:text-[#F5D791] border border-white/[0.14] hover:border-[#C69440] hover:shadow-[0_0_24px_rgba(198,148,64,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shrink-0 shadow-md"
                   >
-                    <span>Explore Services</span>
+                    <span>Explore Our Work</span>
                     <ArrowUpRight className="w-4 h-4 text-[#C69440] group-hover:text-[#F5D791] transition-colors shrink-0" />
                   </a>
                 </div>

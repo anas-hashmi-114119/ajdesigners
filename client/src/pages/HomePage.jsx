@@ -130,17 +130,17 @@ export default function HomePage() {
           <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="flex items-center gap-10 text-lg sm:text-2xl font-display font-extrabold uppercase tracking-wider text-white">
-                <span className="hover:text-[#C69440] transition-colors">AI UGC Ads</span>
+                <span className="hover:text-[#C69440] transition-colors">AI Product Photography &amp; Brand Identity</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#F5D791] transition-colors">AI UGC-Style Video Ads</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
+                <span className="hover:text-[#C69440] transition-colors">AI-Powered Content Creation</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
                 <span className="hover:text-[#F5D791] transition-colors">Social Media Management</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#C69440] transition-colors">Content Creation</span>
+                <span className="hover:text-[#C69440] transition-colors">Short-Form Video Editing</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#F5D791] transition-colors">Paid Campaigns</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#C69440] transition-colors">Graphic Design & Branding</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
-                <span className="hover:text-[#F5D791] transition-colors">Web & Landing Pages</span>
+                <span className="hover:text-[#F5D791] transition-colors">Social Media Marketing &amp; Strategy</span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C69440] shadow-glow-gold shrink-0" />
               </div>
             ))}

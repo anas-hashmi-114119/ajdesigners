@@ -81,7 +81,7 @@ export default function CinematicBrowserWindow({
         <div className="flex-1 max-w-xs sm:max-w-sm md:max-w-md mx-auto">
           <div className="h-7 px-3.5 rounded-full bg-[#0E0E14] border border-white/[0.06] flex items-center justify-center gap-2 text-[11px] font-mono text-gray-400 group-hover:border-gold-500/30 transition-colors">
             <Sparkles className="w-3 h-3 text-gold-400 shrink-0" />
-            <span className="text-gray-300 font-semibold truncate">AJDesigners • {project.title}</span>
+            <span className="text-gray-300 font-semibold truncate">AJ Designers • {project.title}</span>
           </div>
         </div>
 

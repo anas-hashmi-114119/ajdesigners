@@ -73,10 +73,10 @@ export default function HomePage() {
             </div>
             <div className="md:col-span-9">
               <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-gray-950">
-                One creative studio for brand, visuals, and growth.
+                One Creative Partner. Endless Brand Possibilities.
               </h2>
               <p className="mt-4 text-base sm:text-xl text-gray-600 font-normal max-w-2xl leading-relaxed">
-                Real designers and strategists, from your first call to long after launch.
+                We combine creative expertise, AI-powered production, and strategic thinking to help ambitious brands stand out across digital platforms.
               </p>
 
               {/* Thin Signature Golden Divider (#C69440) */}
@@ -194,9 +194,8 @@ export default function HomePage() {
               return (
                 <div
                   key={idx}
-                  className={`rounded-2xl bg-[#111116] border transition-all duration-300 overflow-hidden ${
-                    isOpen ? 'border-gold-500/40 shadow-glow-gold' : 'border-white/[0.08] hover:border-gold-500/20'
-                  }`}
+                  className={`rounded-2xl bg-[#111116] border transition-all duration-300 overflow-hidden ${isOpen ? 'border-gold-500/40 shadow-glow-gold' : 'border-white/[0.08] hover:border-gold-500/20'
+                    }`}
                 >
                   <button
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}

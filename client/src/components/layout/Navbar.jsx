@@ -118,11 +118,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#070709]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-2xl py-2.5 sm:py-3'
-          : 'bg-transparent py-3.5 sm:py-4'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+        ? 'bg-[#070709]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-2xl py-2.5 sm:py-3'
+        : 'bg-transparent py-3.5 sm:py-4'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
@@ -181,11 +180,10 @@ export default function Navbar() {
                     href={link.path}
                     onClick={(e) => handleNavClick(e, link)}
                     data-cursor-text={link.name.toUpperCase()}
-                    className={`relative px-4 py-2 text-xs rounded-full transition-colors duration-200 ${
-                      active
-                        ? 'text-white font-extrabold'
-                        : 'text-gray-300 font-semibold hover:text-white hover:bg-white/[0.06]'
-                    }`}
+                    className={`relative px-4 py-2 text-xs rounded-full transition-colors duration-200 ${active
+                      ? 'text-white font-extrabold'
+                      : 'text-gray-300 font-semibold hover:text-white hover:bg-white/[0.06]'
+                      }`}
                   >
                     {content}
                   </a>
@@ -199,10 +197,9 @@ export default function Navbar() {
                   end={link.path === '/'}
                   data-cursor-text={link.name.toUpperCase()}
                   className={() =>
-                    `relative px-4 py-2 text-xs rounded-full transition-colors duration-200 ${
-                      active
-                        ? 'text-white font-extrabold'
-                        : 'text-gray-300 font-semibold hover:text-white hover:bg-white/[0.06]'
+                    `relative px-4 py-2 text-xs rounded-full transition-colors duration-200 ${active
+                      ? 'text-white font-extrabold'
+                      : 'text-gray-300 font-semibold hover:text-white hover:bg-white/[0.06]'
                     }`
                   }
                 >
@@ -221,7 +218,7 @@ export default function Navbar() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-glow-gold hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-white/30 shadow-md"
             >
               <Calendar className="w-3.5 h-3.5 text-white" />
-              <span>Schedule a Call</span>
+              <span>Book a Call</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-90 text-white" />
             </a>
           </div>
@@ -252,11 +249,10 @@ export default function Navbar() {
                       setMobileMenuOpen(false);
                       handleNavClick(e, link);
                     }}
-                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                      active
-                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold shadow-glow-gold'
-                        : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
-                    }`}
+                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${active
+                      ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold shadow-glow-gold'
+                      : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
+                      }`}
                   >
                     {link.name}
                   </a>
@@ -269,10 +265,9 @@ export default function Navbar() {
                   end={link.path === '/'}
                   onClick={() => setMobileMenuOpen(false)}
                   className={() =>
-                    `px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                      active
-                        ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold shadow-glow-gold'
-                        : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
+                    `px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${active
+                      ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold shadow-glow-gold'
+                      : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
                     }`
                   }
                 >

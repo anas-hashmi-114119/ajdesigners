@@ -64,7 +64,7 @@ export default function IndustriesPage() {
         'Lookbook & Promotional Banners',
       ],
       solution:
-        'AJDesigners crafts editorial social feeds, kinetic short-form styling clips, and modern typography templates that establish your fashion brand as an authoritative tastemaker in North America, Europe, and international markets.',
+        'AJ Designers crafts editorial social feeds, kinetic short-form styling clips, and modern typography templates that establish your fashion brand as an authoritative tastemaker in North America, Europe, and international markets.',
     },
     {
       id: 'beauty',
@@ -299,7 +299,7 @@ export default function IndustriesPage() {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Every market sector possesses distinct buying journeys, customer objections, and algorithmic dynamics. Explore how AJDesigners configures marketing and creative solutions for 12 key global industries.
+            Every market sector possesses distinct buying journeys, customer objections, and algorithmic dynamics. Explore how AJ Designers configures marketing and creative solutions for 12 key global industries.
           </p>
         </div>
       </section>
@@ -390,7 +390,7 @@ export default function IndustriesPage() {
             <div className="p-6 rounded-2xl bg-electric-500/10 border border-electric-500/20">
               <div className="flex items-center gap-2 text-electric-400 font-bold text-xs uppercase tracking-wider mb-4">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>AJDesigners Growth Architecture</span>
+                <span>AJ Designers Growth Architecture</span>
               </div>
               <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
                 {current.solution}

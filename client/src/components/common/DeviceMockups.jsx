@@ -44,7 +44,7 @@ export function MacBookMockup({
           <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-navy-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between">
             <div className="text-left">
               <div className="text-xs font-bold text-white line-clamp-1">{title}</div>
-              <div className="text-[10px] text-charcoal-400">AJDesigners Strategic Production</div>
+              <div className="text-[10px] text-charcoal-400">AJ Designers Strategic Production</div>
             </div>
             <span className="text-[10px] font-semibold text-green-400 bg-green-500/10 px-2 py-0.5 rounded-full">
               Live Campaign
@@ -184,7 +184,7 @@ export function BillboardMockup({
               {headline}
             </h4>
             <div className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-semibold text-charcoal-300">
-              <span>Brand Identity & Packaging by AJDesigners</span>
+              <span>Brand Identity & Packaging by AJ Designers</span>
             </div>
           </div>
         </div>

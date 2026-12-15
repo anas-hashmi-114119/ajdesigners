@@ -29,12 +29,12 @@ export default function TermsPage() {
 
           <div className="text-gray-300 max-w-none space-y-5 leading-relaxed text-xs sm:text-sm">
             <p>
-              Welcome to <strong className="text-white">AJDesigners</strong>. By browsing our website, requesting consultations, or contracting our digital marketing and creative services, you agree to adhere to the following terms and operational standards.
+              Welcome to <strong className="text-white">AJ Designers</strong>. By browsing our website, requesting consultations, or contracting our digital marketing and creative services, you agree to adhere to the following terms and operational standards.
             </p>
 
             <h3 className="text-base font-display font-bold text-white">1. Nature of Services</h3>
             <p>
-              AJDesigners provides creative production, social media management, brand identity design, AI-assisted content creation, digital advertising management, and B2B lead generation consulting. All deliverables and monthly scopes are defined in customized client engagement agreements.
+              AJ Designers provides creative production, social media management, brand identity design, AI-assisted content creation, digital advertising management, and B2B lead generation consulting. All deliverables and monthly scopes are defined in customized client engagement agreements.
             </p>
 
             <h3 className="text-base font-display font-bold text-white">2. Client Responsibilities & Asset Approvals</h3>
@@ -44,12 +44,12 @@ export default function TermsPage() {
 
             <h3 className="text-base font-display font-bold text-white">3. Intellectual Property Rights</h3>
             <p>
-              Upon receipt of full payment for completed milestones or monthly retainers, ownership of custom final delivered graphics, edited videos, and copywriting transfers to the client, subject to third-party font and stock licensing terms. AJDesigners retains the right to display completed and concept work within promotional agency portfolios unless explicitly restricted by prior non-disclosure agreements.
+              Upon receipt of full payment for completed milestones or monthly retainers, ownership of custom final delivered graphics, edited videos, and copywriting transfers to the client, subject to third-party font and stock licensing terms. AJ Designers retains the right to display completed and concept work within promotional agency portfolios unless explicitly restricted by prior non-disclosure agreements.
             </p>
 
             <h3 className="text-base font-display font-bold text-white">4. Third-Party Platforms & Performance Disclaimers</h3>
             <p>
-              While AJDesigners utilizes tested marketing and creative methodologies, social media algorithms, search engine indexing parameters, and third-party advertising policies (Meta, Google, LinkedIn, TikTok) operate outside our direct control. We do not make unsupported claims of guaranteed rankings, viral outcomes, or specific financial returns.
+              While AJ Designers utilizes tested marketing and creative methodologies, social media algorithms, search engine indexing parameters, and third-party advertising policies (Meta, Google, LinkedIn, TikTok) operate outside our direct control. We do not make unsupported claims of guaranteed rankings, viral outcomes, or specific financial returns.
             </p>
 
             <h3 className="text-base font-display font-bold text-white">5. Invoicing & Retainer Cancellation</h3>

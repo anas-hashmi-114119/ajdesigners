@@ -16,7 +16,7 @@ export default function ShowreelModal({ isOpen, onClose }) {
             </div>
             <div>
               <div className="text-xs font-bold text-white flex items-center gap-2">
-                <span>AJDesigners Agency Showreel 2025</span>
+                <span>AJ Designers Agency Showreel 2025</span>
                 <span className="text-[10px] font-semibold text-electric-400 bg-electric-500/10 px-2 py-0.5 rounded-full">
                   4K Master Cut
                 </span>

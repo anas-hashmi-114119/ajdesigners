@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 /**
  * Lightweight Code-Based Vector Motion Graphic (Lottie-Style)
  * High-performance, infinitely scalable SVG / Canvas neural sphere
- * representing AJDesigners' AI + Strategic Marketing engine.
+ * representing AJ Designers' AI + Strategic Marketing engine.
  */
 export default function AgencyLottieGraphic({ className = 'w-48 h-48' }) {
   const canvasRef = useRef(null);

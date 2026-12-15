@@ -161,7 +161,7 @@ export default function ContactPage() {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Have a project in mind? We would love to understand your requirements and explore how AJDesigners can support your international business goals.
+            Have a project in mind? We would love to understand your requirements and explore how AJ Designers can support your international business goals.
           </p>
         </div>
       </section>
@@ -486,7 +486,7 @@ export default function ContactPage() {
                   Official Communication
                 </span>
                 <h3 className="text-2xl font-display font-extrabold text-white mt-1">
-                  Connect With AJDesigners
+                  Connect With AJ Designers
                 </h3>
                 <p className="text-xs text-gray-400 mt-2 leading-relaxed">
                   We collaborate with clients through remote video strategy sessions, shared Slack & Notion task boards, and structured 48-hour sprint deliverables.

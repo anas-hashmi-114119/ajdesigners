@@ -302,7 +302,7 @@ export default function ScrollHeroSequence({
               <div className="max-w-4xl space-y-4 sm:space-y-5">
                 <div className="eyebrow-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                  <span>END-TO-END DIGITAL &amp; CREATIVE GROWTH</span>
+                  <span>AI-Powered Creativity. Bold Branding. Smarter Growth.</span>
                 </div>
 
                 <h1 className="font-display">
@@ -443,7 +443,7 @@ export default function ScrollHeroSequence({
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
-                  Your brand deserves better than generic content. Our team of real creatives works with growing businesses to make product visuals, video ads, and social posts that actually grab attention.
+                  From AI-powered product photography and brand identity to video ads and social media content, we create distinctive visual experiences for ambitious brands
                 </p>
 
                 {/* Primary & Secondary CTA Buttons */}
@@ -455,7 +455,7 @@ export default function ScrollHeroSequence({
                     className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
                   >
                     <Calendar className="w-4 h-4 shrink-0" />
-                    <span>Book a Free Strategy Call</span>
+                    <span>Book a Free Creative Call</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </a>
 

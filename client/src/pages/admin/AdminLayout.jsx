@@ -49,8 +49,8 @@ export default function AdminLayout() {
       {/* Mobile Top Bar */}
       <div className="lg:hidden bg-[#070709] text-white px-4 py-3 flex items-center justify-between border-b border-white/10 z-30">
         <div className="flex items-center gap-2.5">
-          <img src="/logo.png" alt="AJDesigners" className="w-8 h-8 object-contain drop-shadow-md" />
-          <span className="font-display font-bold text-sm">AJDesigners Admin</span>
+          <img src="/logo.png" alt="AJ Designers" className="w-8 h-8 object-contain drop-shadow-md" />
+          <span className="font-display font-bold text-sm">AJ Designers Admin</span>
         </div>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -70,9 +70,9 @@ export default function AdminLayout() {
           {/* Logo Header */}
           <div className="p-6 border-b border-white/10 flex items-center justify-between">
             <Link to="/admin" className="flex items-center gap-3">
-              <img src="/logo.png" alt="AJDesigners" className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(198,147,65,0.3)]" />
+              <img src="/logo.png" alt="AJ Designers" className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(198,147,65,0.3)]" />
               <div>
-                <span className="font-display font-bold text-base block text-white">AJDesigners</span>
+                <span className="font-display font-bold text-base block text-white">AJ Designers</span>
                 <span className="text-[10px] text-[#F5D791] uppercase tracking-widest block">Staff Console</span>
               </div>
             </Link>
@@ -146,7 +146,7 @@ export default function AdminLayout() {
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#0a0a0e]">
         <header className="hidden lg:flex items-center justify-between bg-[#070709] border-b border-white/[0.08] px-8 py-4">
           <div className="text-xs text-gray-400">
-            AJDesigners Staff Console • <span className="text-[#F5D791]">Live Studio Sync</span>
+            AJ Designers Staff Console • <span className="text-[#F5D791]">Live Studio Sync</span>
           </div>
           <div className="flex items-center gap-3">
             <Link

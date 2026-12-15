@@ -132,7 +132,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Policy Links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>© {currentYear} AJDesigners. All rights reserved. Founded by Joshua.</p>
+          <p>© {currentYear} AJ Designers. All rights reserved. Founded by Joshua.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy

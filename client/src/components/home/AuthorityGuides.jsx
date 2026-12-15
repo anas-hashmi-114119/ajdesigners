@@ -57,7 +57,7 @@ const GUIDES = [
     ],
     fullArticle: `Traditional video production cycles are dead. In the modern algorithmic ad environment, ad fatigue happens within 7 to 14 days. Brands relying on 2-month filming shoots simply bleed capital. 
 
-At AJDesigners, we utilize a hybrid AI + human creative pipeline. We generate authentic, hyper-realistic creator models that match your target demographic, pair them with high-converting psychology-backed copy, and deploy 50+ variations across Meta and TikTok. The result? Unrivaled creative velocity and sustainable profitability.`,
+At AJ Designers, we utilize a hybrid AI + human creative pipeline. We generate authentic, hyper-realistic creator models that match your target demographic, pair them with high-converting psychology-backed copy, and deploy 50+ variations across Meta and TikTok. The result? Unrivaled creative velocity and sustainable profitability.`,
   },
   {
     id: 'scaling-social-burnout',
@@ -99,7 +99,7 @@ At AJDesigners, we utilize a hybrid AI + human creative pipeline. We generate au
     ],
     fullArticle: `Founders shouldn't spend their week editing TikToks or tweaking Canva graphics. Your highest leverage activity is closing deals and building product. 
 
-By partnering with AJDesigners, you record one 45-minute strategic interview with our creative directors each month. We extract 20+ viral short clips, write LinkedIn carousels, design infographics, and schedule everything across your channels—giving you a Fortune 500 digital presence on autopilot.`,
+By partnering with AJ Designers, you record one 45-minute strategic interview with our creative directors each month. We extract 20+ viral short clips, write LinkedIn carousels, design infographics, and schedule everything across your channels—giving you a Fortune 500 digital presence on autopilot.`,
   },
   {
     id: 'brand-systems',

@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="text-gray-300 max-w-none space-y-5 leading-relaxed text-xs sm:text-sm">
             <p>
-              At <strong className="text-white">AJDesigners</strong>, we respect your privacy and are committed to protecting personal data submitted through our website and service interactions. This Privacy Policy outlines our procedures regarding the collection, use, and safeguarding of information when you access our digital portal.
+              At <strong className="text-white">AJ Designers</strong>, we respect your privacy and are committed to protecting personal data submitted through our website and service interactions. This Privacy Policy outlines our procedures regarding the collection, use, and safeguarding of information when you access our digital portal.
             </p>
 
             <h3 className="text-base font-display font-bold text-white">1. Information We Collect</h3>
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
 
             <h3 className="text-base font-display font-bold text-white">5. International Data Transfers</h3>
             <p>
-              Because AJDesigners serves international clients across the US, UK, Canada, Australia, UAE, and Europe, project communications are processed through secure global cloud infrastructure adhering to international data security best practices.
+              Because AJ Designers serves international clients across the US, UK, Canada, Australia, UAE, and Europe, project communications are processed through secure global cloud infrastructure adhering to international data security best practices.
             </p>
 
             <h3 className="text-base font-display font-bold text-white">6. Inquiries & Updates</h3>

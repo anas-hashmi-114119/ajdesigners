@@ -4,7 +4,7 @@ import { settingsAPI, authAPI } from '../../services/api';
 
 export default function AdminSettings() {
   const [settings, setSettings] = useState({
-    businessName: 'AJDesigners',
+    businessName: 'AJ Designers',
     tagline: 'AI-Powered Creative & Marketing Agency',
     officialEmail: 'contact@ajdesigners.com',
     supportEmail: 'hello@ajdesigners.com',
@@ -19,8 +19,8 @@ export default function AdminSettings() {
       youtube: 'https://youtube.com/@ajdesigners',
     },
     metaDefaults: {
-      siteTitle: 'AJDesigners | Creative Minds. Digital Growth.',
-      siteDescription: 'AJDesigners is an international digital marketing and creative agency...',
+      siteTitle: 'AJ Designers | Creative Minds. Digital Growth.',
+      siteDescription: 'AJ Designers is an international digital marketing and creative agency...',
     },
   });
 

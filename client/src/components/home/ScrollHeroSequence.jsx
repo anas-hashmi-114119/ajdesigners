@@ -3,6 +3,7 @@ import {
   motion,
   useScroll,
   useTransform,
+  useMotionValue,
   useReducedMotion,
 } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Calendar } from 'lucide-react';
@@ -72,6 +73,7 @@ export default function ScrollHeroSequence({
   // =========================================================================
   const [isHolding, setIsHolding] = useState(false);
   const [shouldMount3D, setShouldMount3D] = useState(false);
+  const splitOrigin = useMotionValue('50% 54%');
 
   const phaseRef = useRef(0);
   const ampRef = useRef(46);
@@ -87,6 +89,7 @@ export default function ScrollHeroSequence({
   const holdLabelRef = useRef(null);
   const magnetRef = useRef(null);
   const heroGlowRef = useRef(null);
+  const waveLineRef = useRef(null);
   const heroMouseRef = useRef({ x: 48, y: 28, targetX: 48, targetY: 28 });
 
   const ringRadius = 26;
@@ -95,6 +98,29 @@ export default function ScrollHeroSequence({
   useEffect(() => {
     isHoldingRef.current = isHolding;
   }, [isHolding]);
+
+  useEffect(() => {
+    const updateSplitOrigin = () => {
+      if (!stickyRef.current || !waveLineRef.current) return;
+      const stickyRect = stickyRef.current.getBoundingClientRect();
+      const waveRect = waveLineRef.current.getBoundingClientRect();
+      if (stickyRect.height <= 0) return;
+      const centerPx = waveRect.top + waveRect.height / 2 - stickyRect.top;
+      splitOrigin.set(`50% ${centerPx.toFixed(1)}px`);
+    };
+
+    updateSplitOrigin();
+    const unsubOrigin = scrollYProgress.on('change', (v) => {
+      if (v <= 0.25) {
+        updateSplitOrigin();
+      }
+    });
+    window.addEventListener('resize', updateSplitOrigin);
+    return () => {
+      unsubOrigin();
+      window.removeEventListener('resize', updateSplitOrigin);
+    };
+  }, [scrollYProgress, splitOrigin]);
 
   useEffect(() => {
     const unsubMount = scrollYProgress.on('change', (v) => {
@@ -142,13 +168,17 @@ export default function ScrollHeroSequence({
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Smoothly follow cursor with the Stage 1 golden radial background glow
+      // Smoothly follow cursor with the Stage 1 golden radial background glow (only while moving)
       const hm = heroMouseRef.current;
-      const lerpFactor = Math.min(1, dt * 6.5);
-      hm.x += (hm.targetX - hm.x) * lerpFactor;
-      hm.y += (hm.targetY - hm.y) * lerpFactor;
-      if (heroGlowRef.current) {
-        heroGlowRef.current.style.backgroundImage = `radial-gradient(680px circle at ${hm.x.toFixed(2)}% ${hm.y.toFixed(2)}%, rgba(221, 167, 79, 0.22) 0%, rgba(198, 147, 65, 0.11) 38%, rgba(158, 111, 36, 0.04) 62%, rgba(7, 7, 9, 0) 80%)`;
+      const dx = hm.targetX - hm.x;
+      const dy = hm.targetY - hm.y;
+      if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+        const lerpFactor = Math.min(1, dt * 6.5);
+        hm.x += dx * lerpFactor;
+        hm.y += dy * lerpFactor;
+        if (heroGlowRef.current) {
+          heroGlowRef.current.style.backgroundImage = `radial-gradient(680px circle at ${hm.x.toFixed(2)}% ${hm.y.toFixed(2)}%, rgba(221, 167, 79, 0.22) 0%, rgba(198, 147, 65, 0.11) 38%, rgba(158, 111, 36, 0.04) 62%, rgba(7, 7, 9, 0) 80%)`;
+        }
       }
 
       const targetHold = isHoldingRef.current ? 1 : 0;
@@ -280,7 +310,7 @@ export default function ScrollHeroSequence({
             </div>
 
             {/* MIDDLE: FULL-WIDTH DUAL-HARMONIC GRADIENT WAVE + MAGNETIC BADGE */}
-            <div className="relative w-full flex items-center">
+            <div ref={waveLineRef} className="relative w-full flex items-center">
               <svg
                 viewBox="0 0 1440 140"
                 preserveAspectRatio="none"
@@ -443,16 +473,17 @@ export default function ScrollHeroSequence({
         <motion.div
           style={{
             scaleY: darkWipeScaleY,
+            transformOrigin: splitOrigin,
           }}
-          className="absolute inset-0 bg-[#050507] origin-center z-20 pointer-events-none flex flex-col justify-between"
+          className="absolute inset-0 bg-[#050507] z-20 pointer-events-none flex flex-col justify-between"
         >
           <motion.div
             style={{ opacity: waveBarOpacity }}
-            className="w-full h-1.5 bg-gradient-to-r from-[#9E6F24] via-[#FFF1D2] to-[#C69440] shadow-[0_0_28px_rgba(245,215,145,0.9)]"
+            className="w-full h-1.5 bg-[#C69440] shadow-[0_0_24px_rgba(198,148,64,0.85)]"
           />
           <motion.div
             style={{ opacity: waveBarOpacity }}
-            className="w-full h-1.5 bg-gradient-to-r from-[#C69440] via-[#FFF1D2] to-[#9E6F24] shadow-[0_0_28px_rgba(245,215,145,0.9)]"
+            className="w-full h-1.5 bg-[#C69440] shadow-[0_0_24px_rgba(198,148,64,0.85)]"
           />
         </motion.div>
 

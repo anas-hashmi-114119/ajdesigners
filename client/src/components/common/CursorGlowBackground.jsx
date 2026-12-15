@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 
 /**
  * Lightweight global cursor-tracking radial gold glow overlay.
- * Uses mix-blend-screen so it softly illuminates dark obsidian sections
- * as the pointer moves while staying invisible over pure white sections.
+ * Locks 1:1 synchronously to the cursor using GPU-only transform: translate3d()
+ * with zero lerp lag.
  */
 export default function CursorGlowBackground() {
   const glowRef = useRef(null);
@@ -16,36 +16,25 @@ export default function CursorGlowBackground() {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     if (reducedMotion || !finePointer) return;
 
-    let currentX = window.innerWidth * 0.5;
-    let currentY = window.innerHeight * 0.35;
-    let targetX = currentX;
-    let targetY = currentY;
+    let latestX = 0;
+    let latestY = 0;
     let active = false;
     let rafId = null;
 
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-
-      el.style.backgroundImage = `radial-gradient(560px circle at ${currentX.toFixed(1)}px ${currentY.toFixed(1)}px, rgba(221, 167, 79, 0.13) 0%, rgba(198, 148, 64, 0.05) 38%, rgba(0, 0, 0, 0) 72%)`;
-
-      const dist = Math.abs(targetX - currentX) + Math.abs(targetY - currentY);
-      if (dist > 0.4) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = null;
-      }
+    const flush = () => {
+      rafId = null;
+      el.style.transform = `translate3d(${(latestX - 280).toFixed(1)}px, ${(latestY - 280).toFixed(1)}px, 0)`;
     };
 
     const handlePointerMove = (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
+      latestX = e.clientX;
+      latestY = e.clientY;
       if (!active) {
         active = true;
         el.style.opacity = '1';
       }
       if (!rafId) {
-        rafId = requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(flush);
       }
     };
 
@@ -66,13 +55,19 @@ export default function CursorGlowBackground() {
 
   return (
     <div
-      ref={glowRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 transition-opacity duration-500"
-      style={{
-        opacity: 0,
-        mixBlendMode: 'screen',
-      }}
-    />
+      className="fixed inset-0 pointer-events-none z-30 overflow-hidden"
+    >
+      <div
+        ref={glowRef}
+        className="w-[560px] h-[560px] rounded-full transition-opacity duration-300 will-change-transform"
+        style={{
+          opacity: 0,
+          contain: 'layout style paint',
+          background:
+            'radial-gradient(circle, rgba(221, 167, 79, 0.11) 0%, rgba(198, 148, 64, 0.04) 40%, rgba(0, 0, 0, 0) 72%)',
+        }}
+      />
+    </div>
   );
 }

@@ -183,14 +183,25 @@ export default function FluidBackgroundCanvas() {
       };
     }
 
-    // Animation Loop (capped ~30fps for slow ambient gold dust so main & Tunnel3D stay 60/120fps)
+    // Animation Loop (capped ~20fps and paused during active scroll so 3D scenes & scroll stay 60/120fps)
     let animationFrameId;
     const clock = new THREE.Clock();
     let lastRender = 0;
+    let isScrolling = false;
+    let scrollTimer;
+
+    const handleScrollPause = () => {
+      isScrolling = true;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        isScrolling = false;
+      }, 150);
+    };
+    window.addEventListener('scroll', handleScrollPause, { passive: true });
 
     const animate = (now) => {
       animationFrameId = requestAnimationFrame(animate);
-      if (!isTabActive) return;
+      if (!isTabActive || isScrolling) return;
       if (now - lastRender < 48) return;
       lastRender = now;
 
@@ -217,6 +228,8 @@ export default function FluidBackgroundCanvas() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      clearTimeout(scrollTimer);
+      window.removeEventListener('scroll', handleScrollPause);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);

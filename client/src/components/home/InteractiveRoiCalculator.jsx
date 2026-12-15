@@ -41,8 +41,14 @@ export default function InteractiveRoiCalculator() {
     <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="rounded-3xl bg-gradient-to-b from-[#111116] to-[#0c0c10] border border-white/[0.08] p-6 sm:p-10 lg:p-14 shadow-2xl relative overflow-hidden">
         {/* Ambient Radial Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-electric-500/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-purple-brand/10 rounded-full blur-[140px] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(420px circle at 75% 15%, rgba(198, 148, 64, 0.08) 0%, transparent 70%), radial-gradient(420px circle at 25% 85%, rgba(198, 148, 64, 0.06) 0%, transparent 70%)',
+        }}
+      />
 
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 relative z-10">

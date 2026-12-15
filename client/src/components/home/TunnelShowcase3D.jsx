@@ -5,76 +5,76 @@ import { ArrowUpRight, Sparkles, X, Eye, Compass } from 'lucide-react';
 
 const TUNNEL_PROJECTS = [
   {
-    id: 'lumen-product-identity',
+    id: 'elora-product-identity',
     index: '01',
-    title: 'Lumen Atelier Identity',
+    title: 'Élora Product & Brand Kit',
     category: 'AI Product Photography & Brand Identity',
     z: -12,
     side: 'left',
-    image: '/showcase/lumen/slide-1-hero.jpg',
+    image: '/showcase/tunnel/04.jpg',
     metric: 'Product Photo & Brand Kit',
     summary:
-      'Studio-lit AI product photography and cohesive luxury brand identity built from a single product reference.',
+      'Studio-lit AI product photography, packaging design, and cohesive luxury brand identity.',
   },
   {
-    id: 'verdant-ugc-ads',
+    id: 'elora-social-management',
     index: '02',
-    title: 'Verdant Roasters Hooks',
-    category: 'AI UGC-Style Video Ads',
+    title: 'Élora Social Management',
+    category: 'Social Media Management',
     z: -18,
     side: 'right',
-    image: '/showcase/verdant/slide-1-hero.jpg',
-    metric: 'AI Presenter Ad Pack',
-    summary:
-      'Scroll-stopping AI presenter-led video ads with clear opening hooks, product callouts, and ad-ready captions.',
-  },
-  {
-    id: 'kineta-ai-content',
-    index: '03',
-    title: 'Kineta Visual Engine',
-    category: 'AI Content Creation',
-    z: -24,
-    side: 'left',
-    image: '/showcase/kineta/slide-1-hero.jpg',
-    metric: 'Brand-Matched AI Visuals',
-    summary:
-      'Distinctive AI-generated editorial scenes and campaign visuals tailored to Kineta Studio’s minimalist palette.',
-  },
-  {
-    id: 'solis-social-management',
-    index: '04',
-    title: 'Solis Trail Gear Studio',
-    category: 'Social Media Management',
-    z: -30,
-    side: 'right',
-    image: '/showcase/solis/slide-2-product.jpg',
+    image: '/showcase/tunnel/02.jpg',
     metric: 'Monthly Social Calendar',
     summary:
-      'Full-stack social content planning, branded grid visuals, scheduling, and monthly performance reporting.',
+      'Full-stack content calendars, scheduled posts, brand-ready captions, and monthly performance reporting.',
   },
   {
-    id: 'lumen-short-form-editing',
+    id: 'elora-ugc-ads',
+    index: '03',
+    title: 'Élora AI UGC Video Ads',
+    category: 'AI UGC-Style Video Ads',
+    z: -24,
+    side: 'left',
+    image: '/showcase/tunnel/03.jpg',
+    metric: 'AI Presenter Ad Pack',
+    summary:
+      'Scroll-stopping AI presenter-led video ads with clear opening hooks, scripts, and 9:16 exports.',
+  },
+  {
+    id: 'elora-ai-content',
+    index: '04',
+    title: 'Élora AI Content System',
+    category: 'AI Content Creation',
+    z: -30,
+    side: 'right',
+    image: '/showcase/tunnel/01.jpg',
+    metric: 'Brand-Matched AI Visuals',
+    summary:
+      'AI-powered campaign key visuals, multi-format social creatives, and cohesive brand feed direction.',
+  },
+  {
+    id: 'elora-short-form-editing',
     index: '05',
-    title: 'Lumen AW23 UGC Reel',
+    title: 'Élora Short-Form Editing',
     category: 'Short-Form Video Editing',
     z: -36,
     side: 'left',
-    image: '/showcase/lumen/slide-2-collection.jpg',
+    image: '/showcase/tunnel/05.jpg',
     metric: '9:16 Vertical Edits',
     summary:
-      'High-retention Reels, TikToks, and YouTube Shorts with dynamic cuts, animated captions, and sound design.',
+      'High-retention Reels, TikToks, and YouTube Shorts with dynamic cuts, animated captions, and color grading.',
   },
   {
-    id: 'verdant-marketing-strategy',
+    id: 'elora-marketing-strategy',
     index: '06',
-    title: 'Verdant Ritual Series',
+    title: 'Élora Growth & Strategy',
     category: 'Social Media Marketing & Strategy',
     z: -42,
     side: 'right',
-    image: '/showcase/verdant/slide-3-product.jpg',
+    image: '/showcase/tunnel/06.jpg',
     metric: 'Growth & Hook Strategy',
     summary:
-      'Audience research, campaign concepts, and creative testing roadmaps engineered for measurable brand growth.',
+      'Audience research, competitor insights, campaign roadmaps, and creative testing recommendations.',
   },
 ];
 
@@ -177,9 +177,9 @@ function createPlaqueTexture(project, maxAnisotropy = 8) {
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = maxAnisotropy;
-  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.minFilter = THREE.LinearFilter;
   texture.magFilter = THREE.LinearFilter;
-  texture.generateMipmaps = true;
+  texture.generateMipmaps = false;
   texture.needsUpdate = true;
   return texture;
 }
@@ -254,7 +254,7 @@ export default function TunnelShowcase3D() {
       antialias: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;

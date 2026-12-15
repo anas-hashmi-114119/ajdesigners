@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { X, Mail, ArrowUpRight } from 'lucide-react';
-import { InstagramIcon, LinkedinIcon, TwitterXIcon } from '../common/SocialIcons';
+import { InstagramIcon, LinkedinIcon } from '../common/SocialIcons';
 
 const TEAM_MEMBERS = [
   {
@@ -13,8 +13,8 @@ const TEAM_MEMBERS = [
     bio:
       'Joshua directs the strategic vision, enterprise accounts, and global market expansion at AJDesigners. With over a decade of hands-on experience in brand architecture, performance creative, and venture scaling, he founded the studio to bridge senior human art direction with modern AI production workflows.\n\nUnder his leadership, AJDesigners partners with ambitious e-commerce, SaaS, and consumer brands across North America, Europe, the Middle East, and Asia-Pacific—transforming fragmented marketing into cohesive brand identities, studio-grade AI product visuals, high-converting UGC video ads, and retention-driven social systems.\n\nEvery engagement is guided by a simple standard: design must do more than look impressive—it has to command attention in crowded feeds, communicate brand authority in seconds, and compound measurable commercial growth month after month.',
     socials: {
-      linkedin: 'https://www.linkedin.com/company/ajdesigners',
-      twitter: 'https://x.com/ajdesigners',
+      linkedin: 'https://www.linkedin.com/in/joshua-haroon-b51488379/',
+      facebook: 'https://www.facebook.com/joshuaharoon.08/',
       instagram: 'https://www.instagram.com/ajdesigners',
       email: 'mailto:contact@ajdesigners.com',
     },
@@ -140,6 +140,20 @@ export default function MeetTheTeam() {
                           title="LinkedIn"
                         >
                           <LinkedinIcon className="w-4 h-4 text-[#C69440]" />
+                        </a>
+
+                        <a
+                          href={member.socials.facebook}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="w-9 h-9 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
+                          aria-label={`${member.name} Facebook`}
+                          title="Facebook"
+                        >
+                          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-[#C69440]" aria-hidden="true">
+                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                          </svg>
                         </a>
 
                         <a

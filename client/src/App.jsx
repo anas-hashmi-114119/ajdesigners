@@ -7,10 +7,11 @@ import SmoothScrollProvider from './components/common/SmoothScrollProvider';
 import BrandIntroAnimation from './components/common/BrandIntroAnimation';
 import CustomCursor from './components/common/CustomCursor';
 import CursorGlowBackground from './components/common/CursorGlowBackground';
-import FluidBackgroundCanvas from './components/common/FluidBackgroundCanvas';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+
+const FluidBackgroundCanvas = lazy(() => import('./components/common/FluidBackgroundCanvas'));
 
 // Eagerly loaded primary landing page
 import HomePage from './pages/HomePage';
@@ -43,7 +44,9 @@ function PublicLayout() {
     <ErrorBoundary>
       <SmoothScrollProvider>
         <BrandIntroAnimation />
-        <FluidBackgroundCanvas />
+        <Suspense fallback={null}>
+          <FluidBackgroundCanvas />
+        </Suspense>
         <CursorGlowBackground />
         <CustomCursor />
         <div className="flex flex-col min-h-screen bg-[#070709] text-gray-100 selection:bg-electric-500 selection:text-white relative">

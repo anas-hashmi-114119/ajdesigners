@@ -73,8 +73,14 @@ export default function CoreServicesShowcase() {
   return (
     <section id="services-section" className="py-24 bg-[#09090d] border-y border-white/[0.08] relative">
       {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/4 w-[600px] h-[400px] bg-electric-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[350px] bg-purple-brand/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          backgroundImage:
+            'radial-gradient(600px 400px at 35% 40%, rgba(198, 148, 64, 0.08) 0%, transparent 70%), radial-gradient(500px 350px at 75% 70%, rgba(198, 148, 64, 0.06) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

@@ -13,7 +13,8 @@ export default function SmoothScrollProvider({ children }) {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    const isAppleDevice = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent || navigator.platform || '');
+    if (reducedMotion || isAppleDevice) return;
 
     const lenis = new Lenis({
       lerp: 0.14,

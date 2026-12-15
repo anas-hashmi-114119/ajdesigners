@@ -14,7 +14,7 @@ const SIX_SERVICE_CREATIVES = [
     category: 'Product Photography & Branding',
     industry: 'Luxury Fragrance & Skincare',
     coverImage:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/01-product-branding.jpg',
     summary:
       'Studio-grade AI product photography scenes paired with custom logo architecture, typography, and complete visual identity.',
     fullDescription:
@@ -28,7 +28,7 @@ const SIX_SERVICE_CREATIVES = [
     category: 'AI Content Creation',
     industry: 'Consumer Tech & Audio',
     coverImage:
-      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/02-ai-content.jpg',
     summary:
       'Futuristic AI-assisted campaign key visuals, branded social carousels, and launch graphics refined with senior art direction.',
     fullDescription:
@@ -42,7 +42,7 @@ const SIX_SERVICE_CREATIVES = [
     category: 'AI UGC Video Ads',
     industry: 'DTC Beauty & Skincare',
     coverImage:
-      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/03-ai-ugc-ads.jpg',
     summary:
       'High-converting AI-generated UGC video ads with multi-hook testing, realistic presenters, and platform-native 9:16 captions built for Meta & TikTok.',
     fullDescription:
@@ -56,7 +56,7 @@ const SIX_SERVICE_CREATIVES = [
     category: 'Social Media Management',
     industry: 'Health & Supplements',
     coverImage:
-      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/04-social-management.jpg',
     summary:
       'End-to-end monthly content calendar, cohesive Instagram & LinkedIn grid design, scheduling, and performance reporting.',
     fullDescription:
@@ -70,7 +70,7 @@ const SIX_SERVICE_CREATIVES = [
     category: 'Short-Form Video Editing',
     industry: 'B2B SaaS & Personal Brands',
     coverImage:
-      'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/05-short-form-editing.jpg',
     summary:
       'Fast-paced vertical video edits turning raw talking-head footage into high-retention Reels, TikToks, and YouTube Shorts.',
     fullDescription:
@@ -84,7 +84,7 @@ const SIX_SERVICE_CREATIVES = [
     category: 'Marketing & Strategy',
     industry: 'Fitness & Activewear',
     coverImage:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/06-marketing-strategy.jpg',
     summary:
       'Audience research, competitor positioning, campaign architecture, and creative testing roadmap built for measurable growth.',
     fullDescription:

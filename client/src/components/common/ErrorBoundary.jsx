@@ -12,6 +12,15 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('ErrorBoundary caught an unhandled error:', error, errorInfo);
+    const msg = error?.message || '';
+    const isChunkError =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Loading chunk') ||
+      msg.includes('Importing a module script failed');
+    if (isChunkError && !sessionStorage.getItem('aj_chunk_reload')) {
+      sessionStorage.setItem('aj_chunk_reload', '1');
+      window.location.reload();
+    }
   }
 
   handleReload = () => {

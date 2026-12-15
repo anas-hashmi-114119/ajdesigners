@@ -8,7 +8,14 @@ import {
 } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Calendar } from 'lucide-react';
 
-const Horizon3DScene = lazy(() => import('./Horizon3DScene'));
+const Horizon3DScene = lazy(() =>
+  import('./Horizon3DScene').catch(
+    () =>
+      new Promise((resolve) => setTimeout(resolve, 350)).then(() =>
+        import('./Horizon3DScene')
+      )
+  )
+);
 
 /**
  * Generates a high-resolution edge-to-edge SVG wave path:

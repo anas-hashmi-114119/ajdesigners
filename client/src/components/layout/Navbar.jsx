@@ -119,7 +119,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? 'bg-[#070709]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-2xl py-2.5 sm:py-3'
+        ? 'bg-[#070709]/95 border-b border-white/[0.08] shadow-2xl py-2.5 sm:py-3'
         : 'bg-transparent py-3.5 sm:py-4'
         }`}
     >
@@ -236,7 +236,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[72px] bg-[#070709]/95 backdrop-blur-2xl border-b border-white/[0.08] px-6 py-6 space-y-4 shadow-2xl">
+        <div className="lg:hidden fixed inset-x-0 top-[72px] bg-[#070709]/98 border-b border-white/[0.08] px-6 py-6 space-y-4 shadow-2xl">
           <nav className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               const active = isLinkActive(link);

@@ -28,14 +28,14 @@ export default function CustomCursor() {
     const handleElementHover = (e) => {
       const target = e.target.closest('[data-cursor-text]');
       if (target) {
-        const text = target.getAttribute('data-cursor-text');
-        setCursorText(text || '');
-        if (!isRunning) {
+        const nextText = target.getAttribute('data-cursor-text') || '';
+        setCursorText((prev) => (prev === nextText ? prev : nextText));
+        if (nextText && !isRunning) {
           isRunning = true;
           rafId.current = requestAnimationFrame(loop);
         }
       } else {
-        setCursorText('');
+        setCursorText((prev) => (prev === '' ? prev : ''));
         isRunning = false;
         if (rafId.current) {
           cancelAnimationFrame(rafId.current);
@@ -77,7 +77,7 @@ export default function CustomCursor() {
     >
       <div
         ref={badgeRef}
-        className="fixed top-0 left-0 px-2.5 py-1 rounded-full bg-[#111116]/95 border border-gold-500/30 text-white shadow-glow-gold backdrop-blur-md transition-opacity duration-150"
+        className="fixed top-0 left-0 px-2.5 py-1 rounded-full bg-[#111116]/95 border border-gold-500/30 text-white shadow-glow-gold transition-opacity duration-150"
         style={{ willChange: 'transform' }}
       >
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider leading-none select-none text-gold-400">

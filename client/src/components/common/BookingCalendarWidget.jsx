@@ -190,7 +190,7 @@ export default function BookingCalendarWidget({ className = '' }) {
   };
 
   return (
-    <section id="booking-calendar" className={`relative py-24 bg-[#070709] overflow-hidden ${className}`}>
+    <section id="booking-calendar" className={`relative py-14 lg:py-16 bg-[#070709] overflow-hidden ${className}`}>
       {/* Background ambient lighting (zero-cost radial gradient) */}
       <div
         aria-hidden="true"
@@ -203,7 +203,7 @@ export default function BookingCalendarWidget({ className = '' }) {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="eyebrow-glow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Your Free Creative Consultation</span>
@@ -217,7 +217,7 @@ export default function BookingCalendarWidget({ className = '' }) {
         </div>
 
         {/* Main Cal.com-Style Container */}
-        <div className="bg-[#111116] border border-white/[0.08] rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
+        <div className="bg-[#111116] border border-white/[0.08] rounded-3xl shadow-2xl overflow-hidden">
           {bookingStep === 'confirmed' ? (
             /* Confirmation Screen */
             <div className="p-10 sm:p-16 text-center max-w-2xl mx-auto">

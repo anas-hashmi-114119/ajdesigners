@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -40,13 +40,22 @@ const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
 
 // Public Layout Container
 function PublicLayout() {
+  const [mountAmbientCanvas, setMountAmbientCanvas] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMountAmbientCanvas(true), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <ErrorBoundary>
       <SmoothScrollProvider>
         <BrandIntroAnimation />
-        <Suspense fallback={null}>
-          <FluidBackgroundCanvas />
-        </Suspense>
+        {mountAmbientCanvas && (
+          <Suspense fallback={null}>
+            <FluidBackgroundCanvas />
+          </Suspense>
+        )}
         <CursorGlowBackground />
         <CustomCursor />
         <div className="flex flex-col min-h-screen bg-[#070709] text-gray-100 selection:bg-electric-500 selection:text-white relative">

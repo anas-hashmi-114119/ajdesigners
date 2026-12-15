@@ -76,18 +76,18 @@ export default function BrandIntroAnimation() {
       raf2 = requestAnimationFrame(() => {
         enterTimer = setTimeout(() => {
           setPhase('enter');
-        }, 120);
+        }, 60);
 
         flyTimer = setTimeout(() => {
           computeExactLanding();
           setPhase('fly');
-        }, 1650);
+        }, 1250);
 
         doneTimer = setTimeout(() => {
           const currentNavLogo = document.querySelector('[data-navbar-logo="true"]');
           if (currentNavLogo) currentNavLogo.style.opacity = '1';
           setPhase('done');
-        }, 3150);
+        }, 2350);
       });
     });
 
@@ -114,7 +114,7 @@ export default function BrandIntroAnimation() {
         initial={{ y: '0%' }}
         animate={{ y: isFlying ? '-118%' : '0%' }}
         transition={{
-          duration: 1.45,
+          duration: 1.05,
           ease: [0.45, 0, 0.15, 1],
         }}
         className="absolute inset-x-0 top-0 h-[100dvh] will-change-transform"

@@ -31,7 +31,7 @@ export default function MeetTheTeam() {
   };
 
   return (
-    <section id="team" className="py-16 lg:py-24 bg-[#070709] relative overflow-hidden border-t border-white/[0.06]">
+    <section id="team" className="py-12 lg:py-16 bg-[#070709] relative overflow-hidden border-t border-white/[0.06]">
       {/* Subtle Ambient Radial Gold Glow (zero-cost radial gradient) */}
       <div
         aria-hidden="true"

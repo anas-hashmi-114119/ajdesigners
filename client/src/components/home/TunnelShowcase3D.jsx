@@ -254,7 +254,7 @@ export default function TunnelShowcase3D() {
       antialias: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -271,7 +271,7 @@ export default function TunnelShowcase3D() {
     scene.add(dirLight);
 
     // Warm overhead gallery bay lights spaced down the corridor (4 lights for fast Mac Retina shading)
-    for (let z = -14; z >= -54; z -= 20) {
+    for (let z = -16; z >= -46; z -= 30) {
       const bayLight = new THREE.PointLight(0xf5d791, 7.5, 28, 1.3);
       bayLight.position.set(0, 3.1, z);
       scene.add(bayLight);
@@ -816,7 +816,7 @@ export default function TunnelShowcase3D() {
       id="showcase-tunnel"
       ref={trackRef}
       aria-label="3D Showcase Tunnel"
-      className="relative w-full h-[230vh] sm:h-[280vh] bg-[#070709]"
+      className="relative w-full h-[200vh] sm:h-[230vh] bg-[#070709]"
     >
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#070709]">
         <div

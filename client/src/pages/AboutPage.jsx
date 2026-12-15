@@ -11,7 +11,7 @@ export default function AboutPage() {
   return (
     <div className="pt-24 bg-[#070709] min-h-screen text-gray-100">
       {/* 1. HERO SECTION */}
-      <section className="py-20 lg:py-28 relative overflow-hidden">
+      <section className="py-12 lg:py-16 relative overflow-hidden">
         <div className="absolute top-0 right-1/3 w-[500px] h-[500px] bg-electric-500/15 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-purple-brand/15 rounded-full blur-[140px] pointer-events-none" />
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. THE STORY & LEADERSHIP */}
-      <section className="py-20 bg-[#09090d] border-y border-white/[0.08]">
+      <section className="py-12 lg:py-16 bg-[#09090d] border-y border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">

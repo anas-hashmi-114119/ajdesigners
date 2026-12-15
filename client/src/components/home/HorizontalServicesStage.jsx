@@ -38,7 +38,7 @@ const SERVICES_DATA = [
     billingType: 'One-time projects',
     ctaLabel: 'Explore Product & Branding Services',
     image:
-      'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/01-product-branding.jpg',
     overlayType: 'dual-offer',
     overlayBadge: '2 Core Offers',
     overlaySub: 'Product Photos & Identity',
@@ -125,7 +125,7 @@ const SERVICES_DATA = [
     billingType: 'One-time project',
     ctaLabel: 'Explore AI Video Ads',
     image:
-      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/03-ai-ugc-ads.jpg',
     overlayType: 'ugc',
     overlayBadge: 'AI Presenter Ads',
     overlaySub: '3-Ad Creative Pack',
@@ -168,7 +168,7 @@ const SERVICES_DATA = [
     billingType: 'Monthly',
     ctaLabel: 'Explore AI Content',
     image:
-      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/02-ai-content.jpg',
     overlayType: 'ai-content',
     overlayBadge: 'Brand-Matched AI',
     overlaySub: 'Visual Content Engine',
@@ -209,7 +209,7 @@ const SERVICES_DATA = [
     billingType: 'Monthly',
     ctaLabel: 'Explore Social Management',
     image:
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/04-social-management.jpg',
     overlayType: 'social-mgmt',
     overlayBadge: 'Consistent Presence',
     overlaySub: 'Planned & Published',
@@ -250,7 +250,7 @@ const SERVICES_DATA = [
     billingType: 'Per Video / Pack',
     ctaLabel: 'Explore Video Editing',
     image:
-      'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/05-short-form-editing.jpg',
     overlayType: 'waveform',
     overlayBadge: '9:16 Vertical',
     overlaySub: 'Reels · TikTok · Shorts',
@@ -291,7 +291,7 @@ const SERVICES_DATA = [
     billingType: 'One-Time / Advisory',
     ctaLabel: 'Explore Marketing Strategy',
     image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      '/showcase/portfolio/06-marketing-strategy.jpg',
     overlayType: 'strategy',
     overlayBadge: 'Strategic Roadmap',
     overlaySub: 'Research & Content Plan',

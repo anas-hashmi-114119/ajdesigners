@@ -64,7 +64,7 @@ export default function HomePage() {
       {/* 2. STUDIO & PROCESS REVEAL (CLEAN WHITE + #C69440 GOLD)   */}
       {/* ========================================================= */}
       <section className="relative z-40 -mt-[8vh] bg-white text-gray-900 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-14 pb-16 sm:pt-20 sm:pb-24">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-12 pb-12 sm:pt-16 sm:pb-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
             <div className="md:col-span-3 pt-1">
               <span className="text-xs font-mono uppercase tracking-widest text-[#C69440] font-bold">

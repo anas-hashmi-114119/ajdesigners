@@ -442,7 +442,7 @@ export default function ScrollHeroSequence({
             <div className="flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
-                <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
+                <p className="text-xs text-left sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
                   From AI-powered product photography and brand identity to video ads and social media content, we create distinctive visual experiences for ambitious brands.
                 </p>
 

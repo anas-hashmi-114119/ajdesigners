@@ -280,7 +280,8 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       alpha: false,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
+    const getTargetDpr = (w) => Math.min(window.devicePixelRatio || 1, w < 768 ? 2.0 : 1.5);
+    renderer.setPixelRatio(getTargetDpr(width));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -660,6 +661,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getTargetDpr(w));
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', handleResize);

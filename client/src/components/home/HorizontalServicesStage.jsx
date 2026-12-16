@@ -12,7 +12,6 @@ import {
   ChevronRight,
   X,
   CheckCircle2,
-  ShieldCheck,
   Zap,
   Smartphone,
   Layers,
@@ -20,9 +19,6 @@ import {
   Share2,
   Target,
   Camera,
-  Users,
-  Check,
-  Info,
 } from 'lucide-react';
 
 const SERVICES_DATA = [
@@ -33,7 +29,7 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 06 • AI PRODUCT PHOTOGRAPHY & BRAND IDENTITY',
     title: 'AI Product Photography & Brand Identity',
     shortDescription:
-      'Transform a single clear product image into stunning AI-powered visuals, or build a distinctive identity through modern logo design and complete branding.',
+      'Turn your products into premium visuals and build a brand worth remembering.',
     startingPrice: 'From $299 / 5 Images · Logo from $399',
     billingType: 'One-time projects',
     ctaLabel: 'Explore Product & Branding Services',
@@ -49,62 +45,60 @@ const SERVICES_DATA = [
       {
         key: 'product-photo',
         tabLabel: 'AI Product Photography',
-        headline: 'One Product Photo. Endless Creative Possibilities.',
+        tabSubPrice: 'From $299 / 5 images',
+        headline: 'One Product. Endless Possibilities.',
         startingPrice: 'From $299 / 5 Images',
         billingType: 'Package',
         icon: Camera,
         summary:
-          'Turn one clear product photo into realistic studio-inspired visuals across curated scenes, lighting setups, and lifestyle contexts—while preserving your exact product shape, label, packaging, and branding.',
+          'Transform your product photos into premium, realistic studio and lifestyle visuals — without a traditional photoshoot.',
         idealFor:
-          'E-commerce, beauty, skincare, food & beverage, and DTC brands launching or refreshing product catalogs.',
+          'Ideal for e-commerce, skincare, beauty, lifestyle & consumer brands.',
+        priceDisplay: '$299',
+        priceSub: '5 premium images',
+        modalCta: 'Start Your Project',
         deliverables: [
-          {
-            title: 'Single-Photo to Studio Scene Generation',
-            desc: 'Transform one clean product image into multiple studio-inspired and lifestyle environments.',
-          },
-          {
-            title: 'Exact Label & Packaging Preservation',
-            desc: 'Careful art direction and compositing so your typography, logo, and proportions stay accurate.',
-          },
-          {
-            title: 'Multi-Format E-commerce & Ad Exports',
-            desc: 'High-resolution crops sized for product pages, social feeds, and digital ads.',
-          },
-          {
-            title: 'Lighting & Color Consistency',
-            desc: 'Cohesive shadows, reflections, and color grading across your entire pack.',
-          },
+          { title: '5 premium AI-powered product images' },
+          { title: 'Realistic studio & lifestyle scenes' },
+          { title: 'Careful product and packaging matching' },
+          { title: 'Professional lighting & color grading' },
+          { title: 'High-resolution, ready-to-use images' },
         ],
       },
       {
         key: 'brand-identity',
-        tabLabel: 'Logo Design & Brand Identity',
-        headline: 'Built to Be Recognized. Designed to Be Remembered.',
+        tabLabel: 'Logo & Brand Identity',
+        tabSubPrice: 'From $399',
+        headline: 'Build a Brand Worth Remembering.',
         startingPrice: 'Logo from $399 · Identity from $1,299',
         billingType: 'Project',
         icon: Palette,
         summary:
-          'A complete, tailored identity engagement kicked off through a dedicated creative brief—covering custom logo design or modernization, color and typography systems, brand guidelines, and real-world mockups.',
-        idealFor:
-          'New brands launching with authority and established businesses ready for a cohesive visual refresh.',
-        deliverables: [
+          'A distinctive visual identity that reflects your business, connects with your audience, and sets you apart.',
+        modalCta: 'Build Your Brand',
+        packages: [
           {
-            title: 'Dedicated Creative Brief & Direction',
-            desc: 'Structured brand discovery brief to align on positioning, audience, and visual tone.',
+            name: 'Logo Design',
+            price: 'From $399',
+            items: [
+              'Custom logo design',
+              'Logo variations',
+              'Professional file formats',
+            ],
           },
           {
-            title: 'Custom Logo Design or Modernization',
-            desc: 'Primary mark, secondary lockups, and icon/monogram variations delivered in vector formats.',
-          },
-          {
-            title: 'Visual System & Brand Guidelines',
-            desc: 'Defined color palette, typography hierarchy, and clear usage rules for consistency.',
-          },
-          {
-            title: 'Brand Mockups & Launch Kit',
-            desc: 'Realistic packaging, social, and collateral mockups plus clean master files.',
+            name: 'Complete Brand Identity',
+            price: 'From $1,299',
+            items: [
+              'Custom logo system',
+              'Brand color palette',
+              'Typography system',
+              'Visual brand elements',
+              'Brand guidelines',
+            ],
           },
         ],
+        deliverables: [],
       },
     ],
     idealFor:
@@ -132,28 +126,22 @@ const SERVICES_DATA = [
     icon: Zap,
     typeBadge: 'Ad Creatives',
     idealFor:
-      'E-commerce, DTC, and consumer brands testing fresh paid social video concepts.',
+      'Ideal for e-commerce, DTC and consumer brands.',
+    modalHeadline: 'Stop the Scroll. Make Your Product the Star.',
+    priceDisplay: '$499',
+    priceSub: '3 video ads · One-time project',
+    modalCta: 'Start Your Project',
     plainSummary:
-      'We script, generate, and edit AI presenter-led video ads built for social feeds. Every creative is structured around clear opening hooks, product storytelling, and clean captions—explicitly framed as AI presenters/creatives and never represented as genuine customer testimonials.',
+      'Engaging creator-style video ads featuring realistic AI presenters, compelling hooks, and product-focused storytelling — without a traditional video shoot.',
     disclosure:
-      'Clearly framed as AI presenters and AI-assisted creatives; never represented as genuine customer testimonials.',
+      'Videos feature AI-generated presenters, not actual customer testimonials.',
     deliverables: [
-      {
-        title: '3 Ad-Ready AI UGC-Style Video Creatives',
-        desc: 'Vertical 9:16 (and feed-ready) edits featuring AI presenters, product callouts, and clear calls to action.',
-      },
-      {
-        title: 'Hook & Script Development',
-        desc: 'Structured opening hooks and benefit-focused scripts tailored to your target audience.',
-      },
-      {
-        title: 'On-Screen Captions & Pacing',
-        desc: 'Readable, brand-matched captions and rhythmic editing suited for sound-on and sound-off viewing.',
-      },
-      {
-        title: 'Ad-Ready Exports',
-        desc: 'Delivered in platform-ready formats for Meta, TikTok, and YouTube Shorts.',
-      },
+      { title: '3 professionally produced AI UGC-style video ads' },
+      { title: 'Realistic AI presenters' },
+      { title: 'Custom hooks & ad scripts' },
+      { title: 'Product-focused storytelling' },
+      { title: 'Professional editing & on-screen captions' },
+      { title: 'Ad-ready vertical and feed formats' },
     ],
   },
   {
@@ -175,26 +163,21 @@ const SERVICES_DATA = [
     icon: Layers,
     typeBadge: 'AI Visuals',
     idealFor:
-      'Brands and marketing teams needing a steady stream of on-brand social visuals and campaign imagery.',
+      'Ideal for growing brands, businesses and marketing agencies needing consistent creative content.',
+    modalTitle: 'AI-Powered Content Creation',
+    modalHeadline: 'Fresh Content. Stronger Brand Presence.',
+    priceDisplay: '$399',
+    priceSub: 'Per month',
+    modalCta: 'Start Your Project',
     plainSummary:
-      'We combine generative AI workflows with human art direction to produce cohesive, distinctive visuals tailored to your brand palette, tone, and audience—keeping your feeds and campaigns visually consistent every month.',
+      'Keep your brand visually consistent with premium AI-powered content, professionally designed around your audience, identity, and marketing goals.',
     deliverables: [
-      {
-        title: 'Custom Monthly Visual Asset Pack',
-        desc: 'Art-directed AI imagery, editorial scenes, and branded graphics aligned with your visual style.',
-      },
-      {
-        title: 'Carousel & Feed Visuals',
-        desc: 'Multi-slide graphics and standalone visuals sized for Instagram, LinkedIn, and Facebook.',
-      },
-      {
-        title: 'Human Art Direction & Retouching',
-        desc: 'Every asset is reviewed, refined, and color-balanced so it feels cohesive and intentional.',
-      },
-      {
-        title: 'Platform-Ready File Exports',
-        desc: 'Clean, high-resolution exports organized for immediate publishing.',
-      },
+      { title: 'Custom monthly AI-powered visuals' },
+      { title: 'Branded social media creatives' },
+      { title: 'Promotional & campaign graphics' },
+      { title: 'Creative direction tailored to your brand' },
+      { title: 'Professional design refinement & retouching' },
+      { title: 'High-resolution, platform-ready files' },
     ],
   },
   {
@@ -216,26 +199,20 @@ const SERVICES_DATA = [
     icon: Share2,
     typeBadge: 'Management',
     idealFor:
-      'Growing businesses and product brands wanting reliable, consistent social publishing without daily manual work.',
+      'Ideal for businesses and brands looking for a consistent social media presence without the daily workload.',
+    modalHeadline: 'Stay Visible. Stay Consistent. Stay Relevant.',
+    priceDisplay: '$799',
+    priceSub: 'Per month',
+    modalCta: 'Start Your Project',
     plainSummary:
-      'We manage your ongoing organic social presence end-to-end—from monthly content calendars and copywriting to visual design and scheduled publishing—so your brand shows up consistently with a unified voice.',
+      'From content planning and creative design to publishing and reporting, we keep your social media active, professional, and aligned with your brand.',
     deliverables: [
-      {
-        title: 'Monthly Content Calendar & Planning',
-        desc: 'Organized publishing schedule mapped to your launches, seasonal moments, and brand pillars.',
-      },
-      {
-        title: 'Branded Posts, Captions & Scheduling',
-        desc: 'Platform-appropriate copy, hashtags, and visuals scheduled cleanly across your core channels.',
-      },
-      {
-        title: 'Simple Review & Approval Workflow',
-        desc: 'Preview upcoming content batches in advance with straightforward feedback and revisions.',
-      },
-      {
-        title: 'Monthly Summary & Content Review',
-        desc: 'Clear monthly recap of published content, engagement trends, and next-month adjustments.',
-      },
+      { title: 'Monthly content planning & calendar' },
+      { title: 'Custom branded social media posts' },
+      { title: 'Professional captions & hashtag research' },
+      { title: 'Content review & approval' },
+      { title: 'Post scheduling & publishing' },
+      { title: 'Monthly performance reports' },
     ],
   },
   {
@@ -257,26 +234,20 @@ const SERVICES_DATA = [
     icon: Smartphone,
     typeBadge: 'Video Editing',
     idealFor:
-      'Founders, creators, and brands with raw footage who want crisp, engaging vertical edits.',
+      'Ideal for content creators, personal brands, businesses and marketing agencies.',
+    modalHeadline: 'Your Footage. Our Creative Edge.',
+    priceDisplay: '$75',
+    priceSub: 'Per video · Monthly packages available',
+    modalCta: 'Start Your Project',
     plainSummary:
-      'Send us your raw clips and we turn them into clean, engaging 9:16 vertical videos built for Instagram Reels, TikTok, and YouTube Shorts—complete with tight pacing, dynamic captions, and balanced audio.',
+      'Transform your raw footage into polished, attention-grabbing Reels, TikToks, and YouTube Shorts with professional editing and engaging storytelling.',
     deliverables: [
-      {
-        title: '9:16 Vertical Video Editing',
-        desc: 'Clean cuts, rhythmic pacing, B-roll integration, and smooth visual transitions.',
-      },
-      {
-        title: 'Animated Captions & Titles',
-        desc: 'Custom-styled subtitles and hook text overlays designed for mobile readability.',
-      },
-      {
-        title: 'Audio Cleanup & Sound Design',
-        desc: 'Voice clarity balancing, background music mixing, and subtle SFX accents.',
-      },
-      {
-        title: 'Flexible Per-Video or Retainer Delivery',
-        desc: 'Order single edits or set up a recurring monthly cadence for steady output.',
-      },
+      { title: 'Professional 9:16 vertical video editing' },
+      { title: 'Dynamic cuts & smooth transitions' },
+      { title: 'Animated captions & titles' },
+      { title: 'Creative B-roll integration' },
+      { title: 'Audio cleanup & sound design' },
+      { title: 'High-quality, platform-ready exports' },
     ],
   },
   {
@@ -298,28 +269,22 @@ const SERVICES_DATA = [
     icon: Target,
     typeBadge: 'Strategy',
     idealFor:
-      'Brands and growing businesses seeking clear creative direction before scaling content production.',
+      'Ideal for ambitious brands and growing businesses seeking a clear marketing direction.',
+    modalHeadline: 'Less Guesswork. Smarter Marketing.',
+    priceDisplay: '$499',
+    priceSub: 'One-time strategy project',
+    modalCta: 'Start Your Project',
     plainSummary:
-      'We audit your current channels, research your target audience and category positioning, and deliver an actionable creative strategy and content roadmap tailored to your business goals.',
+      'Get a clear, customized marketing roadmap backed by audience research, competitor insights, and creative strategies aligned with your business goals.',
     disclosure:
-      'One-time strategy engagement; does not automatically include ongoing paid ad campaign management.',
+      'Strategy and consultation only. Ongoing account management and paid ad management are not included.',
     deliverables: [
-      {
-        title: 'Audience & Channel Positioning Audit',
-        desc: 'Review of your current social presence, messaging clarity, and competitor landscape.',
-      },
-      {
-        title: 'Core Content Pillars & Creative Angles',
-        desc: 'Repeatable content themes, hook frameworks, and format recommendations for your niche.',
-      },
-      {
-        title: 'Actionable 30-to-90 Day Content Plan',
-        desc: 'Structured publishing cadence and topic ideas your team or ours can execute immediately.',
-      },
-      {
-        title: 'Strategy Walkthrough & Handoff',
-        desc: 'Clear documentation and a walkthrough session to align on priorities.',
-      },
+      { title: 'Social media presence audit' },
+      { title: 'Audience & competitor research' },
+      { title: 'Brand positioning recommendations' },
+      { title: 'Content pillars & creative campaign ideas' },
+      { title: 'Actionable content roadmap' },
+      { title: 'Strategy documentation & walkthrough session' },
     ],
   },
 ];
@@ -447,7 +412,7 @@ export default function HorizontalServicesStage() {
   const activeOffer =
     selectedService?.isDualOffer
       ? selectedService.offers.find((o) => o.key === activeOfferKey) ||
-        selectedService.offers[0]
+      selectedService.offers[0]
       : null;
 
   return (
@@ -657,11 +622,10 @@ export default function HorizontalServicesStage() {
               type="button"
               onClick={handlePrev}
               disabled={activeCardIndex === 0}
-              className={`p-2.5 rounded-full border transition-all ${
-                activeCardIndex === 0
-                  ? 'border-white/5 text-gray-600 cursor-not-allowed'
-                  : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
-              }`}
+              className={`p-2.5 rounded-full border transition-all ${activeCardIndex === 0
+                ? 'border-white/5 text-gray-600 cursor-not-allowed'
+                : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
+                }`}
               aria-label="Previous Service"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -670,11 +634,10 @@ export default function HorizontalServicesStage() {
               type="button"
               onClick={handleNext}
               disabled={activeCardIndex === SERVICES_DATA.length - 1}
-              className={`p-2.5 rounded-full border transition-all ${
-                activeCardIndex === SERVICES_DATA.length - 1
-                  ? 'border-white/5 text-gray-600 cursor-not-allowed'
-                  : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
-              }`}
+              className={`p-2.5 rounded-full border transition-all ${activeCardIndex === SERVICES_DATA.length - 1
+                ? 'border-white/5 text-gray-600 cursor-not-allowed'
+                : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
+                }`}
               aria-label="Next Service"
             >
               <ChevronRight className="w-4 h-4" />
@@ -689,7 +652,7 @@ export default function HorizontalServicesStage() {
       {selectedService && (
         <div
           data-lenis-prevent
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setSelectedService(null)}
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
@@ -699,81 +662,55 @@ export default function HorizontalServicesStage() {
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-[#111116] border border-white/[0.12] rounded-3xl shadow-2xl flex flex-col max-h-[88vh] overflow-hidden overscroll-contain"
+            className="relative w-full max-w-2xl bg-[#121216] border border-white/[0.12] rounded-3xl shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col max-h-[88vh] overflow-hidden overscroll-contain"
           >
-            {/* Header Banner */}
-            <div className="relative h-40 sm:h-48 w-full overflow-hidden bg-black shrink-0">
-              <img
-                src={selectedService.image}
-                alt={selectedService.title}
-                className="w-full h-full object-cover opacity-70"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111116] via-[#111116]/55 to-black/40" />
+            {/* Top Subtle Gold Accent Line */}
+            <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C69440] to-transparent opacity-80 shrink-0" />
+
+            {/* Clean Header */}
+            <div className="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-4 shrink-0">
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-[#FDFBF7] tracking-tight">
+                {selectedService.modalTitle || selectedService.title}
+              </h3>
 
               <button
                 type="button"
                 onClick={() => setSelectedService(null)}
-                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/70 border border-white/20 text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-2 rounded-full bg-white/[0.04] border border-white/[0.1] text-gray-300 hover:text-white hover:border-[#C69440]/50 hover:bg-[#C69440]/10 transition-colors shrink-0"
                 aria-label="Close Modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
-
-              <div className="absolute bottom-4 left-5 right-5">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-[10px] font-mono font-bold tracking-wider text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/30">
-                    {selectedService.categoryLabel}
-                  </span>
-                  <span className="text-[10px] font-mono text-[#FDFBF7] bg-white/[0.08] px-2.5 py-0.5 rounded-full border border-white/15">
-                    {activeOffer ? activeOffer.startingPrice : selectedService.startingPrice}
-                  </span>
-                  <span className="text-[10px] font-mono text-gray-300 bg-white/[0.06] px-2.5 py-0.5 rounded-full border border-white/10">
-                    {activeOffer ? activeOffer.billingType : selectedService.billingType}
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white leading-tight">
-                  {selectedService.title}
-                </h3>
-              </div>
             </div>
 
             {/* Scrollable Body */}
             <div
               data-lenis-prevent
-              className="overflow-y-auto overscroll-contain flex-1 p-5 sm:p-7 space-y-5"
+              className="overflow-y-auto overscroll-contain flex-1 px-6 sm:px-8 pb-6 sm:pb-8 space-y-6"
             >
-              {/* Dual-Offer Selector for Service 06 */}
+              {/* Dual-Offer Selector for Service 01 (AI Product Photography & Brand Identity) */}
               {selectedService.isDualOffer && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-[#0B0B0F] border border-white/[0.08]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedService.offers.map((offer) => {
-                    const OfferIcon = offer.icon;
                     const isSelected = offer.key === activeOffer?.key;
                     return (
                       <button
                         key={offer.key}
                         type="button"
                         onClick={() => setActiveOfferKey(offer.key)}
-                        className={`p-3 rounded-xl text-left transition-all border ${
-                          isSelected
-                            ? 'bg-[#19171E] border-gold-500/60 shadow-glow-gold'
-                            : 'bg-transparent border-transparent hover:bg-white/[0.03]'
-                        }`}
+                        className={`px-4 py-3.5 rounded-xl text-left transition-colors border ${isSelected
+                          ? 'bg-[#C69440]/[0.08] border-[#C69440] shadow-[0_0_24px_rgba(198,148,64,0.14)]'
+                          : 'bg-white/[0.02] border-white/[0.1] hover:border-white/[0.22]'
+                          }`}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
-                            <OfferIcon
-                              className={`w-3.5 h-3.5 ${
-                                isSelected ? 'text-gold-400' : 'text-gray-400'
-                              }`}
-                            />
-                            {offer.tabLabel}
-                          </span>
-                          <span className="text-[10px] font-mono text-gold-400 font-semibold">
-                            {offer.billingType}
-                          </span>
-                        </div>
-                        <span className="block mt-1 text-[11px] font-mono text-gray-300">
-                          {offer.startingPrice}
+                        <span className="block text-sm font-bold text-[#FDFBF7]">
+                          {offer.tabLabel}
+                        </span>
+                        <span
+                          className={`block mt-1 text-xs font-medium ${isSelected ? 'text-[#DDA74F]' : 'text-gray-400'
+                            }`}
+                        >
+                          {offer.tabSubPrice}
                         </span>
                       </button>
                     );
@@ -781,86 +718,118 @@ export default function HorizontalServicesStage() {
                 </div>
               )}
 
-              {/* What This Service Does For You */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#181820] border border-white/[0.08]">
-                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-gold-400 mb-2 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-gold-400" />
-                  <span>What This Service Does For You</span>
+              {/* Catchy Headline + Crisp Description */}
+              <div className="space-y-2.5">
+                <h4 className="text-lg sm:text-xl font-display font-bold text-[#FDFBF7] leading-snug">
+                  {activeOffer ? activeOffer.headline : selectedService.modalHeadline}
                 </h4>
-
-                {activeOffer && (
-                  <p className="text-sm sm:text-base font-display font-bold text-[#FDFBF7] mb-1.5">
-                    {activeOffer.headline}
-                  </p>
-                )}
-
-                <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-gray-200 leading-relaxed font-normal">
                   {activeOffer ? activeOffer.summary : selectedService.plainSummary}
                 </p>
-
-                <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-start gap-2 text-[11px] text-gray-300">
-                  <Users className="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-white">Ideal For:</strong>{' '}
-                    {activeOffer ? activeOffer.idealFor : selectedService.idealFor}
-                  </span>
-                </div>
               </div>
 
-              {/* Service Disclosure (when applicable: e.g., AI UGC / Strategy) */}
-              {selectedService.disclosure && (
-                <div className="p-3.5 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-start gap-2.5 text-xs text-gray-200">
-                  <Info className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                  <span>{selectedService.disclosure}</span>
+              <div className="border-t border-white/[0.08]" />
+
+              {/* Either Two Tier Packages (Logo & Brand Identity) OR What's Included List */}
+              {activeOffer?.packages ? (
+                <div className="space-y-6">
+                  {activeOffer.packages.map((pkg, pkgIdx) => (
+                    <React.Fragment key={pkg.name}>
+                      {pkgIdx > 0 && <div className="border-t border-white/[0.08]" />}
+                      <div className="space-y-3">
+                        <h5 className="text-base font-display font-bold text-[#FDFBF7]">
+                          {pkg.name}
+                        </h5>
+                        <p className="text-sm font-semibold text-[#C69440]">
+                          {pkg.price}
+                        </p>
+                        <ul className="space-y-2 pl-1">
+                          {pkg.items.map((bullet) => (
+                            <li
+                              key={bullet}
+                              className="flex items-center gap-2.5 text-sm sm:text-[15px] text-gray-200"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C69440] shrink-0" />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-3.5">
+                  <h5 className="text-sm font-semibold text-[#FDFBF7] tracking-wide">
+                    What&apos;s Included
+                  </h5>
+                  <ul className="space-y-3">
+                    {(activeOffer ? activeOffer.deliverables : selectedService.deliverables).map(
+                      (item) => (
+                        <li
+                          key={item.title}
+                          className="flex items-center gap-3 text-sm sm:text-[15px] text-gray-100"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#C69440] shrink-0" />
+                          <span>{item.title}</span>
+                        </li>
+                      )
+                    )}
+                  </ul>
                 </div>
               )}
 
-              {/* Deliverables & What You Receive */}
-              <div>
-                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 mb-3 flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-gold-400" />
-                  <span>Deliverables &amp; What You Receive</span>
-                </h4>
-                <div className="grid grid-cols-1 gap-2.5">
-                  {(activeOffer ? activeOffer.deliverables : selectedService.deliverables).map(
-                    (item, idx) => (
-                      <div
-                        key={idx}
-                        className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-start gap-3"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                        <div>
-                          <h5 className="text-xs sm:text-sm font-bold text-white leading-snug">
-                            {item.title}
-                          </h5>
-                          <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
-                            {item.desc}
-                          </p>
-                        </div>
+              {/* Ideal For + Optional Disclosure + Footer CTA */}
+              {activeOffer?.packages ? (
+                <>
+                  <div className="border-t border-white/[0.08]" />
+                  <button
+                    type="button"
+                    onClick={scrollToBooking}
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#C69440] hover:bg-[#d19f4b] text-white font-bold text-sm sm:text-base transition-all shadow-[0_10px_28px_rgba(198,148,64,0.28)] hover:scale-[1.01]"
+                  >
+                    <span>{activeOffer.modalCta}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="border-t border-white/[0.08]" />
+
+                  <div className="space-y-4">
+                    <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                      {activeOffer ? activeOffer.idealFor : selectedService.idealFor}
+                    </p>
+
+                    {!activeOffer && selectedService.disclosure && (
+                      <div className="px-4 py-2.5 rounded-xl bg-[#C69440]/[0.07] border border-[#C69440]/25 text-xs sm:text-sm text-gray-300">
+                        {selectedService.disclosure}
                       </div>
-                    )
-                  )}
-                </div>
-              </div>
-            </div>
+                    )}
 
-            {/* Modal Fixed Footer CTA */}
-            <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#0E0E14] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-              <div className="text-[11px] text-gray-400 flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                <span>
-                  Final deliverables are assigned or licensed per client agreement, subject to AI-generated asset terms and applicable third-party stock/font/audio licenses.
-                </span>
-              </div>
+                    <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <span className="block text-xs text-gray-400">Starting from</span>
+                        <span className="block text-2xl sm:text-3xl font-display font-extrabold text-[#C69440] leading-tight mt-0.5">
+                          {activeOffer ? activeOffer.priceDisplay : selectedService.priceDisplay}
+                        </span>
+                        <span className="block text-xs text-gray-400 mt-0.5">
+                          {activeOffer ? activeOffer.priceSub : selectedService.priceSub}
+                        </span>
+                      </div>
 
-              <button
-                type="button"
-                onClick={scrollToBooking}
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold text-xs sm:text-sm shadow-glow-gold hover:scale-[1.02] transition-transform"
-              >
-                <span>Book a Free 30-Minute Creative Call</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                      <button
+                        type="button"
+                        onClick={scrollToBooking}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C69440] hover:bg-[#d19f4b] text-white font-bold text-sm transition-all shadow-[0_10px_28px_rgba(198,148,64,0.28)] hover:scale-[1.02]"
+                      >
+                        <span>{activeOffer ? activeOffer.modalCta : selectedService.modalCta}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>

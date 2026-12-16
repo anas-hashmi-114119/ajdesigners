@@ -7,7 +7,7 @@ const TUNNEL_PROJECTS = [
   {
     id: 'elora-product-identity',
     index: '01',
-    title: 'Élora Product & Brand Kit',
+    title: 'AI Product Photography & Brand Identity',
     category: 'AI Product Photography & Brand Identity',
     z: -12,
     side: 'left',
@@ -19,7 +19,7 @@ const TUNNEL_PROJECTS = [
   {
     id: 'elora-social-management',
     index: '02',
-    title: 'Élora Social Management',
+    title: 'Social Media Management',
     category: 'Social Media Management',
     z: -18,
     side: 'right',
@@ -31,7 +31,7 @@ const TUNNEL_PROJECTS = [
   {
     id: 'elora-ugc-ads',
     index: '03',
-    title: 'Élora AI UGC Video Ads',
+    title: 'AI UGC-Style Video Ads',
     category: 'AI UGC-Style Video Ads',
     z: -24,
     side: 'left',
@@ -43,7 +43,7 @@ const TUNNEL_PROJECTS = [
   {
     id: 'elora-ai-content',
     index: '04',
-    title: 'Élora AI Content System',
+    title: 'AI-Powered Content Creation',
     category: 'AI-Powered Content Creation',
     z: -30,
     side: 'right',
@@ -55,7 +55,7 @@ const TUNNEL_PROJECTS = [
   {
     id: 'elora-short-form-editing',
     index: '05',
-    title: 'Élora Short-Form Editing',
+    title: 'Short-Form Video Editing',
     category: 'Short-Form Video Editing',
     z: -36,
     side: 'left',
@@ -67,7 +67,7 @@ const TUNNEL_PROJECTS = [
   {
     id: 'elora-marketing-strategy',
     index: '06',
-    title: 'Élora Growth & Strategy',
+    title: 'Social Media Marketing & Strategy',
     category: 'Social Media Marketing & Strategy',
     z: -42,
     side: 'right',

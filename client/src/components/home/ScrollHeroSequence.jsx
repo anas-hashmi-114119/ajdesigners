@@ -299,17 +299,17 @@ export default function ScrollHeroSequence({
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="inline-flex flex-col items-start max-w-full space-y-3 sm:space-y-5">
+              <div className="inline-flex flex-col items-start max-w-full space-y-2 sm:space-y-2.5">
                 <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.04em] shadow-sm">
                   <span className="w-1 h-1.5 rounded-full bg-gold-400 animate-pulse shrink-0" />
                   <span>AI-Powered Creativity, Bold Branding, Smarter Growth.</span>
                 </div>
 
                 <h1 className="font-display">
-                  <span className="block text-[clamp(2.9rem,3.6vw,7rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.15]">
+                  <span className="block text-[clamp(2.9rem,3.6vw,7rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.04]">
                     Stop the Scroll
                   </span>
-                  <span className="block text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.05] mt-1 bg-gradient-to-r from-[#F5D791] via-[#C69440] to-[#9E6F24] bg-clip-text text-transparent">
+                  <span className="block text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.0] mt-0.5 bg-gradient-to-r from-[#F5D791] via-[#C69440] to-[#9E6F24] bg-clip-text text-transparent">
                     Scale Your Brand.
                   </span>
                 </h1>

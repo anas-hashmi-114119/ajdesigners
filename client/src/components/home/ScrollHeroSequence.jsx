@@ -440,21 +440,21 @@ export default function ScrollHeroSequence({
 
             {/* HERO FOOTER: SHORT SUBTITLE (LEFT) + CTAs (RIGHT) */}
             <div className="flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
+              <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
                   From AI-powered product photography and brand identity to video ads and social media content, we create distinctive visual experiences for ambitious brands.
                 </p>
 
                 {/* Primary & Secondary CTA Buttons */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+                <div className="flex mx-20 flex-wrap sm:flex-nowrap items-center gap-4 shrink-0">
                   <a
                     href="#booking-calendar"
                     onClick={onScrollToCalendar}
                     data-cursor-text="BOOK CALL"
                     className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
                   >
-                    <Calendar className="w-4 h-4 mx-4 shrink-0" />
+                    <Calendar className="w-4 h-4 mx shrink-0" />
                     <span>Book a Free Creative Call</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </a>

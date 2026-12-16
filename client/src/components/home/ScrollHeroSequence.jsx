@@ -295,7 +295,7 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-between gap-2 sm:gap-4 h-full pt-[84px] sm:pt-[96px] pb-[clamp(20px,4vh,44px)]"
+            className="relative z-10 flex flex-col justify-center gap-[clamp(18px,3.5vh,42px)] h-full pt-[84px] sm:pt-[92px] pb-[clamp(24px,4vh,48px)]"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">

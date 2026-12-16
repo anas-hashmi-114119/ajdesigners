@@ -459,7 +459,7 @@ export default function Horizon3DScene({ scrollYProgress, prefersReducedMotion }
 
     // Separate 3D Sphere for the "i" dot
     const sphereRadius = 0.145;
-    const sphereGeo = new THREE.SphereGeometry(sphereRadius, 32, 32);
+    const sphereGeo = new THREE.SphereGeometry(sphereRadius, 128, 96);
     disposableGeometries.push(sphereGeo);
 
     const iDotSphere = new THREE.Mesh(sphereGeo, sphereMaterial);

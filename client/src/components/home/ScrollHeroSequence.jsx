@@ -283,7 +283,7 @@ export default function ScrollHeroSequence({
         {/* =============================================================== */}
         <div
           ref={heroGlowRef}
-          className="absolute inset-0 bg-[#070709] text-white flex flex-col justify-center"
+          className="absolute inset-0 bg-[#070709] text-white flex flex-col"
           style={{
             backgroundImage:
               'radial-gradient(680px circle at 48% 28%, rgba(221, 167, 79, 0.22) 0%, rgba(198, 147, 65, 0.11) 38%, rgba(158, 111, 36, 0.04) 62%, rgba(7, 7, 9, 0) 80%)',
@@ -295,7 +295,7 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-between gap-3 sm:gap-5 h-full sm:max-h-[720px] my-auto pt-24 sm:pt-28 pb-5 sm:pb-8"
+            className="relative z-10 flex flex-col justify-between gap-2 sm:gap-4 h-full pt-[84px] sm:pt-[96px] pb-[clamp(20px,4vh,44px)]"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
@@ -306,10 +306,10 @@ export default function ScrollHeroSequence({
                 </div>
 
                 <h1 className="font-display">
-                  <span className="block text-[clamp(2.9rem,3.6vw,7rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1.04]">
+                  <span className="block text-[clamp(2.9rem,3.6vw,7rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1]">
                     Stop the Scroll
                   </span>
-                  <span className="block text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1.0] mt-0.5 bg-gradient-to-r from-[#F5D791] via-[#C69440] to-[#9E6F24] bg-clip-text text-transparent">
+                  <span className="block text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1] mt-0.5 bg-gradient-to-r from-[#F5D791] via-[#C69440] to-[#9E6F24] bg-clip-text text-transparent">
                     Scale Your Brand.
                   </span>
                 </h1>

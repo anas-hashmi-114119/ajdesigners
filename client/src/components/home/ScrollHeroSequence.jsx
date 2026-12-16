@@ -295,10 +295,10 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-center gap-[clamp(18px,3.5vh,42px)] h-full pt-[84px] sm:pt-[92px] pb-[clamp(24px,4vh,48px)]"
+            className="relative z-10 flex flex-col justify-between gap-2 h-full pt-[72px] sm:pt-[80px] pb-5 sm:pb-8"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
-            <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="inline-flex flex-col items-start max-w-full space-y-2 sm:space-y-2.5">
                 <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.04em] shadow-sm">
                   <span className="w-1 h-1.5 rounded-full bg-gold-400 animate-pulse shrink-0" />
@@ -317,7 +317,7 @@ export default function ScrollHeroSequence({
             </div>
 
             {/* MIDDLE: FULL-WIDTH DUAL-HARMONIC GRADIENT WAVE + MAGNETIC BADGE */}
-            <div ref={waveLineRef} className="relative w-full flex items-center">
+            <div ref={waveLineRef} className="relative w-full flex items-center shrink-0">
               <svg
                 viewBox="0 0 1440 140"
                 preserveAspectRatio="none"
@@ -439,7 +439,7 @@ export default function ScrollHeroSequence({
             </div>
 
             {/* HERO FOOTER: SHORT SUBTITLE (LEFT) + CTAs (RIGHT) */}
-            <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
@@ -454,7 +454,7 @@ export default function ScrollHeroSequence({
                     data-cursor-text="BOOK CALL"
                     className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
                   >
-                    <Calendar className="w-4 h-4 shrink-0" />
+                    <Calendar className="w-4 h-4 mx-4 shrink-0" />
                     <span>Book a Free Creative Call</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </a>

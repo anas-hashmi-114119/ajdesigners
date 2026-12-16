@@ -295,14 +295,14 @@ export default function ScrollHeroSequence({
               y: heroY,
               pointerEvents: heroPointerEvents,
             }}
-            className="relative z-10 flex flex-col justify-between gap-3 sm:gap-5 h-full sm:max-h-[680px] my-auto pt-16 sm:pt-20 pb-5 sm:pb-8"
+            className="relative z-10 flex flex-col justify-between gap-3 sm:gap-5 h-full sm:max-h-[720px] my-auto pt-24 sm:pt-28 pb-5 sm:pb-8"
           >
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-4xl space-y-4 sm:space-y-5">
                 <div className="eyebrow-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                  <span>AI-Powered Creativity. Bold Branding. Smarter Growth.</span>
+                  <span>AI-Powered Creativity, Bold Branding, Smarter Growth.</span>
                 </div>
 
                 <h1 className="font-display">

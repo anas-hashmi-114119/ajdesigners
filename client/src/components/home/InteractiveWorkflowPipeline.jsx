@@ -150,7 +150,7 @@ export default function InteractiveWorkflowPipeline() {
 
                   {/* Title & Description */}
                   <div className="space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug">
+                    <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-[#C69440] transition-colors leading-snug">
                       {s.title}
                     </h3>
                     <p className="text-xs text-gray-300 leading-relaxed">

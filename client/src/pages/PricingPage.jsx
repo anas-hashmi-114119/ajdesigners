@@ -574,10 +574,10 @@ export default function PricingPage() {
 
 
           <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
-            Clear Pricing. <span className="text-[#C69440] gradient-text">Exceptional Creative.</span>
+            Clear Pricing, <span className="block bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Exceptional Creative.</span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Explore individual services, choose the creative support you need, and get a clear understanding of what&apos;s included.
+            Explore individual services, choose the creative support you need, <span className='block'> and get a clear understanding of what&apos;s included.</span>
           </p>
         </div>
 

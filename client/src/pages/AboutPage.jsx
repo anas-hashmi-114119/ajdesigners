@@ -18,19 +18,25 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <div className="eyebrow-glow inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-electric-400 text-xs font-semibold mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
+
               <span>Agency Story & Leadership</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-              Creative Thinking. Modern Technology. <span className="gradient-text">Human Expertise.</span>
+            <h1 className="font-display font-extrabold tracking-tight leading-[1.1] space-y-1 sm:space-y-1 text-white">
+              <span className="text-3xl sm:text-4xl lg:text-5xl block">Creative Thinking</span>
+              <span className="text-3xl sm:text-4xl lg:text-5xl block">Modern Technology</span>
+              <span className="text-left  sm:text-5xl lg:text-6xl block bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">
+                Human Expertise.
+              </span>
             </h1>
 
+
             <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
-              AJ Designers is an AI-powered creative and marketing agency built for ambitious brands. We combine human creativity, modern AI technology, and strategic thinking to create distinctive visual experiences across digital platforms.
+              <span className="tracking-tight block">AJ Designers blends human creativity with AI innovation to build</span> bold, unforgettable brand experiences.
+
             </p>
-            <p className="mt-4 text-sm sm:text-base text-gray-400 leading-relaxed">
-              From product photography and brand identity to video ads and social media content, our focus is on delivering thoughtful, professional creative work tailored to each brand.
+            <p className="mt-4 text-sm sm:text-base tracking-tight text-gray-400 leading-relaxed">
+              <span className='block'>From stunning visuals to powerful ads, we turn creative ideas into</span> content that makes brands stand out.
             </p>
           </div>
         </div>
@@ -45,13 +51,12 @@ export default function AboutPage() {
                 <span>Founding Vision</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">
-                Creativity With Purpose. Strategy With Direction.
+                <span className='block'><span className='text-[#C69440]'>Creativity</span> With Purpose,</span> <span className="text-[#C69440]">Strategy</span> With Direction.
               </h2>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                Great creative starts with a clear understanding of your brand and audience. We combine thoughtful strategy with modern creative production to help your business communicate more effectively.
-              </p>
+                <span className='block'>AJ Designers blends human creativity, modern AI, and</span> <span className='block'>strategic thinking to create distinctive brand</span> experiences that capture attention.              </p>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                Every visual, ad, and content system we craft is tailored to your brand identity and designed to stand out across modern social and digital channels.
+                <span className='block'> From product photos to video ads, we create visuals</span> that bring your brand to life.
               </p>
             </div>
 

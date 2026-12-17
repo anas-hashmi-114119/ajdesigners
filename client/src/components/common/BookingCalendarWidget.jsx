@@ -205,11 +205,11 @@ export default function BookingCalendarWidget({ className = '' }) {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="eyebrow-glow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" />
+
             <span>Your Free Creative Consultation</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
-            Let&apos;s Create Something <span className="gradient-text">Great Together.</span>
+            <span className="block">Let&apos;s Create Something</span> <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Great Together.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
             Tell us about your brand, your goals, and what you want to create. We&apos;ll explore the right creative approach for your project.
@@ -390,11 +390,10 @@ export default function BookingCalendarWidget({ className = '' }) {
                         type="button"
                         key={goal}
                         onClick={() => setFormData({ ...formData, growthGoal: goal })}
-                        className={`p-2.5 rounded-xl text-xs font-medium border text-center transition-all ${
-                          formData.growthGoal === goal
-                            ? 'bg-gold-500/20 border-gold-400 text-gold-300 shadow-glow-gold'
-                            : 'bg-[#181820] border-white/[0.08] text-gray-400 hover:text-white hover:border-white/20'
-                        }`}
+                        className={`p-2.5 rounded-xl text-xs font-medium border text-center transition-all ${formData.growthGoal === goal
+                          ? 'bg-gold-500/20 border-gold-400 text-gold-300 shadow-glow-gold'
+                          : 'bg-[#181820] border-white/[0.08] text-gray-400 hover:text-white hover:border-white/20'
+                          }`}
                       >
                         {goal}
                       </button>
@@ -545,13 +544,12 @@ export default function BookingCalendarWidget({ className = '' }) {
                         key={day}
                         disabled={past}
                         onClick={() => handleDateSelect(day)}
-                        className={`h-9 w-full rounded-xl text-xs font-semibold flex items-center justify-center transition-all ${
-                          isSelected
-                            ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold shadow-glow-gold scale-105'
-                            : past
+                        className={`h-9 w-full rounded-xl text-xs font-semibold flex items-center justify-center transition-all ${isSelected
+                          ? 'bg-[#C69440] hover:bg-[#d19f4b] text-white font-extrabold shadow-glow-gold scale-105'
+                          : past
                             ? 'text-gray-600 cursor-not-allowed opacity-30'
                             : 'bg-[#181820]/60 text-gray-200 hover:bg-gold-500/20 hover:text-white hover:border-gold-400/50 border border-transparent'
-                        }`}
+                          }`}
                       >
                         {day}
                       </button>
@@ -588,13 +586,12 @@ export default function BookingCalendarWidget({ className = '' }) {
                           key={slot}
                           disabled={!selectedDate}
                           onClick={() => setSelectedSlot(slot)}
-                          className={`w-full py-2.5 px-3 rounded-xl text-xs font-semibold transition-all border flex items-center justify-between ${
-                            !selectedDate
-                              ? 'opacity-40 cursor-not-allowed bg-[#181820] border-transparent text-gray-500'
-                              : active
+                          className={`w-full py-2.5 px-3 rounded-xl text-xs font-semibold transition-all border flex items-center justify-between ${!selectedDate
+                            ? 'opacity-40 cursor-not-allowed bg-[#181820] border-transparent text-gray-500'
+                            : active
                               ? 'bg-gold-500 text-white font-bold border-gold-400 shadow-glow-gold'
                               : 'bg-[#181820] text-gray-300 hover:text-white hover:border-gold-500/50 border-white/[0.05]'
-                          }`}
+                            }`}
                         >
                           <span>{slot}</span>
                           {active && <Check className="w-3.5 h-3.5" />}

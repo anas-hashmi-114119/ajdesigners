@@ -46,7 +46,7 @@ const SERVICES_DATA = [
         key: 'product-photo',
         tabLabel: 'AI Product Photography',
         tabSubPrice: 'From $299 / 5 images',
-        headline: 'One Product. Endless Possibilities.',
+        headline: 'One Product, Endless Possibilities.',
         startingPrice: 'From $299 / 5 Images',
         billingType: 'Package',
         icon: Camera,
@@ -114,7 +114,7 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 01 • AI UGC-STYLE VIDEO ADS',
     title: 'AI UGC-Style Video Ads',
     shortDescription:
-      'Scroll-stopping AI-powered video ads with compelling hooks, realistic presenters, and creative storytelling built for modern social platforms.',
+      ' Creator-style video ads designed to capture attention, showcase your products, and inspire action.',
     startingPrice: 'Starting at $499 / 3 Videos',
     billingType: 'One-time project',
     ctaLabel: 'Explore AI Video Ads',
@@ -127,7 +127,7 @@ const SERVICES_DATA = [
     typeBadge: 'Ad Creatives',
     idealFor:
       'Ideal for e-commerce, DTC and consumer brands.',
-    modalHeadline: 'Stop the Scroll. Make Your Product the Star.',
+    modalHeadline: 'Stop the Scroll, Make Your Product the Star.',
     priceDisplay: '$499',
     priceSub: '3 video ads · One-time project',
     modalCta: 'Start Your Project',
@@ -151,7 +151,7 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 02 • AI CONTENT CREATION',
     title: 'AI Content Creation',
     shortDescription:
-      'Premium AI-assisted visuals, branded social content, and digital creatives designed to make your business instantly recognizable.',
+      'Fresh, premium visuals that keep your brand consistent, relevant, and impossible to ignore.',
     startingPrice: 'Starting at $399/month',
     billingType: 'Monthly',
     ctaLabel: 'Explore AI Content',
@@ -165,7 +165,7 @@ const SERVICES_DATA = [
     idealFor:
       'Ideal for growing brands, businesses and marketing agencies needing consistent creative content.',
     modalTitle: 'AI-Powered Content Creation',
-    modalHeadline: 'Fresh Content. Stronger Brand Presence.',
+    modalHeadline: 'Fresh Content, Stronger Brand Presence.',
     priceDisplay: '$399',
     priceSub: 'Per month',
     modalCta: 'Start Your Project',
@@ -187,7 +187,7 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 03 • SOCIAL MEDIA MANAGEMENT',
     title: 'Social Media Management',
     shortDescription:
-      'From content planning to publishing and performance reporting, we manage your social presence while you focus on your business.',
+      'We manage your social media, so you can focus on growing your business.',
     startingPrice: 'Starting at $799/month',
     billingType: 'Monthly',
     ctaLabel: 'Explore Social Management',
@@ -200,7 +200,7 @@ const SERVICES_DATA = [
     typeBadge: 'Management',
     idealFor:
       'Ideal for businesses and brands looking for a consistent social media presence without the daily workload.',
-    modalHeadline: 'Stay Visible. Stay Consistent. Stay Relevant.',
+    modalHeadline: 'Stay Visible, Stay Consistent, Stay Relevant.',
     priceDisplay: '$799',
     priceSub: 'Per month',
     modalCta: 'Start Your Project',
@@ -222,7 +222,7 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 04 • SHORT-FORM VIDEO EDITING',
     title: 'Short-Form Video Editing',
     shortDescription:
-      'Turn your footage into attention-grabbing Reels, TikToks, and YouTube Shorts with engaging edits, captions, and motion graphics.',
+      'Turn raw footage into captivating videos that make every second count.',
     startingPrice: 'Starting at $75/video',
     billingType: 'Per Video / Pack',
     ctaLabel: 'Explore Video Editing',
@@ -235,7 +235,7 @@ const SERVICES_DATA = [
     typeBadge: 'Video Editing',
     idealFor:
       'Ideal for content creators, personal brands, businesses and marketing agencies.',
-    modalHeadline: 'Your Footage. Our Creative Edge.',
+    modalHeadline: 'Your Footage, Our Creative Edge.',
     priceDisplay: '$75',
     priceSub: 'Per video · Monthly packages available',
     modalCta: 'Start Your Project',
@@ -257,7 +257,7 @@ const SERVICES_DATA = [
     categoryLabel: 'SERVICE 05 • SOCIAL MEDIA MARKETING & STRATEGY',
     title: 'Social Media Marketing & Strategy',
     shortDescription:
-      'Audience-focused strategies, content research, and campaign ideas designed to give your brand a clearer path forward.',
+      'Stop guessing. Start marketing with a clear strategy built around your brand, audience, and goals.',
     startingPrice: 'Starting at $499/project',
     billingType: 'One-Time / Advisory',
     ctaLabel: 'Explore Marketing Strategy',
@@ -270,7 +270,7 @@ const SERVICES_DATA = [
     typeBadge: 'Strategy',
     idealFor:
       'Ideal for ambitious brands and growing businesses seeking a clear marketing direction.',
-    modalHeadline: 'Less Guesswork. Smarter Marketing.',
+    modalHeadline: 'Less Guesswork, Smarter Marketing.',
     priceDisplay: '$499',
     priceSub: 'One-time strategy project',
     modalCta: 'Start Your Project',
@@ -540,7 +540,7 @@ export default function HorizontalServicesStage() {
                       <span className="text-[10px] font-semibold text-gold-400 tracking-wider uppercase block font-mono">
                         SERVICE {String(idx + 1).padStart(2, '0')} • {service.typeBadge.toUpperCase()}
                       </span>
-                      <h3 className="mt-1 text-lg sm:text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors leading-snug line-clamp-2">
+                      <h3 className="mt-1 text-lg sm:text-xl font-display font-bold text-white group-hover:text-[#C69440] transition-colors leading-snug line-clamp-2">
                         {service.title}
                       </h3>
                       <p className="mt-1.5 text-xs text-gray-300 leading-relaxed line-clamp-2">

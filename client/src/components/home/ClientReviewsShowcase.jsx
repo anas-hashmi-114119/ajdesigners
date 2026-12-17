@@ -280,11 +280,10 @@ export default function ClientReviewsShowcase() {
                     <button
                       key={cat.id}
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
-                        isActive
-                          ? 'bg-gold-500/20 text-gold-400 border border-gold-500/40 shadow-sm'
-                          : 'bg-[#111116] text-gray-400 border border-white/[0.06] hover:text-white hover:border-white/20'
-                      }`}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${isActive
+                        ? 'bg-gold-500/20 text-gold-400 border border-gold-500/40 shadow-sm'
+                        : 'bg-[#111116] text-gray-400 border border-white/[0.06] hover:text-white hover:border-white/20'
+                        }`}
                     >
                       {cat.label}
                     </button>
@@ -378,9 +377,8 @@ export default function ClientReviewsShowcase() {
                     key={idx}
                     onClick={() => setCurrentIndex(idx)}
                     aria-label={`Go to slide ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      currentIndex === idx ? 'w-6 bg-gold-400' : 'w-1.5 bg-white/20 hover:bg-white/40'
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${currentIndex === idx ? 'w-6 bg-gold-400' : 'w-1.5 bg-white/20 hover:bg-white/40'
+                      }`}
                   />
                 ))}
               </div>
@@ -391,11 +389,11 @@ export default function ClientReviewsShowcase() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl bg-[#111116] border border-white/[0.08]">
             <div className="space-y-2">
               <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+
                 <span>Client Proof &amp; Feedback</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-display font-extrabold tracking-tight text-white">
-                Worked With <span className="gradient-text">AJ Designers?</span>
+                Worked With <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">AJ Designers?</span>
               </h2>
               <p className="text-xs sm:text-sm text-gray-400 max-w-xl">
                 Verified client testimonials are published after manual review. Share your feedback below.
@@ -484,11 +482,10 @@ export default function ClientReviewsShowcase() {
                           className="p-1 focus:outline-none transition-transform hover:scale-125"
                         >
                           <Star
-                            className={`w-6 h-6 transition-colors ${
-                              (hoverRating || formData.rating) >= star
-                                ? 'fill-gold-400 text-gold-400 drop-shadow-md'
-                                : 'text-gray-600'
-                            }`}
+                            className={`w-6 h-6 transition-colors ${(hoverRating || formData.rating) >= star
+                              ? 'fill-gold-400 text-gold-400 drop-shadow-md'
+                              : 'text-gray-600'
+                              }`}
                           />
                         </button>
                       ))}

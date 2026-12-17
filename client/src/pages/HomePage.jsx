@@ -73,7 +73,7 @@ export default function HomePage() {
             </div>
             <div className="md:col-span-9">
               <h2 className="font-display font-extrabold text-[clamp(2rem,4.6vw,3.75rem)] tracking-[-0.03em] leading-[1.06] text-gray-950">
-                One Creative Partner. Endless Brand Possibilities.
+                <span className='text-[#343434]'>One</span> <span className="text-[#C69440]">Creative</span> <span className='text-[#343434]'> Partner. Endless </span>  <span className="text-[#C69440]">Brand </span> <span className='text-[#343434]'>Possibilities.</span>
               </h2>
               <p className="mt-4 text-base sm:text-xl text-gray-600 font-normal max-w-2xl leading-relaxed">
                 We combine creative expertise, AI-powered production, and strategic thinking to help ambitious brands stand out across digital platforms.
@@ -96,7 +96,7 @@ export default function HomePage() {
                   {
                     num: '2',
                     title: 'Design',
-                    desc: 'Visual direction, product scenes, and ad concepts shaped around your real brand.',
+                    desc: 'Visual direction, product scenes, and ad concepts tailored to your brand.',
                   },
                   {
                     num: '3',
@@ -110,7 +110,7 @@ export default function HomePage() {
                   },
                 ].map((step) => (
                   <div key={step.num} className="space-y-2">
-                    <span className="text-xs font-mono font-bold text-[#C69440] block">
+                    <span className="text-s font-mono font-bold text-[#C69440] block">
                       {step.num}
                     </span>
                     <h3 className="text-base font-display font-bold text-gray-950">

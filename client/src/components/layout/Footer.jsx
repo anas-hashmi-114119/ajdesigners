@@ -46,7 +46,7 @@ export default function Footer() {
 
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/aj_designers001/"
                 target="_blank"
                 rel="noreferrer"
                 data-cursor-text="INSTAGRAM"
@@ -56,7 +56,7 @@ export default function Footer() {
                 <InstagramIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/ajdesigners008/?viewAsMember=true"
                 target="_blank"
                 rel="noreferrer"
                 data-cursor-text="LINKEDIN"
@@ -66,7 +66,7 @@ export default function Footer() {
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/AJdesignersLahore/"
                 target="_blank"
                 rel="noreferrer"
                 data-cursor-text="FACEBOOK"
@@ -96,9 +96,7 @@ export default function Footer() {
               <li>
                 <Link to="/portfolio" className="hover:text-white transition-colors">Work</Link>
               </li>
-              <li>
-                <Link to="/industries" className="hover:text-white transition-colors">Industries</Link>
-              </li>
+
               <li>
                 <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
               </li>

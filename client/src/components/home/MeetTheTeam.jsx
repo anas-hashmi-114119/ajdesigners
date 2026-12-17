@@ -156,17 +156,7 @@ export default function MeetTheTeam() {
                           </svg>
                         </a>
 
-                        <a
-                          href={member.socials.instagram}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="w-9 h-9 rounded-lg bg-[#181820] border border-white/[0.1] hover:border-[#C69440]/50 hover:bg-[#C69440]/10 text-gray-300 hover:text-white flex items-center justify-center transition-all"
-                          aria-label={`${member.name} Instagram`}
-                          title="Instagram"
-                        >
-                          <InstagramIcon className="w-4 h-4 text-[#C69440]" />
-                        </a>
+
                         <a
                           href={member.socials.email}
                           onClick={(e) => e.stopPropagation()}

@@ -118,13 +118,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? 'bg-[#070709]/95 border-b border-white/[0.08] shadow-2xl py-2.5 sm:py-3'
-        : 'bg-transparent py-3.5 sm:py-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${mobileMenuOpen
+        ? 'bg-[#070709] border-b border-white/[0.08] shadow-2xl py-3'
+        : scrolled
+          ? 'bg-[#070709]/95 border-b border-white/[0.08] shadow-2xl py-2.5 sm:py-3'
+          : 'bg-transparent py-3.5 sm:py-4'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between lg:justify-start lg:gap-[192px]">
           {/* Logo Lockup: [AJ Logo] + Designers + Tagline */}
           <Link
             to="/"
@@ -147,12 +149,10 @@ export default function Navbar() {
             </div>
 
             <div className="flex flex-col -ml-1 sm:-ml-1.5">
-              <span className="font-display font-extrabold text-lg sm:text-xl md:text-[22px] tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
+              <span className="font-display font-extrabold text-lg sm:text-xl md:text-[30px] tracking-tight text-white group-hover:text-gold-400 transition-colors leading-none">
                 Designers
               </span>
-              <span className="text-[8px] sm:text-[9px] tracking-[0.12em] uppercase text-gray-300/85 font-semibold mt-1 whitespace-nowrap">
-                AI-Powered Creative &amp; Marketing Agency
-              </span>
+
             </div>
           </Link>
 
@@ -236,7 +236,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[72px] bg-[#070709]/98 border-b border-white/[0.08] px-6 py-6 space-y-4 shadow-2xl">
+        <div className="lg:hidden fixed inset-x-0 top-[68px] z-50 bg-[#070709] border-b border-white/[0.1] px-6 py-6 space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.95)] max-h-[calc(100dvh-68px)] overflow-y-auto">
           <nav className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               const active = isLinkActive(link);

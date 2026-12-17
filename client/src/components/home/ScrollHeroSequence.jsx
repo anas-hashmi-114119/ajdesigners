@@ -300,16 +300,16 @@ export default function ScrollHeroSequence({
             {/* TOP-LEFT DISPLAY HEADLINE */}
             <div className="flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
               <div className="inline-flex flex-col items-start max-w-full space-y-2 sm:space-y-2.5">
-                <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.04em] shadow-sm">
+                <div className="eyebrow-glow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gold-400 text-[9.5px] sm:text-[13px] font-semibold uppercase tracking-[0.04em] shadow-sm">
                   <span className="w-1 h-1.5 rounded-full bg-gold-400 animate-pulse shrink-0" />
-                  <span>AI-Powered Creativity, Bold Branding, Smarter Growth.</span>
+                  <span>AI-Creative Impact, Digital Growth.</span>
                 </div>
 
                 <h1 className="font-display">
-                  <span className="block text-[clamp(2.9rem,3.6vw,7rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1]">
+                  <span className="block text-[clamp(2.05rem,3.6vw,7rem)] sm:text-[clamp(2.9rem,3.6vw,7rem)] font-bold tracking-[-0.02em] text-white/95 leading-[1]">
                     Stop the Scroll
                   </span>
-                  <span className="block text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1] mt-0.5 bg-gradient-to-r from-[#F5D791] via-[#C69440] to-[#9E6F24] bg-clip-text text-transparent">
+                  <span className="block text-[clamp(2.15rem,4vw,4.9rem)] sm:text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold tracking-[-0.025em] leading-[1] mt-0.5 bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">
                     Scale Your Brand.
                   </span>
                 </h1>
@@ -440,21 +440,20 @@ export default function ScrollHeroSequence({
 
             {/* HERO FOOTER: SHORT SUBTITLE (LEFT) + CTAs (RIGHT) */}
             <div className="flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-8">
+              <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 lg:gap-8">
                 {/* Concise, Humanized Supporting Copy */}
                 <p className="text-xs text-left sm:text-sm md:text-base text-gray-300 max-w-[440px] leading-relaxed font-normal">
-                  From AI-powered product photography and brand identity to video ads and social media content, we create distinctive visual experiences for ambitious brands.
-                </p>
+                  Creative visuals, powerful branding, and engaging video ads built to elevate ambitious brands.</p>
 
                 {/* Primary & Secondary CTA Buttons */}
-                <div className="flex mx-20 flex-wrap sm:flex-nowrap items-center gap-4 shrink-0">
+                <div className="flex flex-col sm:flex-row lg:mx-20 items-start sm:items-center justify-start gap-3 sm:gap-4 w-full lg:w-auto shrink-0">
                   <a
                     href="#booking-calendar"
                     onClick={onScrollToCalendar}
                     data-cursor-text="BOOK CALL"
                     className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] hover:shadow-[0_0_24px_rgba(198,148,64,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-[#C69440] shrink-0 shadow-lg"
                   >
-                    <Calendar className="w-4 h-4 mx shrink-0" />
+                    <Calendar className="w-4 h-4 shrink-0" />
                     <span>Book a Free Creative Call</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </a>

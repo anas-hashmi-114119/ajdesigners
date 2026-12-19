@@ -6,6 +6,7 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
+  Palette,
   Scissors,
   Share2,
   Sparkles,
@@ -21,6 +22,11 @@ const SERVICE_ICONS = {
   'creative-03': Share2,
   'creative-04': Scissors,
   'creative-05': Target,
+};
+
+const TAB_ICONS = {
+  camera: Camera,
+  palette: Palette,
 };
 
 // Deterministic math helpers ported directly from the reference motion study
@@ -64,6 +70,7 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
 
   const prefersReducedMotion = useReducedMotion();
   const [phase, setPhase] = useState(() => (prefersReducedMotion ? 'open' : 'opening'));
+  const [activeTabId, setActiveTabId] = useState(() => project?.tabs?.[0]?.id || null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   // Refs driven directly inside a single rAF loop (0 React re-renders per frame)
@@ -90,7 +97,11 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
   const isClosingRef = useRef(false);
   const touchStartXRef = useRef(null);
 
-  const samples = project?.samples || [];
+  const hasTabs = Boolean(project?.tabs?.length);
+  const activeTab = hasTabs
+    ? project.tabs.find((tab) => tab.id === activeTabId) || project.tabs[0]
+    : null;
+  const samples = activeTab?.samples || project?.samples || [];
   const total = samples.length;
   const cols = 3;
   const rows = Math.max(1, Math.ceil(total / cols));
@@ -524,6 +535,8 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
   };
 
   const isInteractive = phase === 'open';
+  const settledOpacity =
+    phase === 'closing' ? undefined : prefersReducedMotion || phase === 'open' ? 1 : 0;
 
   return (
     <div
@@ -537,7 +550,7 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
         else requestClose();
       }}
       onWheel={(e) => e.stopPropagation()}
-      style={{ opacity: prefersReducedMotion ? 1 : 0 }}
+      style={{ opacity: settledOpacity }}
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050508]/95 text-[#FDFBF7] overflow-hidden overscroll-contain"
     >
       {/* Hidden responsive clipPath for the modal folder's frosted front flap */}
@@ -573,7 +586,7 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
         ref={spotlightRef}
         aria-hidden="true"
         style={{
-          opacity: prefersReducedMotion ? 1 : 0,
+          opacity: settledOpacity,
           background:
             'radial-gradient(760px circle at 50% 48%, rgba(198, 148, 64, 0.17) 0%, rgba(154, 104, 28, 0.06) 44%, transparent 72%)',
         }}
@@ -585,22 +598,67 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
         ref={topBarRef}
         onClick={(e) => e.stopPropagation()}
         style={{
-          opacity: prefersReducedMotion ? 1 : 0,
+          opacity: settledOpacity,
           width: 'min(740px, 92vw, calc((100dvh - 154px) * 0.94))',
         }}
         className="relative z-40 mx-auto pt-4 sm:pt-5 pb-3 sm:pb-4 flex items-center justify-between gap-3 shrink-0"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <div
-            aria-hidden="true"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#121218]/95 border border-[#C69440]/55 shadow-[0_0_24px_rgba(198,148,64,0.2)] flex items-center justify-center shrink-0"
-          >
-            <ServiceIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#F5D791]" />
-          </div>
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          {hasTabs ? (
+            <div
+              role="tablist"
+              aria-label="Service showcase categories"
+              className="flex items-center gap-2 min-w-0 overflow-x-auto scrollbar-none py-0.5"
+            >
+              {project.tabs.map((tab) => {
+                const TabIcon = TAB_ICONS[tab.iconKey] || Camera;
+                const isSelected = tab.id === activeTab?.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      setActiveTabId(tab.id);
+                      setLightboxIndex(null);
+                    }}
+                    className={`inline-flex items-center gap-2 pl-1.5 pr-3 sm:pr-3.5 py-1 rounded-full border transition-colors shrink-0 ${
+                      isSelected
+                        ? 'bg-[#C69440]/18 border-[#C69440] text-[#FDFBF7] shadow-[0_0_20px_rgba(198,148,64,0.18)]'
+                        : 'bg-[#121218]/90 border-white/15 text-gray-300 hover:border-[#C69440]/55 hover:text-white'
+                    }`}
+                  >
+                    <span
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected
+                          ? 'bg-[#C69440] text-white'
+                          : 'bg-[#1a1a22] border border-white/10 text-[#F5D791]'
+                      }`}
+                    >
+                      <TabIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </span>
+                    <span className="text-[11px] sm:text-xs font-display font-bold tracking-tight whitespace-nowrap">
+                      {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <>
+              <div
+                aria-hidden="true"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#121218]/95 border border-[#C69440]/55 shadow-[0_0_24px_rgba(198,148,64,0.2)] flex items-center justify-center shrink-0"
+              >
+                <ServiceIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#F5D791]" />
+              </div>
 
-          <h2 className="text-[clamp(0.88rem,1.35vw,1.15rem)] font-display font-extrabold text-[#FDFBF7] tracking-tight truncate leading-tight">
-            {project.title}
-          </h2>
+              <h2 className="text-[clamp(0.88rem,1.35vw,1.15rem)] font-display font-extrabold text-[#FDFBF7] tracking-tight truncate leading-tight">
+                {project.title}
+              </h2>
+            </>
+          )}
         </div>
 
         <button
@@ -690,7 +748,7 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
                   cardSlotRefs.current[idx] = el;
                 }}
                 style={{
-                  opacity: prefersReducedMotion ? 1 : 0,
+                  opacity: settledOpacity,
                   zIndex: tileZ,
                   willChange: isInteractive ? 'auto' : 'transform, opacity',
                 }}
@@ -843,7 +901,7 @@ export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onCl
       <div
         ref={bottomBarRef}
         onClick={(e) => e.stopPropagation()}
-        style={{ opacity: prefersReducedMotion ? 1 : 0 }}
+        style={{ opacity: settledOpacity }}
         className="relative z-40 w-full max-w-[1040px] mx-auto px-4 sm:px-8 pt-2 pb-4 sm:pb-5 flex items-center justify-end shrink-0"
       >
         <a

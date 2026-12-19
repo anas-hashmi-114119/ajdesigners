@@ -1,8 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  motion,
   useScroll,
-  useTransform,
   useMotionValueEvent,
   useReducedMotion,
 } from 'framer-motion';
@@ -291,10 +289,18 @@ const SERVICES_DATA = [
 
 export default function HorizontalServicesStage() {
   const containerRef = useRef(null);
+  const trackRef = useRef(null);
+  const cardRefs = useRef([]);
+  const progressBarRef = useRef(null);
+  const progressPctRef = useRef(null);
+  const counterNumRef = useRef(null);
+  const counterTitleRef = useRef(null);
+  const prevBtnRef = useRef(null);
+  const nextBtnRef = useRef(null);
+  const activeIndexRef = useRef(0);
   const touchStartXRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [selectedService, setSelectedService] = useState(null);
   const [activeOfferKey, setActiveOfferKey] = useState('product-photo');
   const [windowWidth, setWindowWidth] = useState(
@@ -335,19 +341,100 @@ export default function HorizontalServicesStage() {
     offset: ['start start', 'end end'],
   });
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const clampedProgress = Math.min(1, Math.max(0, latest));
-    const rawIndex = Math.round(clampedProgress * (SERVICES_DATA.length - 1));
-    const safeIndex = Math.min(SERVICES_DATA.length - 1, Math.max(0, rawIndex));
-    setActiveCardIndex((prev) => (prev === safeIndex ? prev : safeIndex));
-  });
-
   const cardWidth = windowWidth < 640 ? 300 : windowWidth < 1024 ? 350 : 388;
   const cardGap = windowWidth < 640 ? 16 : 28;
   const cardPitch = cardWidth + cardGap;
   const totalTrackTravel = (SERVICES_DATA.length - 1) * cardPitch;
 
-  const trackX = useTransform(scrollYProgress, [0, 1], [0, -totalTrackTravel]);
+  // Apply continuous 60fps GPU transforms directly on DOM refs (zero React re-renders during scroll)
+  const applyScrollProgress = useCallback(
+    (latest) => {
+      const total = SERVICES_DATA.length;
+      const p = Math.min(1, Math.max(0, latest));
+      const floatIndex = p * (total - 1);
+
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translate3d(${(-p * totalTrackTravel).toFixed(2)}px, 0, 0)`;
+      }
+
+      if (progressBarRef.current) {
+        const barScale = 1 / total + p * (1 - 1 / total);
+        progressBarRef.current.style.transform = `scaleX(${barScale.toFixed(4)})`;
+      }
+
+      for (let idx = 0; idx < total; idx++) {
+        const el = cardRefs.current[idx];
+        if (!el) continue;
+
+        const d = idx - floatIndex;
+        const absD = Math.abs(d);
+        const clampedD = Math.max(-2, Math.min(2, d));
+
+        if (prefersReducedMotion) {
+          const scale = absD < 0.5 ? 1 : 0.95;
+          const opacity = absD < 0.5 ? 1 : 0.6;
+          el.style.transform = `scale(${scale})`;
+          el.style.opacity = String(opacity);
+          el.style.zIndex = absD < 0.5 ? '20' : '10';
+        } else {
+          const rotate = clampedD * 6;
+          const scale =
+            absD <= 1
+              ? 1.05 - absD * 0.09
+              : Math.max(0.85, 0.96 - (absD - 1) * 0.11);
+          const opacity =
+            absD <= 1
+              ? 1 - absD * 0.3
+              : Math.max(0.2, 0.7 - (absD - 1) * 0.5);
+
+          el.style.transform = `translate3d(0, 0, 0) rotate(${rotate.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          el.style.opacity = opacity.toFixed(3);
+          el.style.zIndex = absD < 0.5 ? '20' : absD < 1.5 ? '10' : '0';
+          el.style.pointerEvents = absD < 1.5 ? 'auto' : 'none';
+        }
+      }
+
+      const safeIndex = Math.min(total - 1, Math.max(0, Math.round(floatIndex)));
+      if (safeIndex !== activeIndexRef.current) {
+        activeIndexRef.current = safeIndex;
+        const current = SERVICES_DATA[safeIndex];
+        if (progressPctRef.current) {
+          progressPctRef.current.textContent = `${Math.round(((safeIndex + 1) / total) * 100)}%`;
+        }
+        if (counterNumRef.current) {
+          counterNumRef.current.textContent = String(safeIndex + 1).padStart(2, '0');
+        }
+        if (counterTitleRef.current) {
+          counterTitleRef.current.textContent = current.title;
+        }
+        if (prevBtnRef.current) {
+          const isFirst = safeIndex === 0;
+          prevBtnRef.current.disabled = isFirst;
+          prevBtnRef.current.className = `p-2.5 rounded-full border transition-colors ${
+            isFirst
+              ? 'border-white/5 text-gray-600 cursor-not-allowed'
+              : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
+          }`;
+        }
+        if (nextBtnRef.current) {
+          const isLast = safeIndex === total - 1;
+          nextBtnRef.current.disabled = isLast;
+          nextBtnRef.current.className = `p-2.5 rounded-full border transition-colors ${
+            isLast
+              ? 'border-white/5 text-gray-600 cursor-not-allowed'
+              : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
+          }`;
+        }
+      }
+    },
+    [prefersReducedMotion, totalTrackTravel]
+  );
+
+  useEffect(() => {
+    applyScrollProgress(scrollYProgress.get());
+  }, [applyScrollProgress, scrollYProgress]);
+
+  useMotionValueEvent(scrollYProgress, 'change', applyScrollProgress);
 
   const jumpToCard = (index) => {
     const maxIdx = SERVICES_DATA.length - 1;
@@ -359,14 +446,18 @@ export default function HorizontalServicesStage() {
     const availableScroll = containerHeight - viewportHeight;
     const targetScrollY = containerTop + (targetIndex / maxIdx) * availableScroll;
 
-    window.scrollTo({
-      top: targetScrollY,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(targetScrollY, { immediate: !!prefersReducedMotion });
+    } else {
+      window.scrollTo({
+        top: targetScrollY,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
   };
 
-  const handleNext = () => jumpToCard(activeCardIndex + 1);
-  const handlePrev = () => jumpToCard(activeCardIndex - 1);
+  const handleNext = () => jumpToCard(activeIndexRef.current + 1);
+  const handlePrev = () => jumpToCard(activeIndexRef.current - 1);
 
   const openServiceModal = (service, initialOfferKey = 'product-photo') => {
     setActiveOfferKey(initialOfferKey);
@@ -449,51 +540,33 @@ export default function HorizontalServicesStage() {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <motion.div
+          <div
+            ref={trackRef}
             style={{
-              x: trackX,
               paddingLeft: `calc(50vw - ${cardWidth / 2}px)`,
               paddingRight: `calc(50vw - ${cardWidth / 2}px)`,
+              willChange: 'transform',
             }}
-            className="flex items-center will-change-transform"
+            className="flex items-center"
           >
             {SERVICES_DATA.map((service, idx) => {
               const Icon = service.icon;
-              const isCenter = idx === activeCardIndex;
-              const isLeftAdjacent = idx === activeCardIndex - 1;
-              const isRightAdjacent = idx === activeCardIndex + 1;
-
-              let cardFannedStyle = 'rotate-0 scale-90 opacity-25 z-0';
-              if (prefersReducedMotion) {
-                cardFannedStyle = isCenter
-                  ? 'scale-100 opacity-100 z-20 border-gold-500/60 shadow-glow-gold'
-                  : 'scale-95 opacity-60 z-10';
-              } else if (isCenter) {
-                cardFannedStyle =
-                  'rotate-0 scale-105 opacity-100 z-20 border-gold-500/60 shadow-glow-gold hover:scale-[1.08]';
-              } else if (isLeftAdjacent) {
-                cardFannedStyle =
-                  '-rotate-6 hover:rotate-0 scale-[0.96] opacity-70 hover:opacity-100 z-10 hover:scale-105 hover:z-30 hover:border-gold-500/50 hover:shadow-glow-gold';
-              } else if (isRightAdjacent) {
-                cardFannedStyle =
-                  'rotate-6 hover:rotate-0 scale-[0.96] opacity-70 hover:opacity-100 z-10 hover:scale-105 hover:z-30 hover:border-gold-500/50 hover:shadow-glow-gold';
-              } else if (idx < activeCardIndex) {
-                cardFannedStyle = '-rotate-12 scale-[0.85] opacity-20 z-0 pointer-events-none';
-              } else {
-                cardFannedStyle = 'rotate-12 scale-[0.85] opacity-20 z-0 pointer-events-none';
-              }
 
               return (
                 <div
                   key={service.id}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
                   onClick={() => openServiceModal(service)}
                   style={{
                     width: `${cardWidth}px`,
                     marginRight: `${cardGap}px`,
                     transformOrigin: 'bottom center',
                     contain: 'layout style paint',
+                    willChange: 'transform, opacity',
                   }}
-                  className={`shrink-0 h-[430px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.08] transition-[transform,opacity] duration-300 ease-out cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none transform ${cardFannedStyle}`}
+                  className="shrink-0 h-[430px] sm:h-[495px] rounded-3xl bg-[#111116] border border-white/[0.1] hover:border-gold-500/60 transition-colors duration-200 cursor-pointer overflow-hidden flex flex-col justify-between group relative select-none"
                   data-cursor-text="EXPLORE"
                 >
                   {/* TOP VISUAL SHOWCASE CANVAS */}
@@ -585,59 +658,65 @@ export default function HorizontalServicesStage() {
                 </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
 
         {/* 3. Bottom Controls: Progress Bar, Step Counter & Jump Navigation */}
         <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-4 z-20 pt-2 border-t border-white/[0.08]">
-          {/* Left: Progress Bar */}
+          {/* Left: Progress Bar (GPU scaleX, zero layout width changes) */}
           <div className="flex items-center gap-3 w-full sm:w-72">
             <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden relative">
               <div
-                className="h-full bg-gradient-to-r from-[#8A5D20] via-[#C69440] to-[#F5D791] rounded-full transition-all duration-200"
+                ref={progressBarRef}
+                className="w-full h-full bg-gradient-to-r from-[#8A5D20] via-[#C69440] to-[#F5D791] rounded-full"
                 style={{
-                  width: `${((activeCardIndex + 1) / SERVICES_DATA.length) * 100}%`,
+                  transformOrigin: 'left center',
+                  transform: `scaleX(${(1 / SERVICES_DATA.length).toFixed(4)})`,
+                  willChange: 'transform',
                 }}
               />
             </div>
-            <span className="text-xs font-mono text-gray-400 whitespace-nowrap">
-              {Math.round(((activeCardIndex + 1) / SERVICES_DATA.length) * 100)}%
+            <span
+              ref={progressPctRef}
+              className="text-xs font-mono text-gray-400 whitespace-nowrap tabular-nums"
+            >
+              {Math.round((1 / SERVICES_DATA.length) * 100)}%
             </span>
           </div>
 
           {/* Center: Step Counter */}
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white shadow-sm">
-              <span className="text-gold-400">{SERVICES_DATA[activeCardIndex].number}</span> /{' '}
-              {SERVICES_DATA.length}
+              <span ref={counterNumRef} className="text-gold-400">
+                01
+              </span>{' '}
+              / {SERVICES_DATA.length}
             </span>
-            <span className="text-xs text-gray-300 font-semibold truncate max-w-[200px] sm:max-w-xs">
-              {SERVICES_DATA[activeCardIndex].title}
+            <span
+              ref={counterTitleRef}
+              className="text-xs text-gray-300 font-semibold truncate max-w-[200px] sm:max-w-xs"
+            >
+              {SERVICES_DATA[0].title}
             </span>
           </div>
 
           {/* Right: Quick-Jump Navigation Arrows */}
           <div className="flex items-center gap-2">
             <button
+              ref={prevBtnRef}
               type="button"
               onClick={handlePrev}
-              disabled={activeCardIndex === 0}
-              className={`p-2.5 rounded-full border transition-all ${activeCardIndex === 0
-                ? 'border-white/5 text-gray-600 cursor-not-allowed'
-                : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
-                }`}
+              disabled
+              className="p-2.5 rounded-full border transition-colors border-white/5 text-gray-600 cursor-not-allowed"
               aria-label="Previous Service"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
+              ref={nextBtnRef}
               type="button"
               onClick={handleNext}
-              disabled={activeCardIndex === SERVICES_DATA.length - 1}
-              className={`p-2.5 rounded-full border transition-all ${activeCardIndex === SERVICES_DATA.length - 1
-                ? 'border-white/5 text-gray-600 cursor-not-allowed'
-                : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
-                }`}
+              className="p-2.5 rounded-full border transition-colors border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95"
               aria-label="Next Service"
             >
               <ChevronRight className="w-4 h-4" />

@@ -51,10 +51,10 @@ export default function AboutPage() {
                 <span>Founding Vision</span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
-                <span className='block'><span className='bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent'>Creativity</span> With Purpose,</span> <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Strategy</span> With Direction.
+                <span className='block'><span className='bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text leading-[1.4] text-transparent'>Creativity</span> With Purpose</span> <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Strategy</span> With Direction.
               </h2>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                <span className='block'>AJ Designers blends human creativity, modern AI, and</span> <span className='block'>strategic thinking to create distinctive brand</span> experiences that capture attention.              </p>
+                <span className='block'>AJ Designers blends human creativity, modern AI, and strategic thinking</span> to create distinctive brand experiences that capture attention.              </p>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
                 <span className='block'> From product photos to video ads, we create visuals</span> that bring your brand to life.
               </p>

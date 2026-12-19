@@ -79,8 +79,8 @@ export default function MeetTheTeam() {
                 onMouseLeave={() => setHoveredId(null)}
                 data-cursor-text={isExpanded ? '' : 'VIEW'}
                 className={`relative rounded-2xl overflow-hidden transition-all duration-300 transform-gpu shrink-0 ${isExpanded
-                  ? 'w-full min-h-[380px] lg:min-h-[420px] bg-[#111116] border border-[#C69440]/40 shadow-[0_0_40px_rgba(198,148,64,0.18)] z-30 cursor-default'
-                  : 'w-full max-w-[280px] sm:w-[270px] h-[340px] border border-white/[0.1] hover:border-[#C69440]/50 shadow-2xl cursor-pointer z-10 hover:-translate-y-1'
+                  ? 'w-full min-h-[380px] lg:min-h-[420px] bg-[#111116] border border-[#C69440]/40 hover:border-[#C69440]/80 shadow-[0_0_40px_rgba(198,148,64,0.18)] hover:shadow-[0_0_52px_rgba(198,148,64,0.34)] z-30 cursor-default'
+                  : 'w-full max-w-[280px] sm:w-[270px] h-[340px] border border-white/[0.1] hover:border-[#C69440]/70 shadow-2xl hover:shadow-[0_0_40px_rgba(198,148,64,0.32)] cursor-pointer z-10 hover:-translate-y-1'
                   }`}
                 style={{
                   borderRadius: '20px',
@@ -120,7 +120,7 @@ export default function MeetTheTeam() {
                         <div className="text-xs font-mono font-bold tracking-wider uppercase text-[#C69440]">
                           {member.designation}
                         </div>
-                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight mt-1">
+                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white hover:text-[#C69440] transition-colors tracking-tight mt-1 inline-block">
                           {member.name}
                         </h3>
                       </div>
@@ -196,7 +196,7 @@ export default function MeetTheTeam() {
                         <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#C69440]">
                           {member.designationBadge}
                         </div>
-                        <div className="text-lg font-display font-extrabold text-white tracking-tight mt-0.5">
+                        <div className="text-lg font-display font-extrabold text-white group-hover:text-[#C69440] transition-colors tracking-tight mt-0.5">
                           {member.name}
                         </div>
                       </div>

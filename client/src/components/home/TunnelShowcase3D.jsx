@@ -17,12 +17,24 @@ const TUNNEL_PROJECTS = [
       'Studio-lit AI product photography, packaging design, and cohesive luxury brand identity.',
   },
   {
-    id: 'elora-social-management',
+    id: 'elora-marketing-strategy',
     index: '02',
-    title: 'Social Media Management',
-    category: 'Social Media Management',
+    title: 'Social Media Ad Creatives',
+    category: 'Social Media Ad Creatives',
     z: -18,
     side: 'right',
+    image: '/showcase/tunnel/06.jpg',
+    metric: 'Scroll-Stopping Ad Creatives',
+    summary:
+      'High-converting static and carousel ad creatives designed to stop the scroll and inspire action.',
+  },
+  {
+    id: 'elora-social-management',
+    index: '03',
+    title: 'Social Media Management',
+    category: 'Social Media Management',
+    z: -24,
+    side: 'left',
     image: '/showcase/tunnel/02.jpg',
     metric: 'Monthly Social Calendar',
     summary:
@@ -30,11 +42,11 @@ const TUNNEL_PROJECTS = [
   },
   {
     id: 'elora-ugc-ads',
-    index: '03',
+    index: '04',
     title: 'AI UGC-Style Video Ads',
     category: 'AI UGC-Style Video Ads',
-    z: -24,
-    side: 'left',
+    z: -30,
+    side: 'right',
     image: '/showcase/tunnel/03.jpg',
     metric: 'AI Presenter Ad Pack',
     summary:
@@ -42,11 +54,11 @@ const TUNNEL_PROJECTS = [
   },
   {
     id: 'elora-ai-content',
-    index: '04',
+    index: '05',
     title: 'AI-Powered Content Creation',
     category: 'AI-Powered Content Creation',
-    z: -30,
-    side: 'right',
+    z: -36,
+    side: 'left',
     image: '/showcase/tunnel/01.jpg',
     metric: 'Brand-Matched AI Visuals',
     summary:
@@ -54,27 +66,15 @@ const TUNNEL_PROJECTS = [
   },
   {
     id: 'elora-short-form-editing',
-    index: '05',
+    index: '06',
     title: 'Short-Form Video Editing',
     category: 'Short-Form Video Editing',
-    z: -36,
-    side: 'left',
+    z: -42,
+    side: 'right',
     image: '/showcase/tunnel/05.jpg',
     metric: '9:16 Vertical Edits',
     summary:
       'High-retention Reels, TikToks, and YouTube Shorts with dynamic cuts, animated captions, and color grading.',
-  },
-  {
-    id: 'elora-marketing-strategy',
-    index: '06',
-    title: 'Social Media Marketing & Strategy',
-    category: 'Social Media Marketing & Strategy',
-    z: -42,
-    side: 'right',
-    image: '/showcase/tunnel/06.jpg',
-    metric: 'Growth & Hook Strategy',
-    summary:
-      'Audience research, competitor insights, campaign roadmaps, and creative testing recommendations.',
   },
 ];
 
@@ -822,9 +822,8 @@ export default function TunnelShowcase3D() {
         <div
           ref={canvasHostRef}
           data-cursor-text={hoveredProject ? 'VIEW PROJECT' : undefined}
-          className={`w-full h-full ${
-            hoveredProject ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
-          }`}
+          className={`w-full h-full ${hoveredProject ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
+            }`}
         />
 
         {/* Minimal Editorial HUD Overlay */}

@@ -32,7 +32,7 @@ const SERVICES_DATA = [
     billingType: 'One-time projects',
     ctaLabel: 'Explore Product & Branding Services',
     image:
-      '/showcase/portfolio/01-product-branding.jpg',
+      '/showcase/services/ai-product-branding.jpg',
     overlayType: 'dual-offer',
     overlayBadge: '2 Core Offers',
     overlaySub: 'Product Photos & Identity',
@@ -106,6 +106,78 @@ const SERVICES_DATA = [
     deliverables: [],
   },
   {
+    id: '05',
+    slug: 'social-media-marketing-strategy',
+    number: '05',
+    categoryLabel: 'SERVICE 05 • SOCIAL MEDIA AD CREATIVES',
+    title: 'Social Media Ad Creatives',
+    shortDescription:
+      'Attention-grabbing ad creatives designed to stop the scroll, communicate your offer, and inspire action.',
+    startingPrice: 'From $299 / 5 Creatives',
+    billingType: 'One-Time Project',
+    ctaLabel: 'Explore Ad Creatives',
+    image:
+      '/showcase/services/social-media-ad-creatives.jpg',
+    overlayType: 'strategy',
+    overlayBadge: 'Strategic Roadmap',
+    overlaySub: 'Research & Content Plan',
+    icon: Target,
+    typeBadge: 'Strategy',
+    idealFor:
+      'Ideal for ambitious brands and growing businesses seeking a clear marketing direction.',
+    modalHeadline: 'Less Guesswork, Smarter Marketing.',
+    priceDisplay: '$299',
+    priceSub: '5 Ad Creatives · One-Time Project',
+    modalCta: 'Start Your Project',
+    plainSummary:
+      'Get a clear, customized marketing roadmap backed by audience research, competitor insights, and creative strategies aligned with your business goals.',
+    disclosure:
+      'Strategy and consultation only. Ongoing account management and paid ad management are not included.',
+    deliverables: [
+      { title: 'Social media presence audit' },
+      { title: 'Audience & competitor research' },
+      { title: 'Brand positioning recommendations' },
+      { title: 'Content pillars & creative campaign ideas' },
+      { title: 'Actionable content roadmap' },
+      { title: 'Strategy documentation & walkthrough session' },
+    ],
+  },
+  {
+    id: '03',
+    slug: 'social-media-management',
+    number: '03',
+    categoryLabel: 'SERVICE 03 • SOCIAL MEDIA MANAGEMENT',
+    title: 'Social Media Management',
+    shortDescription:
+      'We manage your social media, so you can focus on growing your business.',
+    startingPrice: 'Starting at $799/month',
+    billingType: 'Monthly',
+    ctaLabel: 'Explore Social Management',
+    image:
+      '/showcase/services/social-media-management.jpg',
+    overlayType: 'social-mgmt',
+    overlayBadge: 'Consistent Presence',
+    overlaySub: 'Planned & Published',
+    icon: Share2,
+    typeBadge: 'Management',
+    idealFor:
+      'Ideal for businesses and brands looking for a consistent social media presence without the daily workload.',
+    modalHeadline: 'Stay Visible, Stay Consistent, Stay Relevant.',
+    priceDisplay: '$799',
+    priceSub: 'Per month',
+    modalCta: 'Start Your Project',
+    plainSummary:
+      'From content planning and creative design to publishing and reporting, we keep your social media active, professional, and aligned with your brand.',
+    deliverables: [
+      { title: 'Monthly content planning & calendar' },
+      { title: 'Custom branded social media posts' },
+      { title: 'Professional captions & hashtag research' },
+      { title: 'Content review & approval' },
+      { title: 'Post scheduling & publishing' },
+      { title: 'Monthly performance reports' },
+    ],
+  },
+  {
     id: '01',
     slug: 'ai-ugc-video-ads',
     number: '01',
@@ -117,7 +189,7 @@ const SERVICES_DATA = [
     billingType: 'One-time project',
     ctaLabel: 'Explore AI Video Ads',
     image:
-      '/showcase/portfolio/03-ai-ugc-ads.jpg',
+      '/showcase/services/ai-ugc-video-ads.jpg',
     overlayType: 'ugc',
     overlayBadge: 'AI Presenter Ads',
     overlaySub: '3-Ad Creative Pack',
@@ -154,7 +226,7 @@ const SERVICES_DATA = [
     billingType: 'Monthly',
     ctaLabel: 'Explore AI Content',
     image:
-      '/showcase/portfolio/02-ai-content.jpg',
+      '/showcase/services/ai-content-creation.jpg',
     overlayType: 'ai-content',
     overlayBadge: 'Brand-Matched AI',
     overlaySub: 'Visual Content Engine',
@@ -179,41 +251,6 @@ const SERVICES_DATA = [
     ],
   },
   {
-    id: '03',
-    slug: 'social-media-management',
-    number: '03',
-    categoryLabel: 'SERVICE 03 • SOCIAL MEDIA MANAGEMENT',
-    title: 'Social Media Management',
-    shortDescription:
-      'We manage your social media, so you can focus on growing your business.',
-    startingPrice: 'Starting at $799/month',
-    billingType: 'Monthly',
-    ctaLabel: 'Explore Social Management',
-    image:
-      '/showcase/portfolio/04-social-management.jpg',
-    overlayType: 'social-mgmt',
-    overlayBadge: 'Consistent Presence',
-    overlaySub: 'Planned & Published',
-    icon: Share2,
-    typeBadge: 'Management',
-    idealFor:
-      'Ideal for businesses and brands looking for a consistent social media presence without the daily workload.',
-    modalHeadline: 'Stay Visible, Stay Consistent, Stay Relevant.',
-    priceDisplay: '$799',
-    priceSub: 'Per month',
-    modalCta: 'Start Your Project',
-    plainSummary:
-      'From content planning and creative design to publishing and reporting, we keep your social media active, professional, and aligned with your brand.',
-    deliverables: [
-      { title: 'Monthly content planning & calendar' },
-      { title: 'Custom branded social media posts' },
-      { title: 'Professional captions & hashtag research' },
-      { title: 'Content review & approval' },
-      { title: 'Post scheduling & publishing' },
-      { title: 'Monthly performance reports' },
-    ],
-  },
-  {
     id: '04',
     slug: 'short-form-video-editing',
     number: '04',
@@ -225,7 +262,7 @@ const SERVICES_DATA = [
     billingType: 'Per Video / Pack',
     ctaLabel: 'Explore Video Editing',
     image:
-      '/showcase/portfolio/05-short-form-editing.jpg',
+      '/showcase/services/short-form-video-editing.jpg',
     overlayType: 'waveform',
     overlayBadge: '9:16 Vertical',
     overlaySub: 'Reels · TikTok · Shorts',
@@ -247,44 +284,7 @@ const SERVICES_DATA = [
       { title: 'Audio cleanup & sound design' },
       { title: 'High-quality, platform-ready exports' },
     ],
-  },
-  {
-    id: '05',
-    slug: 'social-media-marketing-strategy',
-    number: '05',
-    categoryLabel: 'SERVICE 05 • SOCIAL MEDIA MARKETING & STRATEGY',
-    title: 'Social Media Marketing & Strategy',
-    shortDescription:
-      'Stop guessing. Start marketing with a clear strategy built around your brand, audience, and goals.',
-    startingPrice: 'Starting at $499/project',
-    billingType: 'One-Time / Advisory',
-    ctaLabel: 'Explore Marketing Strategy',
-    image:
-      '/showcase/portfolio/06-marketing-strategy.jpg',
-    overlayType: 'strategy',
-    overlayBadge: 'Strategic Roadmap',
-    overlaySub: 'Research & Content Plan',
-    icon: Target,
-    typeBadge: 'Strategy',
-    idealFor:
-      'Ideal for ambitious brands and growing businesses seeking a clear marketing direction.',
-    modalHeadline: 'Less Guesswork, Smarter Marketing.',
-    priceDisplay: '$499',
-    priceSub: 'One-time strategy project',
-    modalCta: 'Start Your Project',
-    plainSummary:
-      'Get a clear, customized marketing roadmap backed by audience research, competitor insights, and creative strategies aligned with your business goals.',
-    disclosure:
-      'Strategy and consultation only. Ongoing account management and paid ad management are not included.',
-    deliverables: [
-      { title: 'Social media presence audit' },
-      { title: 'Audience & competitor research' },
-      { title: 'Brand positioning recommendations' },
-      { title: 'Content pillars & creative campaign ideas' },
-      { title: 'Actionable content roadmap' },
-      { title: 'Strategy documentation & walkthrough session' },
-    ],
-  },
+  }
 ];
 
 export default function HorizontalServicesStage() {
@@ -410,20 +410,18 @@ export default function HorizontalServicesStage() {
         if (prevBtnRef.current) {
           const isFirst = safeIndex === 0;
           prevBtnRef.current.disabled = isFirst;
-          prevBtnRef.current.className = `p-2.5 rounded-full border transition-colors ${
-            isFirst
-              ? 'border-white/5 text-gray-600 cursor-not-allowed'
-              : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
-          }`;
+          prevBtnRef.current.className = `p-2.5 rounded-full border transition-colors ${isFirst
+            ? 'border-white/5 text-gray-600 cursor-not-allowed'
+            : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
+            }`;
         }
         if (nextBtnRef.current) {
           const isLast = safeIndex === total - 1;
           nextBtnRef.current.disabled = isLast;
-          nextBtnRef.current.className = `p-2.5 rounded-full border transition-colors ${
-            isLast
-              ? 'border-white/5 text-gray-600 cursor-not-allowed'
-              : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
-          }`;
+          nextBtnRef.current.className = `p-2.5 rounded-full border transition-colors ${isLast
+            ? 'border-white/5 text-gray-600 cursor-not-allowed'
+            : 'border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 active:scale-95'
+            }`;
         }
       }
     },

@@ -1,7 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
   ArrowUpRight,
   X,
 } from 'lucide-react';
@@ -13,7 +11,7 @@ import BookingCalendarWidget from '../components/common/BookingCalendarWidget';
 const SIX_SERVICE_CREATIVES = [
   {
     _id: 'creative-06',
-    title: 'Aurelia Botanics — AI Product Shoots & Brand Identity',
+    title: 'AI Product Photography & Brand Identity',
     category: 'Product Photography & Branding',
     industry: 'Luxury Fragrance & Skincare',
     coverImage:
@@ -23,7 +21,7 @@ const SIX_SERVICE_CREATIVES = [
     fullDescription:
       'Combined a bespoke luxury wordmark, gold-and-obsidian color system, and typography guidelines with photorealistic AI product photography across studio pedestal and lifestyle environments from a single product reference.',
     servicesProvided: ['AI Product Shoots', 'Logo & Wordmark', 'Color & Typography', 'Brand Guidelines'],
-    shortTitle: 'Aurelia Botanics',
+    shortTitle: 'AI Product Photography & Brand Identity',
     shortCategory: 'Photography & Branding',
     highlights: ['AI Product Shoots', 'Logo & Brand Identity', 'Packaging & Guidelines'],
     swatches: ['#0A0A0E', '#C69440', '#F5D791', '#EAE0CE', '#6B4A22'],
@@ -33,7 +31,7 @@ const SIX_SERVICE_CREATIVES = [
         num: '01',
         tag: 'AI Product Photo',
         title: 'Hero Product & Brand Suite',
-        note: 'Studio-lit AI product photography paired with the cohesive luxury brand kit.',
+        note: 'Studio-lit AI product photography paired with a cohesive luxury brand kit.',
         image: '/showcase/portfolio/01-product-branding.jpg',
       },
       {
@@ -68,12 +66,44 @@ const SIX_SERVICE_CREATIVES = [
         note: 'Consistent lighting, color palette, and art direction across the product lineup.',
         image: '/showcase/lumen/slide-2-collection.jpg',
       },
+      {
+        id: 'aurelia-06',
+        num: '06',
+        tag: 'Packaging Detail',
+        title: 'Embossed Print & Label',
+        note: 'Tactile foil stamping and clean typography matched across physical mockups.',
+        image: '/showcase/lumen/slide-3-search-journal.jpg',
+      },
+      {
+        id: 'aurelia-07',
+        num: '07',
+        tag: 'Studio Render',
+        title: 'Warm Lighting Composition',
+        note: 'Controlled studio reflections designed to make hero SKUs stand out on product pages.',
+        image: '/showcase/solis/slide-1-hero.jpg',
+      },
+      {
+        id: 'aurelia-08',
+        num: '08',
+        tag: 'Brand Book',
+        title: 'Identity & Color Guidelines',
+        note: 'Defined color hierarchy, spacing rules, and typography specs for brand consistency.',
+        image: '/showcase/solis/slide-2-product.jpg',
+      },
+      {
+        id: 'aurelia-09',
+        num: '09',
+        tag: 'E-Commerce',
+        title: 'Conversion-Ready PDP Suite',
+        note: 'High-resolution product scenes cropped for web storefronts and launch ads.',
+        image: '/showcase/lumen/slide-4-checkout.jpg',
+      },
     ],
     isConcept: true,
   },
   {
     _id: 'creative-02',
-    title: 'Kinetix Audio — AI-Assisted Campaign Visuals',
+    title: 'AI-Powered Content Creation',
     category: 'AI Content Creation',
     industry: 'Consumer Tech & Audio',
     coverImage:
@@ -81,9 +111,9 @@ const SIX_SERVICE_CREATIVES = [
     summary:
       'Futuristic AI-assisted campaign key visuals, branded social carousels, and launch graphics refined with senior art direction.',
     fullDescription:
-      'Produced a cohesive monthly drop of AI-assisted launch visuals and promotional social creatives for Kinetix Audio, blending generative lighting environments with crisp typography and product-accurate compositing.',
+      'Produced a cohesive monthly drop of AI-assisted launch visuals and promotional social creatives for modern brand campaigns, blending generative lighting environments with crisp typography and product-accurate compositing.',
     servicesProvided: ['AI Branded Visuals', 'Social Carousels', 'Campaign Graphics', 'Art Direction'],
-    shortTitle: 'Kinetix Audio',
+    shortTitle: 'AI-Powered Content Creation',
     shortCategory: 'AI Content Creation',
     highlights: ['AI Branded Visuals', 'Social Carousels', 'Campaign Graphics'],
     swatches: ['#0A0A0E', '#C69440', '#E5C67E', '#2A2520', '#9A681C'],
@@ -128,12 +158,44 @@ const SIX_SERVICE_CREATIVES = [
         note: 'Platform-ready carousel and promotional frames aligned to a single color language.',
         image: '/showcase/kineta/slide-3-atelier.jpg',
       },
+      {
+        id: 'kinetix-06',
+        num: '06',
+        tag: 'Social Carousel',
+        title: 'Multi-Slide Storyboard',
+        note: 'Swipeable educational and product carousel graphics styled for instant clarity.',
+        image: '/showcase/kineta/slide-2-projects.jpg',
+      },
+      {
+        id: 'kinetix-07',
+        num: '07',
+        tag: 'Campaign Drop',
+        title: 'Seasonal Promo Concept',
+        note: 'Bold promotional visual pairing generative backdrops with clean typographic hierarchy.',
+        image: '/showcase/kineta/slide-4-booking.jpg',
+      },
+      {
+        id: 'kinetix-08',
+        num: '08',
+        tag: 'Key Visual',
+        title: 'Product Spotlight Frame',
+        note: 'Atmospheric studio lighting crafted for launch announcements and paid placements.',
+        image: '/showcase/solis/slide-3-expeditions.jpg',
+      },
+      {
+        id: 'kinetix-09',
+        num: '09',
+        tag: 'Feed Asset',
+        title: 'Cohesive Grid Anchor',
+        note: 'Retouched campaign graphic maintaining a unified aesthetic across digital channels.',
+        image: '/showcase/solis/slide-4-builder.jpg',
+      },
     ],
     isConcept: true,
   },
   {
     _id: 'creative-01',
-    title: 'Velora Skincare — AI Presenter & UGC Ad Suite',
+    title: 'AI UGC-Style Video Ads',
     category: 'AI UGC Video Ads',
     industry: 'DTC Beauty & Skincare',
     coverImage:
@@ -141,9 +203,9 @@ const SIX_SERVICE_CREATIVES = [
     summary:
       'High-converting AI-generated UGC video ads with multi-hook testing, realistic presenters, and platform-native 9:16 captions built for Meta & TikTok.',
     fullDescription:
-      'Engineered a 6-variant AI UGC video ad batch for Velora Skincare featuring 3-second scroll-stopping hooks, realistic AI spokesperson delivery, dynamic product cutaways, and burned-in captions tailored for paid social acquisition.',
+      'Engineered a 6-variant AI UGC video ad batch for DTC beauty & skincare brands featuring 3-second scroll-stopping hooks, realistic AI spokesperson delivery, dynamic product cutaways, and burned-in captions tailored for paid social acquisition.',
     servicesProvided: ['AI Presenters', 'Hook Scripting', '9:16 Paid Social Cuts', 'Captions & SFX'],
-    shortTitle: 'Velora Skincare',
+    shortTitle: 'AI UGC-Style Video Ads',
     shortCategory: 'AI UGC Video Ads',
     highlights: ['AI Presenters', 'Hook Scripting', '9:16 Paid Social Cuts'],
     swatches: ['#14110E', '#C69440', '#F5D791', '#D8B98E', '#5C4020'],
@@ -188,12 +250,44 @@ const SIX_SERVICE_CREATIVES = [
         note: 'Clear closing frame built for Meta, TikTok, and YouTube Shorts ad placements.',
         image: '/showcase/lumen/slide-4-checkout.jpg',
       },
+      {
+        id: 'velora-06',
+        num: '06',
+        tag: 'Product Cutaway',
+        title: 'Texture & Detail Insert',
+        note: 'Close-up visual cutaway highlighting product quality mid-script to retain viewers.',
+        image: '/showcase/portfolio/01-product-branding.jpg',
+      },
+      {
+        id: 'velora-07',
+        num: '07',
+        tag: 'Hook Variant B',
+        title: 'Problem-Solution Opener',
+        note: 'Alternative opening hook concept built for rapid creative testing across audiences.',
+        image: '/showcase/tunnel/04.jpg',
+      },
+      {
+        id: 'velora-08',
+        num: '08',
+        tag: 'Feed Cut',
+        title: '4:5 Social Ad Adaptation',
+        note: 'Re-framed social ad cut tailored for Instagram and Facebook feed placements.',
+        image: '/showcase/verdant/slide-3-product.jpg',
+      },
+      {
+        id: 'velora-09',
+        num: '09',
+        tag: 'CTA Card',
+        title: 'Offer & Action End-Frame',
+        note: 'Clean branded end-card reinforcing the core offer with readable mobile captions.',
+        image: '/showcase/verdant/slide-4-cart.jpg',
+      },
     ],
     isConcept: true,
   },
   {
     _id: 'creative-03',
-    title: 'Solstice Wellness — Full-Stack Social Feed & Calendar',
+    title: 'Social Media Management',
     category: 'Social Media Management',
     industry: 'Health & Supplements',
     coverImage:
@@ -201,10 +295,10 @@ const SIX_SERVICE_CREATIVES = [
     summary:
       'End-to-end monthly content calendar, cohesive Instagram & LinkedIn grid design, scheduling, and performance reporting.',
     fullDescription:
-      'Managed complete monthly social operations for Solstice Wellness—covering editorial content calendars, branded static and carousel posts, copywriting, scheduled multi-platform publishing, and monthly analytics.',
+      'Managed complete monthly social operations for growing wellness brands—covering editorial content calendars, branded static and carousel posts, copywriting, scheduled multi-platform publishing, and monthly analytics.',
     servicesProvided: ['Content Calendar', 'Branded Social Posts', 'Scheduling', 'Monthly Reporting'],
-    shortTitle: 'Solstice Wellness',
-    shortCategory: 'Social Management',
+    shortTitle: 'Social Media Management',
+    shortCategory: 'Social Media Management',
     highlights: ['Content Calendar', 'Branded Social Posts', 'Monthly Reporting'],
     swatches: ['#0E110E', '#C69440', '#E8D5A8', '#3B4232', '#1B1A16'],
     samples: [
@@ -248,12 +342,44 @@ const SIX_SERVICE_CREATIVES = [
         note: 'Ongoing post templates paired with clear monthly performance reporting.',
         image: '/showcase/verdant/slide-2-subscription.jpg',
       },
+      {
+        id: 'solstice-06',
+        num: '06',
+        tag: 'Product Feature',
+        title: 'Weekly Spotlight Post',
+        note: 'Clean visual feature highlighting hero offers with brand-aligned copywriting.',
+        image: '/showcase/verdant/slide-3-product.jpg',
+      },
+      {
+        id: 'solstice-07',
+        num: '07',
+        tag: 'Conversion Post',
+        title: 'Shop-Now Feed Graphic',
+        note: 'Scheduled promotional post engineered to guide followers cleanly to checkout.',
+        image: '/showcase/verdant/slide-4-cart.jpg',
+      },
+      {
+        id: 'solstice-08',
+        num: '08',
+        tag: 'Editorial Pillar',
+        title: 'Story & Highlight Covers',
+        note: 'Cohesive story slides and highlight icons keeping the brand profile sharp.',
+        image: '/showcase/lumen/slide-1-hero.jpg',
+      },
+      {
+        id: 'solstice-09',
+        num: '09',
+        tag: 'Monthly Recap',
+        title: 'Performance Snapshot',
+        note: 'Clear monthly summary reviewing reach, top-performing posts, and next steps.',
+        image: '/showcase/portfolio/06-marketing-strategy.jpg',
+      },
     ],
     isConcept: true,
   },
   {
     _id: 'creative-04',
-    title: 'Apex Founder Series — High-Retention Reels & Shorts',
+    title: 'Short-Form Video Editing',
     category: 'Short-Form Video Editing',
     industry: 'B2B SaaS & Personal Brands',
     coverImage:
@@ -263,8 +389,8 @@ const SIX_SERVICE_CREATIVES = [
     fullDescription:
       'Transformed raw founder footage into 12 retention-engineered vertical edits with punchy jump cuts, animated hook titles, brand-matched captions, B-roll overlays, and clean sound design.',
     servicesProvided: ['Reels & TikTok Edits', 'Animated Captions', 'Motion Graphics', 'Sound Design'],
-    shortTitle: 'Apex Founder Series',
-    shortCategory: 'Short-Form Editing',
+    shortTitle: 'Short-Form Video Editing',
+    shortCategory: 'Short-Form Video Editing',
     highlights: ['Reels & TikTok Edits', 'Animated Captions', 'Motion Graphics'],
     swatches: ['#090A0D', '#C69440', '#F2D086', '#2B2F36', '#7A561E'],
     samples: [
@@ -308,12 +434,44 @@ const SIX_SERVICE_CREATIVES = [
         note: 'Balanced audio cleanup, subtle SFX, and high-resolution platform-ready exports.',
         image: '/showcase/kineta/slide-4-booking.jpg',
       },
+      {
+        id: 'apex-06',
+        num: '06',
+        tag: 'B-Roll Layer',
+        title: 'Contextual Cutaway Edit',
+        note: 'Seamless B-roll pacing layered over founder commentary to hold mobile attention.',
+        image: '/showcase/kineta/slide-1-hero.jpg',
+      },
+      {
+        id: 'apex-07',
+        num: '07',
+        tag: 'Kinetic Captions',
+        title: 'Bold Hook Title Frame',
+        note: 'High-contrast animated hook typography styled for sound-off social browsing.',
+        image: '/showcase/tunnel/03-ai-content-creation.jpg',
+      },
+      {
+        id: 'apex-08',
+        num: '08',
+        tag: 'Color Grade',
+        title: 'Cinematic Look Match',
+        note: 'Consistent color grading turning raw phone footage into a cohesive brand series.',
+        image: '/showcase/kineta/slide-3-atelier.jpg',
+      },
+      {
+        id: 'apex-09',
+        num: '09',
+        tag: 'Shorts Export',
+        title: 'Multi-Platform Master',
+        note: 'Clean 9:16 exports formatted specifically for Reels, TikTok, and YouTube Shorts.',
+        image: '/showcase/portfolio/02-ai-content.jpg',
+      },
     ],
     isConcept: true,
   },
   {
     _id: 'creative-05',
-    title: 'Vanguard Fitness — Paid & Organic Growth Blueprint',
+    title: 'Social Media Marketing & Strategy',
     category: 'Marketing & Strategy',
     industry: 'Fitness & Activewear',
     coverImage:
@@ -321,9 +479,9 @@ const SIX_SERVICE_CREATIVES = [
     summary:
       'Audience research, competitor positioning, campaign architecture, and creative testing roadmap built for measurable growth.',
     fullDescription:
-      'Built a comprehensive 90-day social media marketing and creative testing blueprint for Vanguard Fitness—mapping audience personas, hook angles, content pillars, and paid-organic funnel sequencing.',
+      'Built a comprehensive 90-day social media marketing and creative testing blueprint for ambitious consumer brands—mapping audience personas, hook angles, content pillars, and paid-organic funnel sequencing.',
     servicesProvided: ['Audience Research', 'Campaign Architecture', 'Content Pillars', 'Creative Testing'],
-    shortTitle: 'Vanguard Fitness',
+    shortTitle: 'Social Media Marketing & Strategy',
     shortCategory: 'Marketing & Strategy',
     highlights: ['Audience Research', 'Campaign Architecture', 'Content Pillars'],
     swatches: ['#0B0A09', '#C69440', '#EED190', '#4A3A24', '#1F1B16'],
@@ -368,6 +526,38 @@ const SIX_SERVICE_CREATIVES = [
         note: 'End-to-end organic and creative campaign architecture with walkthrough docs.',
         image: '/showcase/solis/slide-2-product.jpg',
       },
+      {
+        id: 'vanguard-06',
+        num: '06',
+        tag: 'Audit',
+        title: 'Channel & Messaging Audit',
+        note: 'Structured review pinpointing clarity gaps and immediate growth opportunities.',
+        image: '/showcase/solis/slide-3-expeditions.jpg',
+      },
+      {
+        id: 'vanguard-07',
+        num: '07',
+        tag: 'Content Pillars',
+        title: 'Repeatable Pillar Matrix',
+        note: 'Clear weekly themes and angle frameworks designed for consistent brand output.',
+        image: '/showcase/solis/slide-4-builder.jpg',
+      },
+      {
+        id: 'vanguard-08',
+        num: '08',
+        tag: 'Creative Briefs',
+        title: 'Hook & Concept Playbook',
+        note: 'Ready-to-shoot creative briefs pairing audience pain points with visual formats.',
+        image: '/showcase/lumen/slide-2-collection.jpg',
+      },
+      {
+        id: 'vanguard-09',
+        num: '09',
+        tag: 'Walkthrough',
+        title: 'Executive Roadmap Handoff',
+        note: 'Actionable strategy documentation delivered alongside a live walkthrough session.',
+        image: '/showcase/portfolio/04-social-management.jpg',
+      },
     ],
     isConcept: true,
   },
@@ -402,22 +592,24 @@ export default function PortfolioPage() {
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] bg-gold-700/10 rounded-full blur-[140px] pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
           <div className="eyebrow-glow inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C69440]/10 border border-[#C69440]/25 text-[#C69440] text-xs font-semibold mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#C69440]" />
+
             <span>Creative Showcase &amp; Service Explorations</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
-            Creative Work That <span className="text-[#C69440]">Speaks for Itself.</span>
-          </h1>
+          <div className="flex flex-col items-center w-fit max-w-full">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight text-white">
+              Creative Work That <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent block">Speaks for Itself.</span>
+            </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto font-light">
-            Explore distinctive brand identities, premium product visuals, video ads, and digital content crafted with creative purpose.
-          </p>
+            <p className="mt-5 w-0 min-w-[85%] text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed text-center text-balance font-light">
+              <span className='block'> Brand identities, AI product visuals, video ads,</span> and social content crafted with purpose.
+            </p>
 
-          <div className="mt-4 text-xs text-gray-400 max-w-xl mx-auto italic font-normal">
-            * Note: To uphold client confidentiality and international NDA agreements, select work represents concept explorations and aesthetic benchmarks engineered by Joshua.
+            <div className="mt-4 w-0 min-w-[78%] text-xs text-gray-400 text-center text-balance italic font-normal leading-relaxed">
+              Selected showcase items are original studio concept projects.
+            </div>
           </div>
         </div>
       </section>
@@ -434,11 +626,10 @@ export default function PortfolioPage() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-[#C69440] text-white font-extrabold shadow-[0_0_20px_rgba(198,148,64,0.3)] border border-[#C69440]'
-                    : 'bg-[#111116] text-gray-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]'
-                }`}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 ${isActive
+                  ? 'bg-[#C69440] text-white font-extrabold shadow-[0_0_20px_rgba(198,148,64,0.3)] border border-[#C69440]'
+                  : 'bg-[#111116] text-gray-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]'
+                  }`}
               >
                 {cat}
               </button>
@@ -466,15 +657,14 @@ export default function PortfolioPage() {
       {/* ========================================================= */}
       {/* 3. PROJECT DETAIL MODAL                                   */}
       {/* ========================================================= */}
-      <AnimatePresence>
-        {selectedProject?.samples?.length > 0 && (
-          <PortfolioShowcaseModal
-            key={selectedProject._id}
-            project={selectedProject}
-            onClose={handleCloseModal}
-          />
-        )}
-      </AnimatePresence>
+      {selectedProject?.samples?.length > 0 && (
+        <PortfolioShowcaseModal
+          key={selectedProject._id}
+          project={selectedProject}
+          dossierIndex={SIX_SERVICE_CREATIVES.indexOf(selectedProject)}
+          onClose={handleCloseModal}
+        />
+      )}
 
       {selectedProject && !selectedProject.samples?.length && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">

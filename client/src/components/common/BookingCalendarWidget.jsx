@@ -212,7 +212,7 @@ export default function BookingCalendarWidget({ className = '' }) {
             <span className="block">Let&apos;s Create Something</span> <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Great Together.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Tell us about your brand, your goals, and what you want to create. We&apos;ll explore the right creative approach for your project.
+            Tell us about your brand.
           </p>
         </div>
 

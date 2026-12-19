@@ -1,15 +1,43 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
+  ArrowRight,
   ArrowUpRight,
+  Camera,
   ChevronLeft,
   ChevronRight,
-  Maximize2,
+  Scissors,
+  Share2,
+  Sparkles,
+  Target,
+  Video,
   X,
 } from 'lucide-react';
 
-const ORGANIC_EASE = [0.22, 1, 0.36, 1];
-const CLOSE_EASE = [0.4, 0, 0.2, 1];
+const SERVICE_ICONS = {
+  'creative-06': Camera,
+  'creative-02': Sparkles,
+  'creative-01': Video,
+  'creative-03': Share2,
+  'creative-04': Scissors,
+  'creative-05': Target,
+};
+
+// Deterministic math helpers ported directly from the reference motion study
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const mix = (a, b, p) => a + (b - a) * p;
+const smoothstep = (x) => {
+  const t = clamp01(x);
+  return t * t * (3 - 2 * t);
+};
+const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+const easeInOutCubic = (x) => {
+  const t = clamp01(x);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+};
+const range = (t, a, b) => clamp01((t - a) / (b - a));
+
+const DEFAULT_SWATCHES = ['#0A0A0E', '#C69440', '#F5D791', '#EAE0CE', '#6B4A22'];
 
 const FOLDER_CLIP_PATH =
   'M 0,0.096 C 0,0.043 0.03,0 0.067,0 L 0.355,0 C 0.408,0 0.428,0.026 0.452,0.072 L 0.472,0.112 C 0.492,0.152 0.516,0.174 0.562,0.174 L 0.933,0.174 C 0.97,0.174 1,0.217 1,0.27 L 1,0.904 C 1,0.957 0.97,1 0.933,1 L 0.067,1 C 0.03,1 0,0.957 0,0.904 Z';
@@ -17,186 +45,428 @@ const FOLDER_CLIP_PATH =
 const FOLDER_RIM_PATH =
   'M 1,24 C 1,11 11,1 24,1 L 128,1 C 147,1 154,7 163,18 L 170,28 C 177,38 186,43.5 202,43.5 L 336,43.5 C 349,43.5 359,54 359,67.5 L 359,226 C 359,239 349,249 336,249 L 24,249 C 11,249 1,239 1,226 Z';
 
-/**
- * Returns GPU-only (transform + opacity) keyframes so 5 cards sprout upward
- * from the same bottom-center envelope like a growing tree (trunk -> inner
- * branches -> outer branches) before settling upright in one horizontal row.
- */
-function getTreeBranchMotion(idx, total, isDesktop, reducedMotion) {
-  if (reducedMotion) {
-    return {
-      initial: { opacity: 0 },
-      animate: { opacity: 1, transition: { duration: 0.28, ease: 'easeOut' } },
-      exit: { opacity: 0, transition: { duration: 0.2, ease: 'easeIn' } },
-      zIndex: 10,
-    };
-  }
+const MINI_FAN_SLOTS = [
+  { x: -54, y: -12, rot: -16, scale: 0.86, z: 1 },
+  { x: -28, y: -24, rot: -8, scale: 0.92, z: 2 },
+  { x: 0, y: -34, rot: 0, scale: 1, z: 3 },
+  { x: 28, y: -24, rot: 8, scale: 0.92, z: 2 },
+  { x: 54, y: -12, rot: 16, scale: 0.86, z: 1 },
+];
 
-  const center = (total - 1) / 2;
-  const dist = idx - center; // e.g. -2, -1, 0, +1, +2
-  const abs = Math.abs(dist);
-  const sign = dist === 0 ? 0 : dist > 0 ? 1 : -1;
+// Deterministic timeline durations (seconds) — slow, uniform, physical choreography
+const OPEN_DURATION = 2.85;
+const CLOSE_DURATION = 1.95;
 
-  if (!isDesktop) {
-    // On tablet/mobile single swipeable row, rise cleanly without horizontal clipping
-    return {
-      initial: { opacity: 0, y: 110, scale: 0.72 },
-      animate: {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: {
-          duration: 0.72,
-          delay: 0.1 + abs * 0.14,
-          ease: ORGANIC_EASE,
-        },
-      },
-      exit: {
-        opacity: 0,
-        y: 80,
-        scale: 0.78,
-        transition: {
-          duration: 0.34,
-          delay: Math.max(0, 2 - abs) * 0.05,
-          ease: CLOSE_EASE,
-        },
-      },
-      zIndex: 12 - Math.round(abs),
-    };
-  }
-
-  // Distance in card-width % from this card's final slot back to center column
-  const originX = `${(-dist * 108).toFixed(0)}%`;
-
-  if (abs === 0) {
-    // Center trunk: rises first straight up from the envelope
-    return {
-      initial: { x: '0%', y: 240, scale: 0.38, rotate: 0, opacity: 0 },
-      animate: {
-        x: '0%',
-        y: [240, 48, 0],
-        scale: [0.38, 0.78, 1],
-        rotate: 0,
-        opacity: [0, 1, 1],
-        transition: {
-          duration: 0.82,
-          delay: 0.06,
-          times: [0, 0.48, 1],
-          ease: ORGANIC_EASE,
-        },
-      },
-      exit: {
-        x: '0%',
-        y: 230,
-        scale: 0.38,
-        rotate: 0,
-        opacity: 0,
-        transition: {
-          duration: 0.4,
-          delay: 0.18,
-          ease: CLOSE_EASE,
-        },
-      },
-      zIndex: 15,
-    };
-  }
-
-  if (abs <= 1) {
-    // Inner branches: sprout along the stem, then arc gracefully outward
-    const midX = `${(-dist * 62).toFixed(0)}%`;
-    return {
-      initial: { x: originX, y: 248, scale: 0.36, rotate: sign * 6, opacity: 0 },
-      animate: {
-        x: [originX, midX, '0%'],
-        y: [248, 68, 0],
-        scale: [0.36, 0.74, 1],
-        rotate: [sign * 6, sign * 12, 0],
-        opacity: [0, 1, 1],
-        transition: {
-          duration: 0.9,
-          delay: 0.28,
-          times: [0, 0.44, 1],
-          ease: ORGANIC_EASE,
-        },
-      },
-      exit: {
-        x: [ '0%', midX, originX ],
-        y: [ 0, 74, 240 ],
-        scale: [ 1, 0.7, 0.36 ],
-        rotate: [ 0, sign * 10, sign * 4 ],
-        opacity: [ 1, 0.9, 0 ],
-        transition: {
-          duration: 0.42,
-          delay: 0.09,
-          times: [0, 0.45, 1],
-          ease: CLOSE_EASE,
-        },
-      },
-      zIndex: 12,
-    };
-  }
-
-  // Outer branches: rise up the trunk, sweep wide like a canopy, settle upright
-  const stemX = `${(-dist * 72).toFixed(0)}%`;
-  const arcX = `${(-dist * 22).toFixed(0)}%`;
-  return {
-    initial: { x: originX, y: 258, scale: 0.34, rotate: sign * 8, opacity: 0 },
-    animate: {
-      x: [originX, stemX, arcX, '0%'],
-      y: [258, 92, -10, 0],
-      scale: [0.34, 0.64, 0.92, 1],
-      rotate: [sign * 8, sign * 18, sign * 6, 0],
-      opacity: [0, 0.95, 1, 1],
-      transition: {
-        duration: 0.96,
-        delay: 0.5,
-        times: [0, 0.36, 0.72, 1],
-        ease: ORGANIC_EASE,
-      },
-    },
-    exit: {
-      x: ['0%', stemX, originX],
-      y: [0, 96, 250],
-      scale: [1, 0.62, 0.34],
-      rotate: [0, sign * 16, sign * 6],
-      opacity: [1, 0.85, 0],
-      transition: {
-        duration: 0.42,
-        delay: 0,
-        times: [0, 0.46, 1],
-        ease: CLOSE_EASE,
-      },
-    },
-    zIndex: 9,
-  };
-}
-
-export default function PortfolioShowcaseModal({ project, onClose }) {
+export default function PortfolioShowcaseModal({ project, dossierIndex = 0, onClose }) {
   const rawId = useId().replace(/:/g, '');
-  const ghostClipId = `aj-ghost-clip-${rawId}`;
-  const ghostRimId = `aj-ghost-rim-${rawId}`;
+  const clipId = `aj-modal-folder-clip-${rawId}`;
+  const rimId = `aj-modal-folder-rim-${rawId}`;
 
   const prefersReducedMotion = useReducedMotion();
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
-  );
+  const [phase, setPhase] = useState(() => (prefersReducedMotion ? 'open' : 'opening'));
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  // Refs driven directly inside a single rAF loop (0 React re-renders per frame)
+  const backdropRef = useRef(null);
+  const spotlightRef = useRef(null);
+  const topBarRef = useRef(null);
+  const bottomBarRef = useRef(null);
+  const cardSlotRefs = useRef([]);
+  const folderRearAnchorRef = useRef(null);
+  const folderFrontAnchorRef = useRef(null);
+  const folderRearRef = useRef(null);
+  const folderFanRef = useRef(null);
+  const folderFrontRef = useRef(null);
+  const folderSheenRef = useRef(null);
+  const folderRimRef = useRef(null);
+
+  const metricsRef = useRef({
+    folderCx: 0,
+    folderMouthY: 0,
+    folderStartDrop: -160,
+    slots: [],
+  });
+  const rafRef = useRef(null);
+  const isClosingRef = useRef(false);
   const touchStartXRef = useRef(null);
 
   const samples = project?.samples || [];
   const total = samples.length;
+  const cols = 3;
+  const rows = Math.max(1, Math.ceil(total / cols));
   const activeSample = lightboxIndex !== null ? samples[lightboxIndex] : null;
+  const dossierNum = String(dossierIndex + 1).padStart(2, '0');
   const displayTitle = project.shortTitle || project.title.split('—')[0].trim();
+  const displayCategory = project.shortCategory || project.category;
+  const highlights = (project.highlights || project.servicesProvided || []).slice(0, 3);
+  const swatches = project.swatches || DEFAULT_SWATCHES;
+  const ServiceIcon = SERVICE_ICONS[project?._id] || Camera;
 
-  // Track lg breakpoint without synchronous setState inside effect
+  // Measure resting 3x3 tile slots & bottom folder anchor once (no layout reads inside rAF)
+  const measureGeometry = useCallback(() => {
+    const folderEl = folderFrontAnchorRef.current;
+    const viewportH = window.innerHeight || 800;
+    const viewportW = window.innerWidth || 1200;
+
+    let folderCx = viewportW / 2;
+    let folderMouthY = viewportH - 118;
+
+    if (folderEl) {
+      const prevTransform = folderEl.style.transform;
+      folderEl.style.transform = 'none';
+      const fRect = folderEl.getBoundingClientRect();
+      folderEl.style.transform = prevTransform;
+      folderCx = fRect.left + fRect.width / 2;
+      // Anchor emerging tiles inside the open folder pocket cavity (safely above bottom edge)
+      folderMouthY = fRect.top + fRect.height * 0.54;
+    }
+
+    const folderStartDrop = Math.max(-280, Math.min(-100, viewportH * 0.45 - folderMouthY));
+
+    const slots = [];
+    for (let idx = 0; idx < total; idx++) {
+      const el = cardSlotRefs.current[idx];
+      if (!el) {
+        slots.push({ cx: folderCx, cy: viewportH * 0.46 });
+        continue;
+      }
+      const prevTransform = el.style.transform;
+      el.style.transform = 'none';
+      const r = el.getBoundingClientRect();
+      el.style.transform = prevTransform;
+      slots.push({
+        cx: r.left + r.width / 2,
+        cy: r.top + r.height / 2,
+      });
+    }
+
+    metricsRef.current = {
+      folderCx,
+      folderMouthY,
+      folderStartDrop,
+      slots,
+    };
+  }, [total]);
+
+  // Apply one deterministic frame for the opening timeline (t: 0 -> OPEN_DURATION)
+  const paintOpenFrame = useCallback(
+    (t) => {
+      const { folderCx, folderMouthY, folderStartDrop, slots } = metricsRef.current;
+
+      // Backdrop & ambient spotlight
+      const bgAlpha = smoothstep(range(t, 0, 0.32));
+      if (backdropRef.current) {
+        backdropRef.current.style.opacity = bgAlpha.toFixed(4);
+      }
+      if (spotlightRef.current) {
+        const sp = easeOutCubic(range(t, 0.1, 1.15));
+        spotlightRef.current.style.opacity = sp.toFixed(4);
+        spotlightRef.current.style.transform = `scale(${mix(0.84, 1, sp).toFixed(4)})`;
+      }
+
+      // 1. Folder arrives centered, hinges open, and gradually/uniformly glides down completely
+      //    below the bottom row before the last row settles
+      const folderAppear = smoothstep(range(t, 0.0, 0.22));
+      const folderDrop = easeInOutCubic(range(t, 0.14, 1.85));
+      const hinge = easeOutCubic(range(t, 0.14, 0.88));
+      const folderDisappear = smoothstep(range(t, 1.72, 2.38));
+      const folderOpacity = folderAppear * (1 - folderDisappear);
+
+      // Descends cleanly past the bottom row so the top tab never overlaps settled Row 2 tiles
+      const folderDropY = mix(folderStartDrop, 210, folderDrop);
+      const folderY = folderDropY + folderDisappear * 80;
+      const folderScale = mix(1.02, 0.88, folderDrop) * mix(1, 0.84, folderDisappear);
+      const folderAnchorTransform = `translate3d(0, ${folderY.toFixed(2)}px, 0) scale(${folderScale.toFixed(4)})`;
+      const folderOpStr = folderOpacity.toFixed(4);
+
+      if (folderRearAnchorRef.current) {
+        folderRearAnchorRef.current.style.opacity = folderOpStr;
+        folderRearAnchorRef.current.style.transform = folderAnchorTransform;
+      }
+      if (folderFrontAnchorRef.current) {
+        folderFrontAnchorRef.current.style.opacity = folderOpStr;
+        folderFrontAnchorRef.current.style.transform = folderAnchorTransform;
+      }
+
+      // Rear inner wall rises slightly & tilts back gently so edges stay aligned with front flap
+      if (folderRearRef.current) {
+        const rearRotX = 5 * hinge;
+        const rearLift = -10 * hinge;
+        folderRearRef.current.style.opacity = (0.9 + 0.1 * hinge).toFixed(4);
+        folderRearRef.current.style.transform = `perspective(1200px) translate3d(0, ${rearLift.toFixed(2)}px, 0) rotateX(${rearRotX.toFixed(2)}deg)`;
+      }
+
+      // Resting 5-print fan retracts cleanly down into the pocket as the 9 grid tiles launch
+      const fanVis = 1 - smoothstep(range(t, 0.24, 0.65));
+      if (folderFanRef.current) {
+        folderFanRef.current.style.opacity = fanVis.toFixed(4);
+        folderFanRef.current.style.transform = `translate3d(0, ${(36 * (1 - fanVis)).toFixed(2)}px, 0)`;
+      }
+
+      // Front frosted flap hinges forward gently in 3D without tearing corners
+      const frontRotX = -16 * hinge;
+      const frontScaleX = mix(1, 0.985, hinge);
+      const frontY = 4 * hinge;
+      const frontTransform = `perspective(1200px) translate3d(0, ${frontY.toFixed(2)}px, 0) rotateX(${frontRotX.toFixed(2)}deg) scaleX(${frontScaleX.toFixed(4)})`;
+
+      if (folderFrontRef.current) {
+        folderFrontRef.current.style.transform = frontTransform;
+      }
+      if (folderRimRef.current) {
+        folderRimRef.current.style.transform = frontTransform;
+        folderRimRef.current.style.opacity = (0.72 + 0.28 * hinge).toFixed(4);
+      }
+      if (folderSheenRef.current) {
+        folderSheenRef.current.style.opacity = (hinge * 0.2).toFixed(4);
+      }
+
+      // 2. Nine tiles emerge uniformly row-by-row as the folder descends:
+      //    Row 0 (top) leads, Row 1 (middle) follows, Row 2 (bottom/last) waits until the folder nears the bottom line
+      for (let i = 0; i < total; i++) {
+        const el = cardSlotRefs.current[i];
+        const slot = slots[i];
+        if (!el || !slot) continue;
+
+        const row = Math.floor(i / cols);
+        const col = i % cols;
+        const delay = row * 0.34 + col * 0.065;
+        const p = easeOutCubic(range(t, 0.42 + delay, 1.88 + delay));
+        const vis = smoothstep(range(t, 0.38 + delay, 0.62 + delay));
+
+        // Anchor directly to the live descending folder pocket mouth
+        const startX = folderCx + (col - 1) * 20;
+        const startY = folderMouthY + folderY - 10 + row * 6;
+
+        const dx = (startX - slot.cx) * (1 - p);
+        const dy = (startY - slot.cy) * (1 - p);
+        const size = mix(0.36, 1, p);
+        const angle =
+          (col - 1) * 16 * Math.sin(Math.PI * p) +
+          (row - 1) * 2 * Math.sin(Math.PI * p);
+
+        el.style.opacity = vis.toFixed(4);
+        el.style.transform =
+          p >= 0.9999
+            ? 'none'
+            : `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${angle.toFixed(2)}deg) scale(${size.toFixed(4)})`;
+      }
+
+      // 3. Top header & bottom bar glide smoothly in as the last row finishes settling
+      const chromeP = smoothstep(range(t, 1.85, 2.65));
+      if (topBarRef.current) {
+        topBarRef.current.style.opacity = chromeP.toFixed(4);
+        topBarRef.current.style.transform = `translate3d(0, ${mix(-16, 0, chromeP).toFixed(2)}px, 0)`;
+      }
+      if (bottomBarRef.current) {
+        bottomBarRef.current.style.opacity = chromeP.toFixed(4);
+        bottomBarRef.current.style.transform = `translate3d(0, ${mix(16, 0, chromeP).toFixed(2)}px, 0)`;
+      }
+    },
+    [cols, total]
+  );
+
+  // Apply one deterministic frame for the return/closing timeline (t: 0 -> CLOSE_DURATION)
+  const paintCloseFrame = useCallback(
+    (t) => {
+      const { folderCx, folderMouthY, slots } = metricsRef.current;
+
+      // Top & bottom bars fade swiftly out
+      const chromeOut = 1 - smoothstep(range(t, 0, 0.22));
+      if (topBarRef.current) {
+        topBarRef.current.style.opacity = chromeOut.toFixed(4);
+        topBarRef.current.style.transform = `translate3d(0, ${mix(-14, 0, chromeOut).toFixed(2)}px, 0)`;
+      }
+      if (bottomBarRef.current) {
+        bottomBarRef.current.style.opacity = chromeOut.toFixed(4);
+        bottomBarRef.current.style.transform = `translate3d(0, ${mix(14, 0, chromeOut).toFixed(2)}px, 0)`;
+      }
+
+      // 1. Open folder glides smoothly up from below the red line, catching all 9 returning tiles, then closes shut
+      const folderReturnIn = smoothstep(range(t, 0.0, 0.42));
+      const folderRise = easeInOutCubic(range(t, 0.16, 1.48));
+      const hinge = 1 - smoothstep(range(t, 1.32, 1.74));
+      const folderFadeEnd = 1 - smoothstep(range(t, 1.68, 1.95));
+
+      const folderY = mix(176, -34, folderRise);
+      const folderScale = mix(0.86, 0.98, folderRise);
+      const folderAnchorTransform = `translate3d(0, ${folderY.toFixed(2)}px, 0) scale(${folderScale.toFixed(4)})`;
+      const folderOpStr = (folderReturnIn * folderFadeEnd).toFixed(4);
+
+      if (folderRearAnchorRef.current) {
+        folderRearAnchorRef.current.style.opacity = folderOpStr;
+        folderRearAnchorRef.current.style.transform = folderAnchorTransform;
+      }
+      if (folderFrontAnchorRef.current) {
+        folderFrontAnchorRef.current.style.opacity = folderOpStr;
+        folderFrontAnchorRef.current.style.transform = folderAnchorTransform;
+      }
+
+      if (folderRearRef.current) {
+        const rearRotX = 5 * hinge;
+        const rearLift = -10 * hinge;
+        folderRearRef.current.style.opacity = (0.9 + 0.1 * hinge).toFixed(4);
+        folderRearRef.current.style.transform = `perspective(1200px) translate3d(0, ${rearLift.toFixed(2)}px, 0) rotateX(${rearRotX.toFixed(2)}deg)`;
+      }
+
+      // Resting 5-print fan glides softly back up inside pocket as the last tiles tuck home
+      const fanBack = smoothstep(range(t, 1.24, 1.64));
+      if (folderFanRef.current) {
+        folderFanRef.current.style.opacity = fanBack.toFixed(4);
+        folderFanRef.current.style.transform = `translate3d(0, ${(36 * (1 - fanBack)).toFixed(2)}px, 0)`;
+      }
+
+      const frontRotX = -16 * hinge;
+      const frontScaleX = mix(1, 0.985, hinge);
+      const frontY = 4 * hinge;
+      const frontTransform = `perspective(1200px) translate3d(0, ${frontY.toFixed(2)}px, 0) rotateX(${frontRotX.toFixed(2)}deg) scaleX(${frontScaleX.toFixed(4)})`;
+
+      if (folderFrontRef.current) {
+        folderFrontRef.current.style.transform = frontTransform;
+      }
+      if (folderRimRef.current) {
+        folderRimRef.current.style.transform = frontTransform;
+        folderRimRef.current.style.opacity = (0.72 + 0.28 * hinge).toFixed(4);
+      }
+      if (folderSheenRef.current) {
+        folderSheenRef.current.style.opacity = (hinge * 0.2).toFixed(4);
+      }
+
+      // 2. All 9 tiles return in reverse order (bottom row tucks first, middle next, top row last)
+      for (let i = 0; i < total; i++) {
+        const el = cardSlotRefs.current[i];
+        const slot = slots[i];
+        if (!el || !slot) continue;
+
+        const row = Math.floor(i / cols);
+        const col = i % cols;
+        const delay = (rows - 1 - row) * 0.14 + col * 0.045;
+        const ret = smoothstep(range(t, 0.12 + delay, 1.12 + delay));
+        const p = 1 - ret; // 1 (settled grid) -> 0 (tucked inside folder)
+        const vis = 1 - smoothstep(range(t, 0.96 + delay, 1.18 + delay));
+
+        const startX = folderCx + (col - 1) * 20;
+        const startY = folderMouthY + folderY - 10 + row * 6;
+
+        const dx = (startX - slot.cx) * (1 - p);
+        const dy = (startY - slot.cy) * (1 - p);
+        const size = mix(0.36, 1, p);
+        const angle =
+          (col - 1) * 16 * Math.sin(Math.PI * p) +
+          (row - 1) * 2 * Math.sin(Math.PI * p);
+
+        el.style.opacity = vis.toFixed(4);
+        el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${angle.toFixed(2)}deg) scale(${size.toFixed(4)})`;
+      }
+
+      // 3. Backdrop dissolves cleanly after the folder closes shut
+      const bgFade = 1 - smoothstep(range(t, 1.58, 1.95));
+      if (backdropRef.current) {
+        backdropRef.current.style.opacity = bgFade.toFixed(4);
+      }
+      if (spotlightRef.current) {
+        spotlightRef.current.style.opacity = (bgFade * 0.85).toFixed(4);
+      }
+    },
+    [cols, rows, total]
+  );
+
+  // Trigger the realistic return-to-folder close sequence
+  const requestClose = useCallback(
+    (afterClose) => {
+      if (isClosingRef.current) return;
+      isClosingRef.current = true;
+      setLightboxIndex(null);
+
+      if (prefersReducedMotion) {
+        onClose();
+        if (afterClose) afterClose();
+        return;
+      }
+
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+
+      // Measure live 3x3 tile positions right before returning (handles resize)
+      measureGeometry();
+      setPhase('closing');
+
+      const startTime = performance.now();
+      const step = (now) => {
+        const elapsed = (now - startTime) / 1000;
+        const t = Math.min(CLOSE_DURATION, elapsed);
+        paintCloseFrame(t);
+        if (t < CLOSE_DURATION) {
+          rafRef.current = requestAnimationFrame(step);
+        } else {
+          rafRef.current = null;
+          onClose();
+          if (afterClose) afterClose();
+        }
+      };
+
+      paintCloseFrame(0);
+      rafRef.current = requestAnimationFrame(step);
+    },
+    [measureGeometry, onClose, paintCloseFrame, prefersReducedMotion]
+  );
+
+  // Run opening sequence immediately after first layout paint (zero flash)
+  useLayoutEffect(() => {
+    if (prefersReducedMotion) {
+      if (backdropRef.current) backdropRef.current.style.opacity = '1';
+      if (spotlightRef.current) spotlightRef.current.style.opacity = '1';
+      if (topBarRef.current) topBarRef.current.style.opacity = '1';
+      if (bottomBarRef.current) bottomBarRef.current.style.opacity = '1';
+      if (folderRearAnchorRef.current) folderRearAnchorRef.current.style.opacity = '0';
+      if (folderFrontAnchorRef.current) folderFrontAnchorRef.current.style.opacity = '0';
+      cardSlotRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return undefined;
+    }
+
+    measureGeometry();
+    paintOpenFrame(0);
+
+    const startTime = performance.now();
+    const step = (now) => {
+      const elapsed = (now - startTime) / 1000;
+      const t = Math.min(OPEN_DURATION, elapsed);
+      paintOpenFrame(t);
+      if (t < OPEN_DURATION) {
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        rafRef.current = null;
+        cardSlotRefs.current.forEach((el) => {
+          if (!el) return;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        setPhase('open');
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+
+    return () => {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [measureGeometry, paintOpenFrame, prefersReducedMotion]);
+
+  // Re-measure on viewport resize when open
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const handleChange = (e) => setIsDesktop(e.matches);
-    mq.addEventListener('change', handleChange);
-    return () => mq.removeEventListener('change', handleChange);
-  }, []);
+    const handleResize = () => {
+      if (phase === 'open') measureGeometry();
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [measureGeometry, phase]);
 
-  // Lock page scroll & Lenis while modal is mounted
+  // Lock page scroll & Lenis while modal is open
   useEffect(() => {
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -211,14 +481,14 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
     };
   }, []);
 
-  // Keyboard shortcuts: Esc closes lightbox first, then modal; arrows cycle lightbox
+  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (lightboxIndex !== null) {
           setLightboxIndex(null);
         } else {
-          onClose();
+          requestClose();
         }
       } else if (lightboxIndex !== null && e.key === 'ArrowRight') {
         setLightboxIndex((prev) => (prev + 1) % total);
@@ -228,15 +498,16 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex, total, onClose]);
+  }, [lightboxIndex, requestClose, total]);
 
   const handleInquireClick = (e) => {
     e.preventDefault();
-    onClose();
-    setTimeout(() => {
-      const el = document.getElementById('booking-calendar');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, prefersReducedMotion ? 50 : 320);
+    requestClose(() => {
+      setTimeout(() => {
+        const el = document.getElementById('booking-calendar');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    });
   };
 
   const handleLightboxTouchStart = (e) => {
@@ -252,290 +523,338 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
     }
   };
 
+  const isInteractive = phase === 'open';
+
   return (
-    <motion.div
+    <div
+      ref={backdropRef}
       role="dialog"
       aria-modal="true"
       aria-label={`${displayTitle} sample showcase`}
       data-lenis-prevent
       onClick={() => {
         if (lightboxIndex !== null) setLightboxIndex(null);
-        else onClose();
+        else requestClose();
       }}
       onWheel={(e) => e.stopPropagation()}
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: 1,
-        transition: { duration: prefersReducedMotion ? 0.2 : 0.42, ease: 'easeOut' },
-      }}
-      exit={{
-        opacity: 0,
-        transition: {
-          duration: prefersReducedMotion ? 0.18 : 0.34,
-          delay: prefersReducedMotion ? 0 : 0.28,
-          ease: 'easeIn',
-        },
-      }}
+      style={{ opacity: prefersReducedMotion ? 1 : 0 }}
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050508]/95 text-[#FDFBF7] overflow-hidden overscroll-contain"
     >
-      {/* Hidden clipPath for ghost frosted envelope */}
+      {/* Hidden responsive clipPath for the modal folder's frosted front flap */}
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
         <defs>
-          <clipPath id={ghostClipId} clipPathUnits="objectBoundingBox">
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
             <path d={FOLDER_CLIP_PATH} />
           </clipPath>
         </defs>
       </svg>
 
-      {/* Soft warm gold ambient center spotlight (GPU opacity/scale only) */}
-      <motion.div
+      {/* Static full-bleed soft-focus service-relevant backdrop matching reference depth */}
+      {project.coverImage && (
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img
+            src={project.coverImage}
+            alt=""
+            decoding="async"
+            className="w-full h-full object-cover scale-[1.07] blur-[8px] brightness-[0.54] saturate-[1.08]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 85% 75% at 50% 48%, rgba(14, 11, 8, 0.24) 0%, rgba(6, 6, 8, 0.68) 100%)',
+            }}
+          />
+        </div>
+      )}
+
+      {/* Warm gold studio spotlight behind the 3x3 showcase */}
+      <div
+        ref={spotlightRef}
         aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.78 }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-          transition: { duration: prefersReducedMotion ? 0.2 : 1.0, ease: ORGANIC_EASE },
-        }}
-        exit={{ opacity: 0, transition: { duration: 0.3 } }}
-        className="absolute inset-0 pointer-events-none"
         style={{
+          opacity: prefersReducedMotion ? 1 : 0,
           background:
-            'radial-gradient(680px circle at 50% 48%, rgba(198, 148, 64, 0.16) 0%, rgba(154, 104, 28, 0.05) 42%, transparent 72%)',
+            'radial-gradient(760px circle at 50% 48%, rgba(198, 148, 64, 0.17) 0%, rgba(154, 104, 28, 0.06) 44%, transparent 72%)',
         }}
+        className="absolute inset-0 pointer-events-none"
       />
 
-      {/* TOP FLOATING BAR */}
-      <motion.div
+      {/* TOP FLOATING HEADER — aligned pixel-for-pixel with the 3x3 grid below */}
+      <div
+        ref={topBarRef}
         onClick={(e) => e.stopPropagation()}
-        initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -14 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: prefersReducedMotion ? 0.22 : 0.55,
-            delay: prefersReducedMotion ? 0 : 0.18,
-            ease: ORGANIC_EASE,
-          },
+        style={{
+          opacity: prefersReducedMotion ? 1 : 0,
+          width: 'min(740px, 92vw, calc((100dvh - 154px) * 0.94))',
         }}
-        exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -10, transition: { duration: 0.2 } }}
-        className="relative z-30 w-full max-w-[1400px] mx-auto px-4 sm:px-8 pt-5 sm:pt-7 pb-2 flex items-start sm:items-center justify-between gap-4 shrink-0"
+        className="relative z-40 mx-auto pt-4 sm:pt-5 pb-3 sm:pb-4 flex items-center justify-between gap-3 shrink-0"
       >
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-[#C69440]/15 border border-[#C69440]/35 text-[#F5D791]">
-              {project.category}
-            </span>
-            <span className="text-xs font-mono text-gray-400">
-              {total} Samples
-            </span>
+        <div className="flex items-center gap-3 min-w-0">
+          <div
+            aria-hidden="true"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#121218]/95 border border-[#C69440]/55 shadow-[0_0_24px_rgba(198,148,64,0.2)] flex items-center justify-center shrink-0"
+          >
+            <ServiceIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#F5D791]" />
           </div>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-display font-extrabold text-[#FDFBF7] tracking-tight truncate">
+
+          <h2 className="text-[clamp(0.88rem,1.35vw,1.15rem)] font-display font-extrabold text-[#FDFBF7] tracking-tight truncate leading-tight">
             {project.title}
           </h2>
         </div>
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={() => requestClose()}
           aria-label="Close showcase modal"
-          className="w-10 h-10 rounded-full bg-[#121218] border border-white/15 text-gray-300 hover:text-white hover:border-[#C69440] hover:bg-[#C69440]/10 inline-flex items-center justify-center transition-colors shrink-0"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#121218] border border-white/15 text-gray-300 hover:text-white hover:border-[#C69440] hover:bg-[#C69440]/10 inline-flex items-center justify-center transition-colors shrink-0"
         >
           <X className="w-5 h-5" />
         </button>
-      </motion.div>
+      </div>
 
-      {/* CENTER STAGE: TREE-GROWTH REVEAL -> SINGLE HORIZONTAL ROW */}
-      <div className="relative flex-1 min-h-0 w-full flex items-center justify-center px-4 sm:px-8 py-4">
-        {/* Subtle hairline gold branch arcs blooming behind the 5 cards on desktop */}
-        {isDesktop && !prefersReducedMotion && (
-          <motion.svg
+      {/* CENTER STAGE: TRUE SIBLING STACKING ORDER (REAR FOLDER z-10 -> 3x3 GRID z-20 -> FRONT FROSTED FLAP z-30) */}
+      <div className="relative flex-1 min-h-0 w-full flex items-center justify-center px-4 sm:px-6 py-2">
+        {/* LAYER 1 (z-10): COMPACT REAR FOLDER INNER WALL + RETREATING MINI FAN */}
+        {!prefersReducedMotion && (
+          <div
+            ref={folderRearAnchorRef}
             aria-hidden="true"
-            viewBox="0 0 1000 380"
-            preserveAspectRatio="none"
-            className="absolute inset-x-0 bottom-[6%] mx-auto w-full max-w-[1220px] h-[300px] pointer-events-none z-0"
-            style={{ transformOrigin: '50% 100%' }}
-            initial={{ opacity: 0, scaleY: 0.25 }}
-            animate={{
-              opacity: [0, 0.45, 0.28, 0],
-              scaleY: [0.25, 1, 1, 1],
-              transition: {
-                duration: 1.55,
-                times: [0, 0.28, 0.68, 1],
-                ease: ORGANIC_EASE,
-              },
+            style={{
+              opacity: 0,
+              willChange: isInteractive ? 'auto' : 'transform, opacity',
             }}
-            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            className="pointer-events-none absolute left-1/2 bottom-2 sm:bottom-3 -ml-[138px] sm:-ml-[152px] w-[276px] sm:w-[304px] h-[196px] sm:h-[210px] z-10"
           >
-            <g fill="none" stroke="#C69440" strokeWidth="1" strokeOpacity="0.7" vectorEffect="non-scaling-stroke">
-              <path d="M 500 380 C 500 260, 260 270, 100 120" />
-              <path d="M 500 380 C 500 250, 380 230, 300 95" />
-              <path d="M 500 380 L 500 85" />
-              <path d="M 500 380 C 500 250, 620 230, 700 95" />
-              <path d="M 500 380 C 500 260, 740 270, 900 120" />
-            </g>
-          </motion.svg>
+            <div
+              ref={folderRearRef}
+              style={{
+                transformOrigin: '50% 100%',
+                background:
+                  'linear-gradient(160deg, rgba(160, 129, 79, 0.52) 0%, rgba(56, 44, 28, 0.88) 42%, rgba(16, 15, 14, 0.98) 100%)',
+                willChange: isInteractive ? 'auto' : 'transform, opacity',
+              }}
+              className="absolute inset-x-[2.5%] bottom-1 h-[202px] sm:h-[216px] rounded-[22px] border-[1.5px] border-[#E4BE75]/60 shadow-[0_24px_60px_rgba(0,0,0,0.82)]"
+            >
+              <div className="absolute inset-[5px] rounded-[18px] border border-[#FFECC6]/15 pointer-events-none" />
+            </div>
+
+            <div
+              ref={folderFanRef}
+              style={{ willChange: isInteractive ? 'auto' : 'transform, opacity' }}
+              className="absolute inset-0 pointer-events-none"
+            >
+              {samples.slice(0, 5).map((sample, slotIdx) => {
+                const slot = MINI_FAN_SLOTS[slotIdx] || MINI_FAN_SLOTS[2];
+                return (
+                  <div
+                    key={sample.id || slotIdx}
+                    style={{
+                      zIndex: slot.z,
+                      transformOrigin: '50% 92%',
+                      transform: `translate3d(${slot.x}px, ${slot.y}px, 0) rotate(${slot.rot}deg) scale(${slot.scale})`,
+                    }}
+                    className="absolute left-1/2 bottom-[74px] sm:bottom-[80px] w-[96px] sm:w-[106px] h-[134px] sm:h-[148px] -ml-[48px] sm:-ml-[53px] rounded-lg overflow-hidden bg-[#0e0e13] border border-[#FDFBF7]/30 shadow-[0_12px_26px_rgba(0,0,0,0.65)]"
+                  >
+                    <img
+                      src={sample.image}
+                      alt=""
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
 
-        {/* All 5 samples in ONE clean horizontal row */}
+        {/* LAYER 2 (z-20): BALANCED SLIGHTLY-PORTRAIT 3x3 GRID */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative z-10 w-full max-w-[1380px] mx-auto flex lg:grid lg:grid-cols-5 gap-4 xl:gap-5 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-3 lg:pb-0 scrollbar-none"
+          style={{
+            width: 'min(740px, 92vw, calc((100dvh - 154px) * 0.94))',
+          }}
+          className={`relative z-20 mx-auto grid grid-cols-3 gap-2.5 sm:gap-2 ${isInteractive ? '' : 'pointer-events-none'
+            }`}
         >
           {samples.map((sample, idx) => {
-            const branch = getTreeBranchMotion(idx, total, isDesktop, prefersReducedMotion);
-            const numLabel = sample.num || String(idx + 1).padStart(2, '0');
+            const row = Math.floor(idx / cols);
+            const col = idx % cols;
+            // Lower rows sit behind higher rows while soaring out, matching reference animation.js
+            const tileZ = (rows - row) * 4 + col;
             return (
-              <motion.div
+              <div
                 key={sample.id || idx}
-                initial={branch.initial}
-                animate={branch.animate}
-                exit={branch.exit}
-                style={{
-                  transformOrigin: '50% 100%',
-                  zIndex: branch.zIndex,
-                  willChange: 'transform, opacity',
+                ref={(el) => {
+                  cardSlotRefs.current[idx] = el;
                 }}
-                className="relative w-[74vw] sm:w-[44vw] md:w-[32vw] lg:w-auto shrink-0 snap-center flex"
+                style={{
+                  opacity: prefersReducedMotion ? 1 : 0,
+                  zIndex: tileZ,
+                  willChange: isInteractive ? 'auto' : 'transform, opacity',
+                }}
+                className="relative"
               >
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  className="group w-full h-full text-left rounded-2xl overflow-hidden bg-[#111116] border border-white/[0.1] hover:border-[#C69440]/80 flex flex-col transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69440] shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+                  disabled={!isInteractive}
+                  onClick={() => isInteractive && setLightboxIndex(idx)}
+                  aria-label={`View ${sample.title} full screen`}
+                  className="group relative block w-full aspect-[10/10.8] rounded-none overflow-hidden bg-[#111116] border border-[#F7E5BE]/25 hover:border-[#C69440] transition-[transform,border-color] duration-300 ease-out hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69440] shadow-[0_16px_40px_rgba(0,0,0,0.68)]"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0a0a0e]">
-                    <img
-                      src={sample.image}
-                      alt={sample.title}
-                      loading="eager"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#111116]/75 via-transparent to-black/25 pointer-events-none"
-                    />
-
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#070709]/80 border border-[#C69440]/40 text-[#F5D791]">
-                        <span>{numLabel}</span>
-                        {sample.tag && (
-                          <>
-                            <span className="text-[#C69440]/60">·</span>
-                            <span className="truncate max-w-[110px]">{sample.tag}</span>
-                          </>
-                        )}
-                      </span>
-
-                      <span className="w-7 h-7 rounded-full bg-[#070709]/80 border border-white/15 text-[#FDFBF7] inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shrink-0">
-                        <Maximize2 className="w-3.5 h-3.5 text-[#F5D791]" />
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 bg-[#111116] border-t border-white/[0.06] flex-1 flex flex-col justify-center">
-                    <h3 className="text-sm font-display font-bold text-[#FDFBF7] group-hover:text-[#C69440] transition-colors duration-200 line-clamp-1">
-                      {sample.title}
-                    </h3>
-                    {sample.note && (
-                      <p className="text-xs text-gray-400 mt-1 line-clamp-1 leading-relaxed">
-                        {sample.note}
-                      </p>
-                    )}
-                  </div>
+                  <img
+                    src={sample.image}
+                    alt={sample.title}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
                 </button>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
-        {/* Bottom-center ghost frosted envelope pocket that gently opens & recedes */}
+        {/* LAYER 3 (z-30): COMPACT FRONT FROSTED GLASS FLAP + SPECULAR RIM */}
         {!prefersReducedMotion && (
-          <motion.div
+          <div
+            ref={folderFrontAnchorRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 bottom-0 -ml-[150px] w-[300px] h-[205px] z-20"
-            style={{ transformOrigin: '50% 100%', willChange: 'transform, opacity' }}
-            initial={{ opacity: 0.96, y: 12, rotateX: -8, scale: 0.96, transformPerspective: 1000 }}
-            animate={{
+            style={{
               opacity: 0,
-              y: 112,
-              rotateX: -46,
-              scale: 0.9,
-              transformPerspective: 1000,
-              transition: { duration: 0.72, delay: 0.14, ease: ORGANIC_EASE },
+              willChange: isInteractive ? 'auto' : 'transform, opacity',
             }}
-            exit={{
-              opacity: [0, 0.9, 0],
-              y: [96, 8, 28],
-              rotateX: [-40, -10, -18],
-              scale: [0.9, 0.98, 0.94],
-              transformPerspective: 1000,
-              transition: { duration: 0.56, times: [0, 0.52, 1], ease: CLOSE_EASE },
-            }}
+            className="pointer-events-none absolute left-1/2 bottom-2 sm:bottom-3 -ml-[138px] sm:-ml-[152px] w-[276px] sm:w-[304px] h-[196px] sm:h-[210px] z-30"
           >
             <div
-              className="w-full h-full backdrop-blur-2xl"
+              ref={folderFrontRef}
               style={{
-                clipPath: `url(#${ghostClipId})`,
-                WebkitClipPath: `url(#${ghostClipId})`,
+                transformOrigin: '50% 100%',
+                clipPath: `url(#${clipId})`,
+                WebkitClipPath: `url(#${clipId})`,
                 background:
-                  'linear-gradient(180deg, rgba(18, 16, 13, 0.78) 0%, rgba(11, 11, 15, 0.94) 50%, rgba(8, 8, 12, 0.99) 100%)',
-                backdropFilter: 'blur(22px) saturate(140%)',
-                WebkitBackdropFilter: 'blur(22px) saturate(140%)',
+                  'linear-gradient(180deg, rgba(24, 20, 15, 0.72) 0%, rgba(16, 14, 12, 0.86) 36%, rgba(10, 10, 14, 0.95) 68%, rgba(7, 7, 10, 0.99) 100%)',
+                backdropFilter: 'blur(26px) saturate(150%)',
+                WebkitBackdropFilter: 'blur(26px) saturate(150%)',
+                willChange: isInteractive ? 'auto' : 'transform',
               }}
-            />
+              className="absolute inset-x-0 bottom-0 h-[188px] sm:h-[200px] flex flex-col justify-between px-4 sm:px-5 pt-2.5 pb-3"
+            >
+              {/* Diagonal glass opening light sweep */}
+              <div
+                ref={folderSheenRef}
+                style={{
+                  opacity: 0,
+                  background:
+                    'linear-gradient(132deg, #F2D7A0 0%, #79623D 30%, rgba(0, 0, 0, 0) 56%, #BD9548 100%)',
+                }}
+                className="absolute inset-0 pointer-events-none"
+              />
+
+              <div className="relative z-10 flex items-center gap-1.5 pt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C69440] shrink-0" />
+                <span className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-[#F5D791]">
+                  {dossierNum} · {total} Samples
+                </span>
+              </div>
+
+              <div className="h-3" />
+
+              <div className="relative z-10 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#C69440] font-mono truncate">
+                    {displayCategory}
+                  </span>
+                  {project.isConcept && (
+                    <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[#C69440]/18 text-[#F5D791] border border-[#C69440]/35 shrink-0">
+                      Concept
+                    </span>
+                  )}
+                </div>
+
+                <div className="text-base sm:text-lg font-display font-extrabold text-[#FDFBF7] tracking-tight leading-tight truncate">
+                  {displayTitle}
+                </div>
+
+                <ul className="space-y-0.5">
+                  {highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-1.5 text-[11px] text-gray-100 leading-snug"
+                    >
+                      <span className="w-3.5 h-3.5 rounded-full border border-[#C69440]/65 bg-[#C69440]/12 text-[#F5D791] inline-flex items-center justify-center shrink-0">
+                        <ChevronRight className="w-2.5 h-2.5" />
+                      </span>
+                      <span className="truncate">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-1.5 mt-1 border-t border-white/[0.12] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1">
+                    {swatches.slice(0, 5).map((hex, i) => (
+                      <span
+                        key={`${hex}-${i}`}
+                        className="w-2.5 h-2.5 rounded-[3px] border border-white/25"
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F5D791] shrink-0">
+                    <span>Open Folder</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </div>
+              </div>
+            </div>
+
             <svg
-              className="absolute inset-0 w-full h-full pointer-events-none"
+              ref={folderRimRef}
+              style={{
+                transformOrigin: '50% 100%',
+                willChange: isInteractive ? 'auto' : 'transform, opacity',
+              }}
+              className="absolute inset-x-0 bottom-0 w-full h-[188px] sm:h-[200px] pointer-events-none"
               viewBox="0 0 360 250"
               preserveAspectRatio="none"
             >
               <defs>
-                <linearGradient id={ghostRimId} x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FFF2D6" stopOpacity="0.65" />
-                  <stop offset="50%" stopColor="#C69440" stopOpacity="0.48" />
-                  <stop offset="100%" stopColor="#F5D791" stopOpacity="0.25" />
+                <linearGradient id={rimId} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FFF2D6" stopOpacity="0.82" />
+                  <stop offset="30%" stopColor="#D9B36B" stopOpacity="0.68" />
+                  <stop offset="70%" stopColor="#C69440" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#F5D791" stopOpacity="0.52" />
                 </linearGradient>
               </defs>
               <path
                 d={FOLDER_RIM_PATH}
                 fill="none"
-                stroke={`url(#${ghostRimId})`}
-                strokeWidth="1.4"
+                stroke={`url(#${rimId})`}
+                strokeWidth="1.6"
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
-          </motion.div>
+          </div>
         )}
       </div>
 
       {/* BOTTOM FLOATING BAR */}
-      <motion.div
+      <div
+        ref={bottomBarRef}
         onClick={(e) => e.stopPropagation()}
-        initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: prefersReducedMotion ? 0.22 : 0.55,
-            delay: prefersReducedMotion ? 0 : 0.35,
-            ease: ORGANIC_EASE,
-          },
-        }}
-        exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10, transition: { duration: 0.2 } }}
-        className="relative z-30 w-full max-w-[1400px] mx-auto px-4 sm:px-8 pt-2 pb-5 sm:pb-7 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0"
+        style={{ opacity: prefersReducedMotion ? 1 : 0 }}
+        className="relative z-40 w-full max-w-[1040px] mx-auto px-4 sm:px-8 pt-2 pb-4 sm:pb-5 flex items-center justify-end shrink-0"
       >
-        <span className="text-xs text-gray-400 font-normal">
-          Click any sample to enlarge{!isDesktop ? ' · Swipe row to explore' : ''}
-        </span>
-
         <a
           href="#booking-calendar"
           onClick={handleInquireClick}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] transition-[transform,background-color] duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold text-white bg-[#C69440] hover:bg-[#d19f4b] transition-[transform,background-color] duration-200 hover:scale-[1.02] active:scale-[0.98]"
         >
           <span>Inquire About Similar Project</span>
-          <ArrowUpRight className="w-4 h-4 text-white" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-white" />
         </a>
-      </motion.div>
+      </div>
 
       {/* ENLARGED LIGHTBOX PREVIEW */}
       <AnimatePresence>
@@ -551,7 +870,7 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
             }}
             onTouchStart={handleLightboxTouchStart}
             onTouchEnd={handleLightboxTouchEnd}
-            className="fixed inset-0 z-40 bg-black/90 flex flex-col items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4 sm:p-8"
           >
             <button
               type="button"
@@ -586,7 +905,11 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
                     animate={
                       prefersReducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 1, scale: 1, transition: { duration: 0.34, ease: ORGANIC_EASE } }
+                        : {
+                          opacity: 1,
+                          scale: 1,
+                          transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+                        }
                     }
                     exit={
                       prefersReducedMotion
@@ -614,7 +937,6 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
                 </button>
               </div>
 
-              {/* Lightbox Caption & Mobile Arrows */}
               <div className="mt-5 w-full max-w-xl text-center space-y-1.5">
                 <div className="flex items-center justify-center gap-2 text-xs font-mono">
                   <span className="text-[#C69440] font-bold">
@@ -628,14 +950,6 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
                     </>
                   )}
                 </div>
-                <h3 className="text-lg sm:text-xl font-display font-bold text-[#FDFBF7]">
-                  {activeSample.title}
-                </h3>
-                {activeSample.note && (
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                    {activeSample.note}
-                  </p>
-                )}
 
                 <div className="pt-2 flex sm:hidden items-center justify-center gap-3">
                   <button
@@ -660,6 +974,6 @@ export default function PortfolioShowcaseModal({ project, onClose }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

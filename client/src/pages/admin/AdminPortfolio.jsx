@@ -13,8 +13,10 @@ import {
   Upload,
 } from 'lucide-react';
 import { portfolioAPI, uploadAPI } from '../../services/api';
+import AdminServiceShowcasePanel from '../../components/admin/AdminServiceShowcasePanel';
 
 export default function AdminPortfolio() {
+  const [activeView, setActiveView] = useState('showcase');
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editingProject, setEditingProject] = useState(null);
@@ -178,19 +180,52 @@ export default function AdminPortfolio() {
             Portfolio Management
           </h1>
           <p className="text-xs sm:text-sm text-gray-400 mt-1">
-            Create, curate, edit, and organize concept projects and client showcases.
+            Upload real images for each of the 6 live service folders or manage additional database projects.
           </p>
         </div>
 
-        <button
-          onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-electric-500 hover:bg-electric-600 shadow-sm transition-colors"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add New Project</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex p-1 rounded-xl bg-[#111116] border border-white/[0.08]">
+            <button
+              type="button"
+              onClick={() => setActiveView('showcase')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
+                activeView === 'showcase'
+                  ? 'bg-[#C69440] text-black'
+                  : 'text-gray-300 hover:text-white'
+              }`}
+            >
+              Service Folders (6)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView('projects')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
+                activeView === 'projects'
+                  ? 'bg-[#C69440] text-black'
+                  : 'text-gray-300 hover:text-white'
+              }`}
+            >
+              Database Projects
+            </button>
+          </div>
+
+          {activeView === 'projects' && (
+            <button
+              onClick={handleOpenCreate}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-electric-500 hover:bg-electric-600 shadow-sm transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add New Project</span>
+            </button>
+          )}
+        </div>
       </div>
 
+      {activeView === 'showcase' ? (
+        <AdminServiceShowcasePanel />
+      ) : (
+        <>
       {message && (
         <div className="p-3.5 rounded-xl bg-green-50 border border-green-200 text-green-700 text-xs font-medium flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -444,6 +479,8 @@ export default function AdminPortfolio() {
             </form>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

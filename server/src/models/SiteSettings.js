@@ -44,6 +44,10 @@ const siteSettingsSchema = new mongoose.Schema(
         default: 'AJDesigners is an international digital marketing and creative agency helping B2B and B2C brands grow through creative content, social media management, AI production, and performance marketing.',
       },
     },
+    portfolioShowcase: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
   },
   {
     timestamps: true,

@@ -608,10 +608,7 @@ export default function HorizontalServicesStage() {
                   {/* BOTTOM CONTENT BODY */}
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-[#111116] border-t border-white/[0.06]">
                     <div>
-                      <span className="text-[10px] font-semibold text-gold-400 tracking-wider uppercase block font-mono">
-                        SERVICE {String(idx + 1).padStart(2, '0')} • {service.typeBadge.toUpperCase()}
-                      </span>
-                      <h3 className="mt-1 text-lg sm:text-xl font-display font-bold text-white group-hover:text-[#C69440] transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-lg sm:text-xl font-display font-bold text-white group-hover:text-[#C69440] transition-colors leading-snug line-clamp-2">
                         {service.title}
                       </h3>
                       <p className="mt-1.5 text-xs text-gray-300 leading-relaxed line-clamp-2">

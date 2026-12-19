@@ -50,8 +50,8 @@ export default function AboutPage() {
               <div className="eyebrow-glow inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-400 text-xs font-semibold">
                 <span>Founding Vision</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">
-                <span className='block'><span className='text-[#C69440]'>Creativity</span> With Purpose,</span> <span className="text-[#C69440]">Strategy</span> With Direction.
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
+                <span className='block'><span className='bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent'>Creativity</span> With Purpose,</span> <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Strategy</span> With Direction.
               </h2>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
                 <span className='block'>AJ Designers blends human creativity, modern AI, and</span> <span className='block'>strategic thinking to create distinctive brand</span> experiences that capture attention.              </p>

@@ -49,7 +49,9 @@ export default function MeetTheTeam() {
 
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white leading-tight">
-            Meet <span className="text-[#C69440]">the Founder.</span>
+            <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Meet</span>{' '}
+            the{' '}
+            <span className="bg-gradient-to-br from-[#FFF6DC] via-[#DFB05A] to-[#9A681C] bg-clip-text text-transparent">Founder.</span>
           </h2>
         </div>
 

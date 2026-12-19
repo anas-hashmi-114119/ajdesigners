@@ -92,7 +92,7 @@ export const blogAPI = {
 
 // Settings Endpoints
 export const settingsAPI = {
-  get: () => api.get('/settings'),
+  get: (params) => api.get('/settings', { params: { _t: Date.now(), ...params } }),
   update: (data) => api.put('/settings', data),
 };
 
